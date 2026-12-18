@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T03:38:54Z",
+ "generated_at": "2026-12-18T13:29:04Z",
  "machines": [
   {
    "id": "lab-win-AQUILA",
@@ -166,6 +166,12 @@
    "date": "2026-11-22T03:31:01Z",
    "message": "Updated Focal Engine submodule to the latest version; ENGINE_BINARY_FOLDER of the engine is now set relative to the editor folder, native script projects can now be made and recovered when the editor is configured out of source.",
    "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/bbdc2f1a3c493db2cb87309691c1943f6b44f480"
+  },
+  "caa289965fd090a456d1e2827acb82668d551f31": {
+   "author": "Azzinoth",
+   "date": "2026-12-18T02:48:57Z",
+   "message": "Version information is now added with fe_add_version_info from FEBasicApplication, removed copies of the version files from VersionInfo.",
+   "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/caa289965fd090a456d1e2827acb82668d551f31"
   },
   "cad610e303af61165bc946f1fb1de761f23c2468": {
    "author": "Azzinoth",
@@ -42109,6 +42115,2636 @@
       }
      ],
      "engine_commit": "b6a29c3b807bd1bc070115a65f605447d7beca59"
+    }
+   ]
+  },
+  "caa289965fd090a456d1e2827acb82668d551f31": {
+   "lab-win-AQUILA": [
+    {
+     "suite": "ConsoleTests",
+     "kind": "gtest",
+     "passes": 1,
+     "status": "passed",
+     "started": "2026-12-18T13:05:22Z",
+     "finished": "2026-12-18T13:27:49Z",
+     "duration_sec": 1347,
+     "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/50301242439",
+     "commit": {
+      "author": "Azzinoth",
+      "date": "2026-12-18T02:48:57Z",
+      "message": "Version information is now added with fe_add_version_info from FEBasicApplication, removed copies of the version files from VersionInfo.",
+      "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/caa289965fd090a456d1e2827acb82668d551f31"
+     },
+     "project_sources": [],
+     "benchmark_commit": "901067423ee16fe9df6256dfc01a3ecaa7ed3627",
+     "machine": {
+      "os": "Windows 11 Enterprise build 26200.9457",
+      "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "driver": "560.94",
+      "ram_gb": 64
+     },
+     "tests": [
+      {
+       "name": "Build (Release, console tests)",
+       "status": "passed",
+       "ms": 106895
+      },
+      {
+       "name": "VirtualFileSystem",
+       "status": "passed",
+       "ms": 107,
+       "checks": [
+        {
+         "name": "AcceptableName_RejectsEmptyAndSlashesAndDots",
+         "status": "passed"
+        },
+        {
+         "name": "RootPathIsValidAndIsTheDefault",
+         "status": "passed"
+        },
+        {
+         "name": "CreateDirectory_AddsRemovableSubdirectoryAtRoot",
+         "status": "passed"
+        },
+        {
+         "name": "SetCurrentPath_RejectsInvalidAndAcceptsCreatedSubdirectory",
+         "status": "passed"
+        },
+        {
+         "name": "RenameDirectory_RejectsSiblingNameCollision",
+         "status": "passed"
+        },
+        {
+         "name": "MoveDirectory_RejectsMovingIntoOwnDescendant",
+         "status": "passed"
+        },
+        {
+         "name": "Root_HasNoParent",
+         "status": "passed"
+        },
+        {
+         "name": "RenameDirectory_RejectsRenamingRoot",
+         "status": "passed"
+        },
+        {
+         "name": "MoveDirectory_CompletesLegitimateMove",
+         "status": "passed"
+        },
+        {
+         "name": "LoadState_ReplacesExistingState",
+         "status": "passed"
+        },
+        {
+         "name": "CreateDirectory_RejectsReadOnlyParent",
+         "status": "passed"
+        },
+        {
+         "name": "MoveDirectory_RejectsReadOnlyTarget",
+         "status": "passed"
+        },
+        {
+         "name": "SaveState_PersistsFileReadOnlyFlag",
+         "status": "passed"
+        },
+        {
+         "name": "RenameDirectory_RejectsReadOnlyParent",
+         "status": "passed"
+        },
+        {
+         "name": "DoesFileExist_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "GetDirectoryContentIDs_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "SubDirectoriesCount_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "GetDirectoryParent_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "IsDirectoryReadOnly_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "DeleteFile_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "CreateFile_RejectsSubdirectoryNameCollision",
+         "status": "passed"
+        },
+        {
+         "name": "MoveFile_RejectsSubdirectoryNameCollisionInTarget",
+         "status": "passed"
+        },
+        {
+         "name": "RenameDirectory_RejectsFileNameCollisionInParent",
+         "status": "passed"
+        },
+        {
+         "name": "MoveDirectory_RejectsFileNameCollisionInTarget",
+         "status": "passed"
+        },
+        {
+         "name": "CreateDirectory_RejectsFileNameCollision",
+         "status": "passed"
+        },
+        {
+         "name": "CreateDirectoryAutoName_SkipsFileNameCollision",
+         "status": "passed"
+        },
+        {
+         "name": "CreateFile_RejectsDuplicateNameInSameDirectory",
+         "status": "passed"
+        },
+        {
+         "name": "CreateFile_RejectsDuplicateInDifferentDirectory",
+         "status": "passed"
+        },
+        {
+         "name": "CreateMissingFiles_AddsOnlyObjectsThatAreInNoDirectory",
+         "status": "passed"
+        },
+        {
+         "name": "CreateMissingFiles_RenamesObjectWithTakenName",
+         "status": "passed"
+        },
+        {
+         "name": "CreateMissingFiles_WithoutRenameLeavesOutObjectWithTakenName",
+         "status": "passed"
+        },
+        {
+         "name": "IsReadOnly_DefensiveOnInvalidPath",
+         "status": "passed"
+        },
+        {
+         "name": "MoveFile_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "SetFileReadOnly_IgnoresNullData",
+         "status": "passed"
+        },
+        {
+         "name": "IsReadOnly_HandlesNullDataAcrossPaths",
+         "status": "passed"
+        },
+        {
+         "name": "RenameDirectory_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "CreateFile_RejectsFilePathAsTarget",
+         "status": "passed"
+        },
+        {
+         "name": "CreateDirectory_RejectsFilePathAsParent",
+         "status": "passed"
+        },
+        {
+         "name": "SetDirectoryReadOnly_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "MoveDirectory_RejectsFilePathAsDestination",
+         "status": "passed"
+        },
+        {
+         "name": "Clear_ResetsCurrentPathToRoot",
+         "status": "passed"
+        },
+        {
+         "name": "SetCurrentPath_RejectsFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "CreateFile_RejectsReadOnlyDirectory",
+         "status": "passed"
+        },
+        {
+         "name": "MoveFile_RejectsReadOnlyTarget",
+         "status": "passed"
+        },
+        {
+         "name": "DeleteFile_ReportsFailureOnReadOnlyFile",
+         "status": "passed"
+        },
+        {
+         "name": "SaveState_PersistsReadOnlyFlag",
+         "status": "passed"
+        },
+        {
+         "name": "DeleteEmptyDirectory_RejectsReadOnlyParent",
+         "status": "passed"
+        },
+        {
+         "name": "MoveDirectory_RejectsReadOnlySourceParent",
+         "status": "passed"
+        },
+        {
+         "name": "SaveLoad_FidelityRoundTripWithMixedTree",
+         "status": "passed"
+        },
+        {
+         "name": "PathFormEquivalence_AcceptsCanonicalRejectsMalformed",
+         "status": "passed"
+        },
+        {
+         "name": "ManySiblings_FlatLargeDirectoryRoundTrips",
+         "status": "passed"
+        },
+        {
+         "name": "DeepNesting_PathOperationsHandleLongChains",
+         "status": "passed"
+        },
+        {
+         "name": "DeleteEmptyDirectory_RejectsRoot",
+         "status": "passed"
+        },
+        {
+         "name": "Clear_ResetsRootReadOnlyFlag",
+         "status": "passed"
+        },
+        {
+         "name": "CreateFile_RejectsNameContainingSlash",
+         "status": "passed"
+        },
+        {
+         "name": "CreateFile_RejectsEmptyName",
+         "status": "passed"
+        },
+        {
+         "name": "ReadOnly_AncestorBlocksCreateInDescendant",
+         "status": "passed"
+        },
+        {
+         "name": "ReadOnly_AncestorBlocksMoveOutOfLockedSubtree",
+         "status": "passed"
+        },
+        {
+         "name": "SetCurrentPath_CanonicalizesTrailingSlash",
+         "status": "passed"
+        },
+        {
+         "name": "IsPathCorrect_RejectsTrailingSlashOnFilePath",
+         "status": "passed"
+        },
+        {
+         "name": "LocateAndDeleteFile_HonorsReadOnlyAncestor",
+         "status": "passed"
+        },
+        {
+         "name": "CurrentPath_StaysValidAfterDeletingCurrentDirectory",
+         "status": "passed"
+        },
+        {
+         "name": "RenameDirectory_OnReadOnlyDirectory_ReportsFailure",
+         "status": "passed"
+        }
+       ]
+      }
+     ],
+     "screenshots": [],
+     "engine_commit": "44a297b6399b1e4decb405053c12f89f215d33f9"
+    },
+    {
+     "suite": "FocalEngineProjects",
+     "kind": "projects",
+     "passes": 3,
+     "status": "passed",
+     "started": "2026-12-18T13:05:22Z",
+     "finished": "2026-12-18T13:27:49Z",
+     "duration_sec": 1347,
+     "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/50301242439",
+     "commit": {
+      "author": "Azzinoth",
+      "date": "2026-12-18T02:48:57Z",
+      "message": "Version information is now added with fe_add_version_info from FEBasicApplication, removed copies of the version files from VersionInfo.",
+      "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/caa289965fd090a456d1e2827acb82668d551f31"
+     },
+     "project_sources": [
+      {
+       "repository": "Azzinoth/FocalEngineProjects",
+       "ref": "master",
+       "commit": "df5fa04367c54fc17bde2a5e37c62f80839d50ad"
+      }
+     ],
+     "benchmark_commit": "901067423ee16fe9df6256dfc01a3ecaa7ed3627",
+     "machine": {
+      "os": "Windows 11 Enterprise build 26200.9457",
+      "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "driver": "560.94",
+      "ram_gb": 64
+     },
+     "tests": [
+      {
+       "name": "Build (Release)",
+       "status": "passed",
+       "ms": 110878
+      },
+      {
+       "name": "Bistro",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "c8be27fe0ca0d8656bef1b6c409007e98ca898a1",
+       "ms": 15112,
+       "fps_avg": 17.34166666666667,
+       "frame_ms_median": 57.058,
+       "frame_ms_p95": 61.52766666666667,
+       "memory_mb": 2658.4803333333334,
+       "memory_start_mb": 252.93633333333332,
+       "memory_peak_mb": 2730.1366666666668,
+       "passes": [
+        {
+         "load_ms": 34064.0,
+         "fps_avg": 17.42,
+         "frame_ms_median": 56.768,
+         "frame_ms_p95": 61.832,
+         "memory_mb": 2702.406,
+         "memory_start_mb": 285.727,
+         "memory_peak_mb": 2739.371,
+         "gpu_load_before_pct": 0.0,
+         "cpu_load_before_pct": 5.079
+        },
+        {
+         "load_ms": 5706.0,
+         "fps_avg": 16.802,
+         "frame_ms_median": 59.053,
+         "frame_ms_p95": 63.015,
+         "memory_mb": 2641.949,
+         "memory_start_mb": 237.156,
+         "memory_peak_mb": 2731.348,
+         "gpu_load_before_pct": 0.097,
+         "cpu_load_before_pct": 1.06
+        },
+        {
+         "load_ms": 5567.0,
+         "fps_avg": 17.803,
+         "frame_ms_median": 55.353,
+         "frame_ms_p95": 59.736,
+         "memory_mb": 2631.086,
+         "memory_start_mb": 235.926,
+         "memory_peak_mb": 2719.691,
+         "gpu_load_before_pct": 0.113,
+         "cpu_load_before_pct": 1.349
+        }
+       ],
+       "gpu_load_before_pct": 0.113,
+       "cpu_load_before_pct": 5.079
+      },
+      {
+       "name": "Complex_Forest",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "e3109247ff95ad0f77026e43b224d2a40e561108",
+       "ms": 8826,
+       "fps_avg": 58.86233333333333,
+       "frame_ms_median": 16.939,
+       "frame_ms_p95": 17.297666666666668,
+       "memory_mb": 4462.159,
+       "memory_start_mb": 238.53933333333333,
+       "memory_peak_mb": 4629.2863333333335,
+       "passes": [
+        {
+         "load_ms": 19672.0,
+         "fps_avg": 59.398,
+         "frame_ms_median": 16.774,
+         "frame_ms_p95": 17.14,
+         "memory_mb": 4467.422,
+         "memory_start_mb": 239.422,
+         "memory_peak_mb": 4590.266,
+         "gpu_load_before_pct": 0.104,
+         "cpu_load_before_pct": 0.927
+        },
+        {
+         "load_ms": 3493.0,
+         "fps_avg": 58.674,
+         "frame_ms_median": 16.997,
+         "frame_ms_p95": 17.348,
+         "memory_mb": 4467.461,
+         "memory_start_mb": 239.262,
+         "memory_peak_mb": 4647.445,
+         "gpu_load_before_pct": 0.11,
+         "cpu_load_before_pct": 0.478
+        },
+        {
+         "load_ms": 3312.0,
+         "fps_avg": 58.515,
+         "frame_ms_median": 17.046,
+         "frame_ms_p95": 17.405,
+         "memory_mb": 4451.594,
+         "memory_start_mb": 236.934,
+         "memory_peak_mb": 4650.148,
+         "gpu_load_before_pct": 0.114,
+         "cpu_load_before_pct": 1.045
+        }
+       ],
+       "gpu_load_before_pct": 0.114,
+       "cpu_load_before_pct": 1.045
+      },
+      {
+       "name": "Corals",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "26f5d9b59b317fba1bf245cfa59f6fc154a851e6",
+       "ms": 1248,
+       "fps_avg": 289.89733333333334,
+       "frame_ms_median": 3.525333333333333,
+       "frame_ms_p95": 3.709,
+       "memory_mb": 1065.4386666666667,
+       "memory_start_mb": 237.96466666666666,
+       "memory_peak_mb": 1276.0233333333333,
+       "passes": [
+        {
+         "load_ms": 3165.0,
+         "fps_avg": 293.692,
+         "frame_ms_median": 3.48,
+         "frame_ms_p95": 3.657,
+         "memory_mb": 1063.715,
+         "memory_start_mb": 237.953,
+         "memory_peak_mb": 1207.16,
+         "gpu_load_before_pct": 0.095,
+         "cpu_load_before_pct": 2.817
+        },
+        {
+         "load_ms": 288.0,
+         "fps_avg": 288.107,
+         "frame_ms_median": 3.549,
+         "frame_ms_p95": 3.728,
+         "memory_mb": 1063.781,
+         "memory_start_mb": 236.961,
+         "memory_peak_mb": 1307.941,
+         "gpu_load_before_pct": 0.107,
+         "cpu_load_before_pct": 0.851
+        },
+        {
+         "load_ms": 290.0,
+         "fps_avg": 287.893,
+         "frame_ms_median": 3.547,
+         "frame_ms_p95": 3.742,
+         "memory_mb": 1068.82,
+         "memory_start_mb": 238.98,
+         "memory_peak_mb": 1312.969,
+         "gpu_load_before_pct": 0.093,
+         "cpu_load_before_pct": 0.974
+        }
+       ],
+       "gpu_load_before_pct": 0.107,
+       "cpu_load_before_pct": 2.817
+      },
+      {
+       "name": "New_Sponza",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "7d0488849e55e85538a0add2802c4676d15f4e8f",
+       "ms": 3693,
+       "fps_avg": 143.82233333333332,
+       "frame_ms_median": 6.948,
+       "frame_ms_p95": 7.413,
+       "memory_mb": 1884.1366666666668,
+       "memory_start_mb": 240.66666666666666,
+       "memory_peak_mb": 2032.0426666666665,
+       "passes": [
+        {
+         "load_ms": 9610.0,
+         "fps_avg": 143.947,
+         "frame_ms_median": 6.928,
+         "frame_ms_p95": 7.378,
+         "memory_mb": 1875.621,
+         "memory_start_mb": 240.277,
+         "memory_peak_mb": 1938.062,
+         "gpu_load_before_pct": 0.1,
+         "cpu_load_before_pct": 0.527
+        },
+        {
+         "load_ms": 740.0,
+         "fps_avg": 142.915,
+         "frame_ms_median": 6.979,
+         "frame_ms_p95": 7.447,
+         "memory_mb": 1879.984,
+         "memory_start_mb": 237.094,
+         "memory_peak_mb": 2064.582,
+         "gpu_load_before_pct": 0.105,
+         "cpu_load_before_pct": 0.532
+        },
+        {
+         "load_ms": 729.0,
+         "fps_avg": 144.605,
+         "frame_ms_median": 6.937,
+         "frame_ms_p95": 7.414,
+         "memory_mb": 1896.805,
+         "memory_start_mb": 244.629,
+         "memory_peak_mb": 2093.484,
+         "gpu_load_before_pct": 0.097,
+         "cpu_load_before_pct": 1.183
+        }
+       ],
+       "gpu_load_before_pct": 0.105,
+       "cpu_load_before_pct": 1.183
+      },
+      {
+       "name": "Simple_Forest",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "8932bb02ab50fe23bea5a16fb9ae6c935ee2ed80",
+       "ms": 740,
+       "fps_avg": 177.23533333333333,
+       "frame_ms_median": 5.658666666666666,
+       "frame_ms_p95": 5.845,
+       "memory_mb": 876.7746666666667,
+       "memory_start_mb": 239.207,
+       "memory_peak_mb": 1143.6773333333333,
+       "passes": [
+        {
+         "load_ms": 1804.0,
+         "fps_avg": 177.83,
+         "frame_ms_median": 5.638,
+         "frame_ms_p95": 5.828,
+         "memory_mb": 881.484,
+         "memory_start_mb": 237.93,
+         "memory_peak_mb": 1036.188,
+         "gpu_load_before_pct": 0.109,
+         "cpu_load_before_pct": 0.616
+        },
+        {
+         "load_ms": 208.0,
+         "fps_avg": 177.228,
+         "frame_ms_median": 5.661,
+         "frame_ms_p95": 5.838,
+         "memory_mb": 876.242,
+         "memory_start_mb": 242.379,
+         "memory_peak_mb": 1199.434,
+         "gpu_load_before_pct": 0.106,
+         "cpu_load_before_pct": 1.649
+        },
+        {
+         "load_ms": 208.0,
+         "fps_avg": 176.648,
+         "frame_ms_median": 5.677,
+         "frame_ms_p95": 5.869,
+         "memory_mb": 872.598,
+         "memory_start_mb": 237.312,
+         "memory_peak_mb": 1195.41,
+         "gpu_load_before_pct": 0.102,
+         "cpu_load_before_pct": 2.039
+        }
+       ],
+       "gpu_load_before_pct": 0.109,
+       "cpu_load_before_pct": 2.039
+      },
+      {
+       "name": "Simple_Scene",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "61b38616d54ace078cd13e5c22fee3d84a6f7280",
+       "ms": 409,
+       "fps_avg": 662.1726666666667,
+       "frame_ms_median": 1.422,
+       "frame_ms_p95": 1.8126666666666666,
+       "memory_mb": 623.6016666666667,
+       "memory_start_mb": 242.77066666666667,
+       "memory_peak_mb": 887.0706666666666,
+       "passes": [
+        {
+         "load_ms": 929.0,
+         "fps_avg": 663.922,
+         "frame_ms_median": 1.418,
+         "frame_ms_p95": 1.81,
+         "memory_mb": 616.16,
+         "memory_start_mb": 243.336,
+         "memory_peak_mb": 860.016,
+         "gpu_load_before_pct": 0.1,
+         "cpu_load_before_pct": 0.695
+        },
+        {
+         "load_ms": 144.0,
+         "fps_avg": 661.874,
+         "frame_ms_median": 1.422,
+         "frame_ms_p95": 1.812,
+         "memory_mb": 618.418,
+         "memory_start_mb": 235.156,
+         "memory_peak_mb": 888.719,
+         "gpu_load_before_pct": 0.104,
+         "cpu_load_before_pct": 0.722
+        },
+        {
+         "load_ms": 155.0,
+         "fps_avg": 660.722,
+         "frame_ms_median": 1.426,
+         "frame_ms_p95": 1.816,
+         "memory_mb": 636.227,
+         "memory_start_mb": 249.82,
+         "memory_peak_mb": 912.477,
+         "gpu_load_before_pct": 0.106,
+         "cpu_load_before_pct": 0.982
+        }
+       ],
+       "gpu_load_before_pct": 0.106,
+       "cpu_load_before_pct": 0.982
+      },
+      {
+       "name": "Simple_Scene_2",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "4977319a13f61111a152b915a8bc80c4e6fd0ad5",
+       "ms": 775,
+       "fps_avg": 561.0916666666667,
+       "frame_ms_median": 1.7516666666666667,
+       "frame_ms_p95": 2.1163333333333334,
+       "memory_mb": 822.716,
+       "memory_start_mb": 238.36333333333334,
+       "memory_peak_mb": 999.236,
+       "passes": [
+        {
+         "load_ms": 2019.0,
+         "fps_avg": 562.025,
+         "frame_ms_median": 1.749,
+         "frame_ms_p95": 2.12,
+         "memory_mb": 819.383,
+         "memory_start_mb": 235.719,
+         "memory_peak_mb": 920.004,
+         "gpu_load_before_pct": 0.1,
+         "cpu_load_before_pct": 2.236
+        },
+        {
+         "load_ms": 150.0,
+         "fps_avg": 561.52,
+         "frame_ms_median": 1.748,
+         "frame_ms_p95": 2.112,
+         "memory_mb": 825.031,
+         "memory_start_mb": 239.359,
+         "memory_peak_mb": 1056.102,
+         "gpu_load_before_pct": 0.096,
+         "cpu_load_before_pct": 2.076
+        },
+        {
+         "load_ms": 156.0,
+         "fps_avg": 559.73,
+         "frame_ms_median": 1.758,
+         "frame_ms_p95": 2.117,
+         "memory_mb": 823.734,
+         "memory_start_mb": 240.012,
+         "memory_peak_mb": 1021.602,
+         "gpu_load_before_pct": 0.099,
+         "cpu_load_before_pct": 0.719
+        }
+       ],
+       "gpu_load_before_pct": 0.1,
+       "cpu_load_before_pct": 2.236
+      },
+      {
+       "name": "Simple_Scene_3",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "0cc143d463fdcf4a732317ca93f4bab7c13769c2",
+       "ms": 1057,
+       "fps_avg": 567.8236666666667,
+       "frame_ms_median": 1.6613333333333333,
+       "frame_ms_p95": 2.065,
+       "memory_mb": 892.1196666666667,
+       "memory_start_mb": 236.69633333333334,
+       "memory_peak_mb": 1109.75,
+       "passes": [
+        {
+         "load_ms": 2836.0,
+         "fps_avg": 569.153,
+         "frame_ms_median": 1.659,
+         "frame_ms_p95": 2.058,
+         "memory_mb": 899.488,
+         "memory_start_mb": 236.734,
+         "memory_peak_mb": 1046.375,
+         "gpu_load_before_pct": 0.095,
+         "cpu_load_before_pct": 0.784
+        },
+        {
+         "load_ms": 157.0,
+         "fps_avg": 568.205,
+         "frame_ms_median": 1.66,
+         "frame_ms_p95": 2.061,
+         "memory_mb": 893.586,
+         "memory_start_mb": 237.023,
+         "memory_peak_mb": 1144.715,
+         "gpu_load_before_pct": 0.103,
+         "cpu_load_before_pct": 0.616
+        },
+        {
+         "load_ms": 179.0,
+         "fps_avg": 566.113,
+         "frame_ms_median": 1.665,
+         "frame_ms_p95": 2.076,
+         "memory_mb": 883.285,
+         "memory_start_mb": 236.332,
+         "memory_peak_mb": 1138.16,
+         "gpu_load_before_pct": 0.099,
+         "cpu_load_before_pct": 0.897
+        }
+       ],
+       "gpu_load_before_pct": 0.103,
+       "cpu_load_before_pct": 0.897
+      },
+      {
+       "name": "Simple_Scene_4",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "2c3dc14c0d1070a653e8072795a9eeddd2678b85",
+       "ms": 386,
+       "fps_avg": 668.112,
+       "frame_ms_median": 1.4383333333333335,
+       "frame_ms_p95": 1.8116666666666668,
+       "memory_mb": 670.7956666666666,
+       "memory_start_mb": 241.34266666666667,
+       "memory_peak_mb": 869.3149999999999,
+       "passes": [
+        {
+         "load_ms": 884.0,
+         "fps_avg": 670.9,
+         "frame_ms_median": 1.403,
+         "frame_ms_p95": 1.796,
+         "memory_mb": 665.828,
+         "memory_start_mb": 238.547,
+         "memory_peak_mb": 799.887,
+         "gpu_load_before_pct": 0.089,
+         "cpu_load_before_pct": 1.24
+        },
+        {
+         "load_ms": 139.0,
+         "fps_avg": 667.722,
+         "frame_ms_median": 1.453,
+         "frame_ms_p95": 1.816,
+         "memory_mb": 673.582,
+         "memory_start_mb": 239.641,
+         "memory_peak_mb": 900.656,
+         "gpu_load_before_pct": 0.091,
+         "cpu_load_before_pct": 0.877
+        },
+        {
+         "load_ms": 136.0,
+         "fps_avg": 665.714,
+         "frame_ms_median": 1.459,
+         "frame_ms_p95": 1.823,
+         "memory_mb": 672.977,
+         "memory_start_mb": 245.84,
+         "memory_peak_mb": 907.402,
+         "gpu_load_before_pct": 0.099,
+         "cpu_load_before_pct": 1.857
+        }
+       ],
+       "gpu_load_before_pct": 0.099,
+       "cpu_load_before_pct": 1.857
+      },
+      {
+       "name": "Simple_Terrrain",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "3f4b668593de1bb5ed7643f51034cc368e314fc8",
+       "ms": 244,
+       "fps_avg": 545.884,
+       "frame_ms_median": 1.728,
+       "frame_ms_p95": 2.132,
+       "memory_mb": 605.7643333333333,
+       "memory_start_mb": 239.46333333333334,
+       "memory_peak_mb": 860.453,
+       "passes": [
+        {
+         "load_ms": 521.0,
+         "fps_avg": 547.884,
+         "frame_ms_median": 1.723,
+         "frame_ms_p95": 2.123,
+         "memory_mb": 623.656,
+         "memory_start_mb": 239.43,
+         "memory_peak_mb": 853.738,
+         "gpu_load_before_pct": 0.093,
+         "cpu_load_before_pct": 0.836
+        },
+        {
+         "load_ms": 105.0,
+         "fps_avg": 546.511,
+         "frame_ms_median": 1.726,
+         "frame_ms_p95": 2.125,
+         "memory_mb": 598.199,
+         "memory_start_mb": 239.562,
+         "memory_peak_mb": 863.828,
+         "gpu_load_before_pct": 0.098,
+         "cpu_load_before_pct": 0.833
+        },
+        {
+         "load_ms": 106.0,
+         "fps_avg": 543.257,
+         "frame_ms_median": 1.735,
+         "frame_ms_p95": 2.148,
+         "memory_mb": 595.438,
+         "memory_start_mb": 239.398,
+         "memory_peak_mb": 863.793,
+         "gpu_load_before_pct": 0.107,
+         "cpu_load_before_pct": 0.486
+        }
+       ],
+       "gpu_load_before_pct": 0.107,
+       "cpu_load_before_pct": 0.836
+      },
+      {
+       "name": "Simple_Terrrain_2",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "c41c4f9513547d4ced03d46ac68bb924ecffec96",
+       "ms": 1130,
+       "fps_avg": 495.57866666666666,
+       "frame_ms_median": 1.919,
+       "frame_ms_p95": 2.3053333333333335,
+       "memory_mb": 1016.4466666666666,
+       "memory_start_mb": 238.47133333333332,
+       "memory_peak_mb": 1186.2353333333333,
+       "passes": [
+        {
+         "load_ms": 2929.0,
+         "fps_avg": 496.66,
+         "frame_ms_median": 1.907,
+         "frame_ms_p95": 2.304,
+         "memory_mb": 1016.477,
+         "memory_start_mb": 236.945,
+         "memory_peak_mb": 1122.738,
+         "gpu_load_before_pct": 0.093,
+         "cpu_load_before_pct": 0.467
+        },
+        {
+         "load_ms": 214.0,
+         "fps_avg": 496.292,
+         "frame_ms_median": 1.91,
+         "frame_ms_p95": 2.303,
+         "memory_mb": 1019.371,
+         "memory_start_mb": 241.434,
+         "memory_peak_mb": 1216.82,
+         "gpu_load_before_pct": 0.096,
+         "cpu_load_before_pct": 0.672
+        },
+        {
+         "load_ms": 247.0,
+         "fps_avg": 493.784,
+         "frame_ms_median": 1.94,
+         "frame_ms_p95": 2.309,
+         "memory_mb": 1013.492,
+         "memory_start_mb": 237.035,
+         "memory_peak_mb": 1219.148,
+         "gpu_load_before_pct": 0.098,
+         "cpu_load_before_pct": 0.446
+        }
+       ],
+       "gpu_load_before_pct": 0.098,
+       "cpu_load_before_pct": 0.672
+      },
+      {
+       "name": "Simple_Terrrain_Layers",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "c43dec111e52eac6fe917c7721e35e1adad50822",
+       "ms": 611,
+       "fps_avg": 498.2993333333333,
+       "frame_ms_median": 1.901,
+       "frame_ms_p95": 2.308,
+       "memory_mb": 734.3283333333333,
+       "memory_start_mb": 238.26033333333334,
+       "memory_peak_mb": 914.694,
+       "passes": [
+        {
+         "load_ms": 1551.0,
+         "fps_avg": 500.044,
+         "frame_ms_median": 1.893,
+         "frame_ms_p95": 2.305,
+         "memory_mb": 732.012,
+         "memory_start_mb": 235.98,
+         "memory_peak_mb": 847.91,
+         "gpu_load_before_pct": 0.095,
+         "cpu_load_before_pct": 1.354
+        },
+        {
+         "load_ms": 135.0,
+         "fps_avg": 498.466,
+         "frame_ms_median": 1.9,
+         "frame_ms_p95": 2.304,
+         "memory_mb": 739.266,
+         "memory_start_mb": 241.906,
+         "memory_peak_mb": 948.438,
+         "gpu_load_before_pct": 0.095,
+         "cpu_load_before_pct": 0.699
+        },
+        {
+         "load_ms": 146.0,
+         "fps_avg": 496.388,
+         "frame_ms_median": 1.91,
+         "frame_ms_p95": 2.315,
+         "memory_mb": 731.707,
+         "memory_start_mb": 236.895,
+         "memory_peak_mb": 947.734,
+         "gpu_load_before_pct": 0.103,
+         "cpu_load_before_pct": 0.596
+        }
+       ],
+       "gpu_load_before_pct": 0.103,
+       "cpu_load_before_pct": 1.354
+      },
+      {
+       "name": "Sponza_OLD_without_graph",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "357602d136f258bf846d4a801c714b7c79a5e684",
+       "ms": 423,
+       "fps_avg": 469.3346666666667,
+       "frame_ms_median": 2.019,
+       "frame_ms_p95": 2.4166666666666665,
+       "memory_mb": 681.6743333333334,
+       "memory_start_mb": 238.224,
+       "memory_peak_mb": 882.6263333333334,
+       "passes": [
+        {
+         "load_ms": 959.0,
+         "fps_avg": 471.503,
+         "frame_ms_median": 2.011,
+         "frame_ms_p95": 2.405,
+         "memory_mb": 678.98,
+         "memory_start_mb": 236.184,
+         "memory_peak_mb": 866.328,
+         "gpu_load_before_pct": 0.105,
+         "cpu_load_before_pct": 0.687
+        },
+        {
+         "load_ms": 155.0,
+         "fps_avg": 468.889,
+         "frame_ms_median": 2.02,
+         "frame_ms_p95": 2.417,
+         "memory_mb": 684.305,
+         "memory_start_mb": 236.496,
+         "memory_peak_mb": 890.926,
+         "gpu_load_before_pct": 0.081,
+         "cpu_load_before_pct": 1.035
+        },
+        {
+         "load_ms": 155.0,
+         "fps_avg": 467.612,
+         "frame_ms_median": 2.026,
+         "frame_ms_p95": 2.428,
+         "memory_mb": 681.738,
+         "memory_start_mb": 241.992,
+         "memory_peak_mb": 890.625,
+         "gpu_load_before_pct": 0.1,
+         "cpu_load_before_pct": 0.957
+        }
+       ],
+       "gpu_load_before_pct": 0.105,
+       "cpu_load_before_pct": 1.035
+      },
+      {
+       "name": "Tower Defence_Scripts",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "142064777d3716a1d63ca8b394b19d900d5f7ae2",
+       "ms": 230,
+       "fps_avg": 441.26933333333335,
+       "frame_ms_median": 2.166333333333333,
+       "frame_ms_p95": 2.5363333333333333,
+       "memory_mb": 815.0523333333333,
+       "memory_start_mb": 238.965,
+       "memory_peak_mb": 1357.9193333333333,
+       "passes": [
+        {
+         "load_ms": 462.0,
+         "fps_avg": 442.844,
+         "frame_ms_median": 2.157,
+         "frame_ms_p95": 2.527,
+         "memory_mb": 814.473,
+         "memory_start_mb": 236.789,
+         "memory_peak_mb": 1377.445,
+         "gpu_load_before_pct": 0.096,
+         "cpu_load_before_pct": 1.745
+        },
+        {
+         "load_ms": 113.0,
+         "fps_avg": 441.035,
+         "frame_ms_median": 2.165,
+         "frame_ms_p95": 2.541,
+         "memory_mb": 813.938,
+         "memory_start_mb": 238.547,
+         "memory_peak_mb": 1336.887,
+         "gpu_load_before_pct": 0.098,
+         "cpu_load_before_pct": 3.201
+        },
+        {
+         "load_ms": 115.0,
+         "fps_avg": 439.929,
+         "frame_ms_median": 2.177,
+         "frame_ms_p95": 2.541,
+         "memory_mb": 816.746,
+         "memory_start_mb": 241.559,
+         "memory_peak_mb": 1359.426,
+         "gpu_load_before_pct": 0.102,
+         "cpu_load_before_pct": 0.861
+        }
+       ],
+       "gpu_load_before_pct": 0.102,
+       "cpu_load_before_pct": 3.201
+      },
+      {
+       "name": "Volumetric",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects",
+       "tree": "dd38e75ba350b2e3c2928997f76bcec6a0d3c71f",
+       "ms": 257,
+       "fps_avg": 515.5476666666666,
+       "frame_ms_median": 1.8413333333333335,
+       "frame_ms_p95": 2.255,
+       "memory_mb": 719.0923333333334,
+       "memory_start_mb": 238.45433333333332,
+       "memory_peak_mb": 974.0559999999999,
+       "passes": [
+        {
+         "load_ms": 484.0,
+         "fps_avg": 517.078,
+         "frame_ms_median": 1.836,
+         "frame_ms_p95": 2.254,
+         "memory_mb": 709.07,
+         "memory_start_mb": 238.797,
+         "memory_peak_mb": 979.781,
+         "gpu_load_before_pct": 0.103,
+         "cpu_load_before_pct": 0.908
+        },
+        {
+         "load_ms": 146.0,
+         "fps_avg": 515.049,
+         "frame_ms_median": 1.844,
+         "frame_ms_p95": 2.256,
+         "memory_mb": 723.258,
+         "memory_start_mb": 238.863,
+         "memory_peak_mb": 973.035,
+         "gpu_load_before_pct": 0.091,
+         "cpu_load_before_pct": 1.824
+        },
+        {
+         "load_ms": 140.0,
+         "fps_avg": 514.516,
+         "frame_ms_median": 1.844,
+         "frame_ms_p95": 2.255,
+         "memory_mb": 724.949,
+         "memory_start_mb": 237.703,
+         "memory_peak_mb": 969.352,
+         "gpu_load_before_pct": 0.102,
+         "cpu_load_before_pct": 0.884
+        }
+       ],
+       "gpu_load_before_pct": 0.103,
+       "cpu_load_before_pct": 1.824
+      }
+     ],
+     "screenshots": [
+      {
+       "scene": "Bistro",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Bistro.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Bistro.jpg",
+       "status": "passed",
+       "diff_pct": 0.399,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Bistro.jpg",
+       "reference": "references/editor/2/fedb1b0f-f19a-4359-b8fb-e968bb1c1cd8.png"
+      },
+      {
+       "scene": "Complex_Forest",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Complex_Forest.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Complex_Forest.jpg",
+       "status": "passed",
+       "diff_pct": 1.066,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Complex_Forest.jpg",
+       "reference": "references/editor/2/3a1fbe3f-0a31-5be7-8df6-2fb56dca5a2f.png"
+      },
+      {
+       "scene": "Corals",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Corals.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Corals.jpg",
+       "status": "passed",
+       "diff_pct": 0.572,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Corals.jpg",
+       "reference": "references/editor/2/77a800b2-2dd4-57bc-b959-6014ff15067d.png"
+      },
+      {
+       "scene": "New_Sponza",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/New_Sponza.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/New_Sponza.jpg",
+       "status": "passed",
+       "diff_pct": 0.499,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/New_Sponza.jpg",
+       "reference": "references/editor/2/fda7bff8-eb89-485c-af08-14f2fe389e4d.png"
+      },
+      {
+       "scene": "Simple_Forest",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Forest.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Forest.jpg",
+       "status": "passed",
+       "diff_pct": 0.708,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Forest.jpg",
+       "reference": "references/editor/2/e22ce3e4-0b29-5ff8-bf22-3ec74d6763d3.png"
+      },
+      {
+       "scene": "Simple_Scene",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Scene.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Scene.jpg",
+       "status": "passed",
+       "diff_pct": 0.507,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Scene.jpg",
+       "reference": "references/editor/2/b684c5a5-085b-57c4-8889-0478963ac05d.png"
+      },
+      {
+       "scene": "Simple_Scene_2",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Scene_2.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Scene_2.jpg",
+       "status": "passed",
+       "diff_pct": 0.701,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Scene_2.jpg",
+       "reference": "references/editor/2/1e093847-a671-561f-ae87-f4fb241025d3.png"
+      },
+      {
+       "scene": "Simple_Scene_3",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Scene_3.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Scene_3.jpg",
+       "status": "passed",
+       "diff_pct": 0.766,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Scene_3.jpg",
+       "reference": "references/editor/2/cf1e1b35-79f9-5d4a-a578-73112e029ceb.png"
+      },
+      {
+       "scene": "Simple_Scene_4",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Scene_4.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Scene_4.jpg",
+       "status": "passed",
+       "diff_pct": 0.69,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Scene_4.jpg",
+       "reference": "references/editor/2/eb47de18-dce6-5e2c-979f-676cfba338e9.png"
+      },
+      {
+       "scene": "Simple_Terrrain",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Terrrain.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Terrrain.jpg",
+       "status": "passed",
+       "diff_pct": 0.513,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Terrrain.jpg",
+       "reference": "references/editor/2/045cd749-fd86-524d-ab5f-dcc32a2bbb30.png"
+      },
+      {
+       "scene": "Simple_Terrrain_2",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Terrrain_2.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Terrrain_2.jpg",
+       "status": "passed",
+       "diff_pct": 0.531,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Terrrain_2.jpg",
+       "reference": "references/editor/2/2460e420-8cb8-5553-8da6-878789ada998.png"
+      },
+      {
+       "scene": "Simple_Terrrain_Layers",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Simple_Terrrain_Layers.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Simple_Terrrain_Layers.jpg",
+       "status": "passed",
+       "diff_pct": 0.496,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Simple_Terrrain_Layers.jpg",
+       "reference": "references/editor/2/e3b6cc59-71f7-59b0-aac9-1739d8e9db60.png"
+      },
+      {
+       "scene": "Sponza_OLD_without_graph",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Sponza_OLD_without_graph.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Sponza_OLD_without_graph.jpg",
+       "status": "passed",
+       "diff_pct": 0.76,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Sponza_OLD_without_graph.jpg",
+       "reference": "references/editor/2/18c74324-89ca-5f4b-974a-fd136924c6a0.png"
+      },
+      {
+       "scene": "Tower Defence_Scripts",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Tower_Defence_Scripts.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Tower_Defence_Scripts.jpg",
+       "status": "passed",
+       "diff_pct": 0.286,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Tower_Defence_Scripts.jpg",
+       "reference": "references/editor/2/30e57a71-2894-57a8-96f6-6062efa9596f.png"
+      },
+      {
+       "scene": "Volumetric",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/Volumetric.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/thumbs/Volumetric.jpg",
+       "status": "passed",
+       "diff_pct": 0.502,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects/differences/Volumetric.jpg",
+       "reference": "references/editor/2/269bb469-b8e0-4034-ba32-cecfbc076e21.png"
+      }
+     ],
+     "engine_commit": "44a297b6399b1e4decb405053c12f89f215d33f9"
+    },
+    {
+     "suite": "FocalEngineProjects-DwarvenDungeon",
+     "kind": "projects",
+     "passes": 3,
+     "status": "passed",
+     "started": "2026-12-18T13:05:22Z",
+     "finished": "2026-12-18T13:27:49Z",
+     "duration_sec": 1347,
+     "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/50301242439",
+     "commit": {
+      "author": "Azzinoth",
+      "date": "2026-12-18T02:48:57Z",
+      "message": "Version information is now added with fe_add_version_info from FEBasicApplication, removed copies of the version files from VersionInfo.",
+      "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/caa289965fd090a456d1e2827acb82668d551f31"
+     },
+     "project_sources": [
+      {
+       "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+       "ref": "master",
+       "commit": "72de7c4f80e7a9fcf66d06a7ae5594a692fa7c92"
+      }
+     ],
+     "benchmark_commit": "901067423ee16fe9df6256dfc01a3ecaa7ed3627",
+     "machine": {
+      "os": "Windows 11 Enterprise build 26200.9457",
+      "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "driver": "560.94",
+      "ram_gb": 64
+     },
+     "tests": [
+      {
+       "name": "Build (Release)",
+       "status": "passed",
+       "ms": 110878
+      },
+      {
+       "name": "POLYGON_Dwarven_Dungeon_Map",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+       "tree": "4ada91fe7097883746777a2798e126b0293c0a34",
+       "ms": 2801,
+       "fps_avg": 13.504666666666667,
+       "frame_ms_median": 73.84966666666666,
+       "frame_ms_p95": 75.84033333333333,
+       "memory_mb": 696.9716666666667,
+       "memory_start_mb": 240.66933333333333,
+       "memory_peak_mb": 935.5506666666666,
+       "passes": [
+        {
+         "load_ms": 6819.0,
+         "fps_avg": 13.549,
+         "frame_ms_median": 73.39,
+         "frame_ms_p95": 76.342,
+         "memory_mb": 698.602,
+         "memory_start_mb": 239.16,
+         "memory_peak_mb": 942.387,
+         "gpu_load_before_pct": 0.106,
+         "cpu_load_before_pct": 0.466
+        },
+        {
+         "load_ms": 809.0,
+         "fps_avg": 13.465,
+         "frame_ms_median": 74.127,
+         "frame_ms_p95": 75.679,
+         "memory_mb": 696.215,
+         "memory_start_mb": 241.094,
+         "memory_peak_mb": 930.398,
+         "gpu_load_before_pct": 0.104,
+         "cpu_load_before_pct": 1.212
+        },
+        {
+         "load_ms": 774.0,
+         "fps_avg": 13.5,
+         "frame_ms_median": 74.032,
+         "frame_ms_p95": 75.5,
+         "memory_mb": 696.098,
+         "memory_start_mb": 241.754,
+         "memory_peak_mb": 933.867,
+         "gpu_load_before_pct": 0.101,
+         "cpu_load_before_pct": 0.746
+        }
+       ],
+       "gpu_load_before_pct": 0.106,
+       "cpu_load_before_pct": 1.212
+      }
+     ],
+     "screenshots": [
+      {
+       "scene": "POLYGON_Dwarven_Dungeon_Map",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-DwarvenDungeon/POLYGON_Dwarven_Dungeon_Map.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-DwarvenDungeon/thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+       "status": "passed",
+       "diff_pct": 0.749,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-DwarvenDungeon/differences/POLYGON_Dwarven_Dungeon_Map.jpg",
+       "reference": "references/editor/2/001bc0a8-e135-4da8-b095-979aabf50746.png"
+      }
+     ],
+     "engine_commit": "44a297b6399b1e4decb405053c12f89f215d33f9"
+    },
+    {
+     "suite": "FocalEngineProjects-TopDownAdventure",
+     "kind": "projects",
+     "passes": 3,
+     "status": "passed",
+     "started": "2026-12-18T13:05:22Z",
+     "finished": "2026-12-18T13:27:49Z",
+     "duration_sec": 1347,
+     "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/50301242439",
+     "commit": {
+      "author": "Azzinoth",
+      "date": "2026-12-18T02:48:57Z",
+      "message": "Version information is now added with fe_add_version_info from FEBasicApplication, removed copies of the version files from VersionInfo.",
+      "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/caa289965fd090a456d1e2827acb82668d551f31"
+     },
+     "project_sources": [
+      {
+       "repository": "Azzinoth/FocalEngineProjects-TopDownAdventure",
+       "ref": "master",
+       "commit": "889f247ff79f43c6135eafbff19125c059a063b9"
+      }
+     ],
+     "benchmark_commit": "901067423ee16fe9df6256dfc01a3ecaa7ed3627",
+     "machine": {
+      "os": "Windows 11 Enterprise build 26200.9457",
+      "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "driver": "560.94",
+      "ram_gb": 64
+     },
+     "tests": [
+      {
+       "name": "Build (Release)",
+       "status": "passed",
+       "ms": 110878
+      },
+      {
+       "name": "TopDownAdventure",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineProjects-TopDownAdventure",
+       "tree": "11e2e245b2e41394594b17f66c8d9a0cd5d8213d",
+       "ms": 363,
+       "fps_avg": 65.679,
+       "frame_ms_median": 15.203,
+       "frame_ms_p95": 16.054666666666666,
+       "memory_mb": 651.5169999999999,
+       "memory_start_mb": 238.664,
+       "memory_peak_mb": 879.7056666666666,
+       "passes": [
+        {
+         "load_ms": 670.0,
+         "fps_avg": 66.439,
+         "frame_ms_median": 15.038,
+         "frame_ms_p95": 15.949,
+         "memory_mb": 648.68,
+         "memory_start_mb": 237.191,
+         "memory_peak_mb": 878.031,
+         "gpu_load_before_pct": 0.109,
+         "cpu_load_before_pct": 1.151
+        },
+        {
+         "load_ms": 210.0,
+         "fps_avg": 66.042,
+         "frame_ms_median": 15.092,
+         "frame_ms_p95": 16.041,
+         "memory_mb": 650.492,
+         "memory_start_mb": 239.082,
+         "memory_peak_mb": 879.133,
+         "gpu_load_before_pct": 0.112,
+         "cpu_load_before_pct": 0.807
+        },
+        {
+         "load_ms": 210.0,
+         "fps_avg": 64.556,
+         "frame_ms_median": 15.479,
+         "frame_ms_p95": 16.174,
+         "memory_mb": 655.379,
+         "memory_start_mb": 239.719,
+         "memory_peak_mb": 881.953,
+         "gpu_load_before_pct": 0.112,
+         "cpu_load_before_pct": 1.696
+        }
+       ],
+       "gpu_load_before_pct": 0.112,
+       "cpu_load_before_pct": 1.696
+      }
+     ],
+     "screenshots": [
+      {
+       "scene": "TopDownAdventure",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-TopDownAdventure/TopDownAdventure.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-TopDownAdventure/thumbs/TopDownAdventure.jpg",
+       "status": "passed",
+       "diff_pct": 0.41,
+       "max_diff_pct": 20.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-TopDownAdventure/differences/TopDownAdventure.jpg",
+       "reference": "references/editor/2/9d004811-4cb5-40cc-9974-10917d3011e3.png"
+      }
+     ],
+     "engine_commit": "44a297b6399b1e4decb405053c12f89f215d33f9"
+    },
+    {
+     "suite": "FocalEngineScriptedTests",
+     "kind": "scripted",
+     "passes": 1,
+     "status": "passed",
+     "started": "2026-12-18T13:05:22Z",
+     "finished": "2026-12-18T13:27:49Z",
+     "duration_sec": 1347,
+     "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/50301242439",
+     "commit": {
+      "author": "Azzinoth",
+      "date": "2026-12-18T02:48:57Z",
+      "message": "Version information is now added with fe_add_version_info from FEBasicApplication, removed copies of the version files from VersionInfo.",
+      "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/caa289965fd090a456d1e2827acb82668d551f31"
+     },
+     "project_sources": [
+      {
+       "repository": "Azzinoth/FocalEngineScriptedTests",
+       "ref": "master",
+       "commit": "ba205140bf9be32ac8c3faadf14070b6fbe8353e"
+      }
+     ],
+     "benchmark_commit": "901067423ee16fe9df6256dfc01a3ecaa7ed3627",
+     "machine": {
+      "os": "Windows 11 Enterprise build 26200.9457",
+      "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "driver": "560.94",
+      "ram_gb": 64
+     },
+     "tests": [
+      {
+       "name": "Build (Release)",
+       "status": "passed",
+       "ms": 110878
+      },
+      {
+       "name": "ImportAndPlace",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineScriptedTests",
+       "ms": 2773,
+       "checks": [
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "New project is in the project list",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "New project is opened with one scene window",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log after the project is created and opened",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Scene of the new project has an editor camera",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "OBJ file is imported as one object",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Imported object is a mesh",
+         "status": "passed"
+        },
+        {
+         "actual": "5024",
+         "expected": "5024",
+         "name": "Mesh has all triangles of the file",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "Albedo PNG is imported as one object",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "Normal PNG is imported as one object",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Albedo texture was read from its file",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Normal texture was read from its file",
+         "status": "passed"
+        },
+        {
+         "actual": "2048",
+         "expected": "2048",
+         "name": "Albedo texture width",
+         "status": "passed"
+        },
+        {
+         "actual": "2048",
+         "expected": "2048",
+         "name": "Albedo texture height",
+         "status": "passed"
+        },
+        {
+         "actual": "2048",
+         "expected": "2048",
+         "name": "Normal texture width",
+         "status": "passed"
+        },
+        {
+         "actual": "2048",
+         "expected": "2048",
+         "name": "Normal texture height",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Material has the albedo texture",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Material has the normal texture",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Game model has the mesh",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Game model has the material",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Donut.obj_0 is in content browser",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Donut_Albedo is in content browser",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Donut_Normal is in content browser",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Donut material is in content browser",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Donut is in content browser",
+         "status": "passed"
+        },
+        {
+         "actual": "18",
+         "expected": "18",
+         "name": "Scene has one more entity",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Entity has a game model component",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Loading finished",
+         "status": "passed"
+        },
+        {
+         "actual": "11.40% of pixels different",
+         "expected": "at least 5.00% of pixels different",
+         "name": "Model is visible in the scene",
+         "status": "passed"
+        },
+        {
+         "actual": "0.43% of pixels different from reference",
+         "expected": "at most 2.00% of pixels different from reference",
+         "name": "Editor window looks like its reference",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log after import and placing the model",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Game camera is set as main camera of the scene",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Scene window still uses editor camera",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Editor is in game mode",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "Game mode runs a copy of the scene",
+         "status": "passed"
+        },
+        {
+         "actual": "2",
+         "expected": "2",
+         "name": "Game mode scene has a window of its own",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Game mode scene is shown through the game camera",
+         "status": "passed"
+        },
+        {
+         "actual": "59.64% of pixels different",
+         "expected": "at least 5.00% of pixels different",
+         "name": "Game camera shows the scene from another side",
+         "status": "passed"
+        },
+        {
+         "actual": "0.00% of pixels different from reference",
+         "expected": "at most 2.00% of pixels different from reference",
+         "name": "Game mode looks like its reference",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log after game mode is started",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Editor is not in game mode",
+         "status": "passed"
+        },
+        {
+         "actual": "0",
+         "expected": "0",
+         "name": "Game mode scene is removed",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "Only the window of the scene is left",
+         "status": "passed"
+        },
+        {
+         "actual": "0.00% of pixels different",
+         "expected": "at most 0.50% of pixels different",
+         "name": "Scene looks the same after game mode",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log after game mode is stopped",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Window is minimized",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Window is restored",
+         "status": "passed"
+        },
+        {
+         "actual": "0.00% of pixels different",
+         "expected": "at most 0.50% of pixels different",
+         "name": "Editor window looks the same after it was minimized and restored",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log after the window was minimized and restored",
+         "status": "passed"
+        }
+       ],
+       "metrics": {
+        "cpu_load_before_pct": 0.96,
+        "gpu_load_before_pct": 0.108,
+        "memory_mb": 699.766,
+        "memory_peak_mb": 991.867,
+        "memory_start_mb": 237.031
+       },
+       "gpu_load_before_pct": 0.108,
+       "cpu_load_before_pct": 0.96
+      },
+      {
+       "name": "PlayerToTrainingRoom",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineScriptedTests",
+       "ms": 58763,
+       "checks": [
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Project is downloaded from its repository",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Editor has the project in its list",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Project finished loading",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Starting scene is Level1",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Project has its script module",
+         "status": "passed"
+        },
+        {
+         "actual": "built and loaded",
+         "expected": "built and loaded",
+         "name": "Script module is built for this engine and loaded",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log after the script module is built",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "Game mode runs a copy of the scene",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "Game has one player",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "Game has one game camera",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Game is shown through the game camera",
+         "status": "passed"
+        },
+        {
+         "actual": "script component with a loaded script",
+         "expected": "script component with a loaded script",
+         "name": "Player has a running script",
+         "status": "passed"
+        },
+        {
+         "actual": "PlayerController",
+         "expected": "PlayerController",
+         "name": "Script of the player",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Script of the player is from the project's module",
+         "status": "passed"
+        },
+        {
+         "actual": "(8.000, 4.500, -17.000)",
+         "expected": "(8.000, 4.500, -17.000) +- 0.01",
+         "name": "Player stands at its start",
+         "status": "passed"
+        },
+        {
+         "actual": "(-22.430, 14.792, -22.430)",
+         "expected": "(-22.430, 14.792, -22.430) +- 0.01",
+         "name": "Camera is behind the player at the start",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Loading finished before the first image",
+         "status": "passed"
+        },
+        {
+         "actual": "0.00% of pixels different from reference",
+         "expected": "at most 2.00% of pixels different from reference",
+         "name": "Start looks like its reference",
+         "status": "passed"
+        },
+        {
+         "actual": "(8.340, 4.500, -9.950)",
+         "expected": "(8.250, 4.500, -10.000) within 0.27 m",
+         "name": "Player reaches TopOfStairs",
+         "status": "passed"
+        },
+        {
+         "actual": "4.5",
+         "expected": "4.5 +- 0.05",
+         "name": "Player stands on the floor at TopOfStairs",
+         "status": "passed"
+        },
+        {
+         "actual": "(-22.430, 14.792, -22.430)",
+         "expected": "(-22.430, 14.792, -22.430) +- 0.01",
+         "name": "Camera is behind the player at TopOfStairs",
+         "status": "passed"
+        },
+        {
+         "actual": "1.14% of pixels different from reference",
+         "expected": "at most 3.24% of pixels different from reference",
+         "name": "TopOfStairs looks like its reference",
+         "status": "passed"
+        },
+        {
+         "actual": "(6.792, 0.500, 8.633)",
+         "expected": "(6.750, 0.500, 8.750) within 0.26 m",
+         "name": "Player reaches BelowStairs",
+         "status": "passed"
+        },
+        {
+         "actual": "0.5",
+         "expected": "0.5 +- 0.05",
+         "name": "Player stands on the floor at BelowStairs",
+         "status": "passed"
+        },
+        {
+         "actual": "(-22.430, 14.792, -22.430)",
+         "expected": "(-22.430, 14.792, -22.430) +- 0.01",
+         "name": "Camera is behind the player at BelowStairs",
+         "status": "passed"
+        },
+        {
+         "actual": "1.40% of pixels different from reference",
+         "expected": "at most 3.12% of pixels different from reference",
+         "name": "BelowStairs looks like its reference",
+         "status": "passed"
+        },
+        {
+         "actual": "(20.526, 0.500, 29.647)",
+         "expected": "(20.500, 0.500, 29.750) within 0.26 m",
+         "name": "Player reaches Corridor",
+         "status": "passed"
+        },
+        {
+         "actual": "0.5",
+         "expected": "0.5 +- 0.05",
+         "name": "Player stands on the floor at Corridor",
+         "status": "passed"
+        },
+        {
+         "actual": "(-22.430, 14.792, -22.430)",
+         "expected": "(-22.430, 14.792, -22.430) +- 0.01",
+         "name": "Camera is behind the player at Corridor",
+         "status": "passed"
+        },
+        {
+         "actual": "1.56% of pixels different from reference",
+         "expected": "at most 3.12% of pixels different from reference",
+         "name": "Corridor looks like its reference",
+         "status": "passed"
+        },
+        {
+         "actual": "cosine 0.99928",
+         "expected": "cosine >= 0.9",
+         "name": "Player looks where it walks in the corridor",
+         "status": "passed"
+        },
+        {
+         "actual": "(44.330, 0.500, 26.355)",
+         "expected": "(44.250, 0.500, 26.250) within 0.27 m",
+         "name": "Player reaches TrainingRoom",
+         "status": "passed"
+        },
+        {
+         "actual": "0.500001",
+         "expected": "0.5 +- 0.05",
+         "name": "Player stands on the floor at TrainingRoom",
+         "status": "passed"
+        },
+        {
+         "actual": "(-22.430, 14.792, -22.430)",
+         "expected": "(-22.430, 14.792, -22.430) +- 0.01",
+         "name": "Camera is behind the player at TrainingRoom",
+         "status": "passed"
+        },
+        {
+         "actual": "1.36% of pixels different from reference",
+         "expected": "at most 3.24% of pixels different from reference",
+         "name": "TrainingRoom looks like its reference",
+         "status": "passed"
+        },
+        {
+         "actual": "on the floor",
+         "expected": "never more than 1 m under the floor",
+         "name": "Player stays on the floor while it walks",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log while the player walks",
+         "status": "passed"
+        }
+       ],
+       "metrics": {
+        "cpu_load_before_pct": 0.542,
+        "gpu_load_before_pct": 0.114,
+        "memory_mb": 654.492,
+        "memory_peak_mb": 1126.82,
+        "memory_start_mb": 237.859
+       },
+       "gpu_load_before_pct": 0.114,
+       "cpu_load_before_pct": 0.542
+      },
+      {
+       "name": "ShaderWindow",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineScriptedTests",
+       "ms": 1631,
+       "checks": [
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "New project is in the project list",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "New project is opened with one scene window",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Scene of the new project has an editor camera",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Engine has the plane mesh, the solid color material and the PBR shader",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Loading finished",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Stages of the shaders have one main with its brace on the next line",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader window is opened",
+         "status": "passed"
+        },
+        {
+         "actual": "Vertex",
+         "expected": "Vertex",
+         "name": "Stage shown when the window opens",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No problems list before the first compile",
+         "status": "passed"
+        },
+        {
+         "actual": "Fragment",
+         "expected": "Fragment",
+         "name": "Stage shown after a click on the second tab",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Problems list is shown after a compile with mistakes",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader in use is not replaced by a text with mistakes",
+         "status": "passed"
+        },
+        {
+         "actual": "Vertex",
+         "expected": "Vertex",
+         "name": "Stage shown after the compile is the stage of the first problem",
+         "status": "passed"
+        },
+        {
+         "actual": "Fragment",
+         "expected": "Fragment",
+         "name": "Stage shown after a click on the last problem",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Problems list is still shown with a mistake in one stage",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader in use is not replaced while one stage has a mistake",
+         "status": "passed"
+        },
+        {
+         "actual": "Vertex",
+         "expected": "Vertex",
+         "name": "Stage shown after the compile is the stage of the problem that is left",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No problems list after the lines of both problems are comments",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader in use has the new text of the vertex stage",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader in use has the new text of the fragment stage",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Problems list is shown for stages that do not link",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader in use is not replaced by stages that do not link",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No problems list after the two lines of the fragment stage are comments",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader in use has the lines that were typed for the link problem",
+         "status": "passed"
+        },
+        {
+         "actual": "no compile errors and link errors",
+         "expected": "no compile errors and link errors",
+         "name": "Stages that were not accepted compile and do not link",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Fragment stage of the PBR shader has the material textures macro",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader window is opened for the PBR shader",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Problems list is shown for the PBR shader",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "PBR shader in use is not replaced by a text with a mistake",
+         "status": "passed"
+        },
+        {
+         "actual": "Fragment",
+         "expected": "Fragment",
+         "name": "Stage shown after the compile of the PBR shader",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No problems list after the line of the PBR problem is a comment",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "PBR shader in use has the new text",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader window is opened again",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No problems list when the window is opened again",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No values panel for a shader without @DEBUG@ lines",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader with @DEBUG@ lines compiles",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No values panel in a build without read back",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Shader compiles after the @DEBUG@ lines are deleted",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "No values panel after the @DEBUG@ lines are deleted",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Close button of the title bar closes the window",
+         "status": "passed"
+        }
+       ],
+       "metrics": {
+        "cpu_load_before_pct": 2.046,
+        "gpu_load_before_pct": 0.108,
+        "memory_mb": 824.059,
+        "memory_peak_mb": 844.75,
+        "memory_start_mb": 239.531
+       },
+       "gpu_load_before_pct": 0.108,
+       "cpu_load_before_pct": 2.046
+      },
+      {
+       "name": "TerrainMouseInteraction",
+       "status": "passed",
+       "source": "Azzinoth/FocalEngineScriptedTests",
+       "ms": 4051,
+       "checks": [
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "New project is in the project list",
+         "status": "passed"
+        },
+        {
+         "actual": "1",
+         "expected": "1",
+         "name": "New project is opened with one scene window",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Scene of the new project has an editor camera",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Loading finished",
+         "status": "passed"
+        },
+        {
+         "actual": "(928, 440)",
+         "expected": "(928.049, 440.878)",
+         "name": "Editor gets the position of the mouse",
+         "status": "passed"
+        },
+        {
+         "actual": "9",
+         "expected": "9",
+         "name": "Points of Left terrain that are in the scene window",
+         "status": "passed"
+        },
+        {
+         "actual": "9 of 9",
+         "expected": "9 of 9",
+         "name": "Clicks on Left terrain that selected it",
+         "status": "passed"
+        },
+        {
+         "actual": "9",
+         "expected": "9",
+         "name": "Points of Right terrain that are in the scene window",
+         "status": "passed"
+        },
+        {
+         "actual": "9 of 9",
+         "expected": "9 of 9",
+         "name": "Clicks on Right terrain that selected it",
+         "status": "passed"
+        },
+        {
+         "actual": "nothing",
+         "expected": "nothing",
+         "name": "Click between the terrains selects",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Editor has the inspector window",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Brush point of Left terrain is in the scene window",
+         "status": "passed"
+        },
+        {
+         "actual": "Left terrain",
+         "expected": "Left terrain",
+         "name": "Click on Left terrain before the brush selects",
+         "status": "passed"
+        },
+        {
+         "actual": "0 m",
+         "expected": "less than 0.01 m",
+         "name": "Brush held in the inspector does not change Left terrain",
+         "status": "passed"
+        },
+        {
+         "actual": "0 m",
+         "expected": "less than 0.01 m",
+         "name": "Brush held beside the terrains does not change Left terrain",
+         "status": "passed"
+        },
+        {
+         "actual": "0.725109 m",
+         "expected": "more than 0.05 m",
+         "name": "Raise brush raises Left terrain",
+         "status": "passed"
+        },
+        {
+         "actual": "highest at (x, z) (-193.5, 6.5)",
+         "expected": "(-192.9, 5.9) within 11.92 m",
+         "name": "Left terrain is raised under the mouse",
+         "status": "passed"
+        },
+        {
+         "actual": "true",
+         "expected": "true",
+         "name": "Brush point of Right terrain is in the scene window",
+         "status": "passed"
+        },
+        {
+         "actual": "Right terrain",
+         "expected": "Right terrain",
+         "name": "Click on Right terrain before the brush selects",
+         "status": "passed"
+        },
+        {
+         "actual": "0 m",
+         "expected": "less than 0.01 m",
+         "name": "Brush held in the inspector does not change Right terrain",
+         "status": "passed"
+        },
+        {
+         "actual": "0 m",
+         "expected": "less than 0.01 m",
+         "name": "Brush held beside the terrains does not change Right terrain",
+         "status": "passed"
+        },
+        {
+         "actual": "1.38796 m",
+         "expected": "more than 0.05 m",
+         "name": "Raise brush raises Right terrain",
+         "status": "passed"
+        },
+        {
+         "actual": "highest at (x, z) (213.1, 51.4)",
+         "expected": "(211.8, 51.4) within 13.84 m",
+         "name": "Right terrain is raised under the mouse",
+         "status": "passed"
+        },
+        {
+         "actual": "0 errors",
+         "expected": "0 errors",
+         "name": "No errors in the log after the clicks and the brush",
+         "status": "passed"
+        }
+       ],
+       "metrics": {
+        "cpu_load_before_pct": 0.58,
+        "gpu_load_before_pct": 0.121,
+        "memory_mb": 557.438,
+        "memory_peak_mb": 799.812,
+        "memory_start_mb": 236.199
+       },
+       "gpu_load_before_pct": 0.121,
+       "cpu_load_before_pct": 0.58
+      }
+     ],
+     "screenshots": [
+      {
+       "scene": "ImportAndPlace: EmptyScene",
+       "test": "ImportAndPlace",
+       "image": "EmptyScene",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_EmptyScene.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_EmptyScene.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ImportAndPlace: SceneWithModel",
+       "test": "ImportAndPlace",
+       "image": "SceneWithModel",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_SceneWithModel.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_SceneWithModel.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ImportAndPlace: EditorWithModel",
+       "test": "ImportAndPlace",
+       "image": "EditorWithModel",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_EditorWithModel.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_EditorWithModel.jpg",
+       "status": "passed",
+       "diff_pct": 0.428,
+       "max_diff_pct": 2.0,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/differences/ImportAndPlace_EditorWithModel.jpg"
+      },
+      {
+       "scene": "ImportAndPlace: SceneBeforeGameMode",
+       "test": "ImportAndPlace",
+       "image": "SceneBeforeGameMode",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_SceneBeforeGameMode.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_SceneBeforeGameMode.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ImportAndPlace: GameMode",
+       "test": "ImportAndPlace",
+       "image": "GameMode",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_GameMode.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_GameMode.jpg",
+       "status": "passed",
+       "diff_pct": 0.0,
+       "max_diff_pct": 2.0
+      },
+      {
+       "scene": "ImportAndPlace: EditorInGameMode",
+       "test": "ImportAndPlace",
+       "image": "EditorInGameMode",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_EditorInGameMode.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_EditorInGameMode.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ImportAndPlace: SceneAfterGameMode",
+       "test": "ImportAndPlace",
+       "image": "SceneAfterGameMode",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_SceneAfterGameMode.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_SceneAfterGameMode.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ImportAndPlace: WindowBeforeMinimize",
+       "test": "ImportAndPlace",
+       "image": "WindowBeforeMinimize",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_WindowBeforeMinimize.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_WindowBeforeMinimize.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ImportAndPlace: WindowAfterRestore",
+       "test": "ImportAndPlace",
+       "image": "WindowAfterRestore",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ImportAndPlace_WindowAfterRestore.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ImportAndPlace_WindowAfterRestore.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "PlayerToTrainingRoom: Start",
+       "test": "PlayerToTrainingRoom",
+       "image": "Start",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/PlayerToTrainingRoom_Start.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/PlayerToTrainingRoom_Start.jpg",
+       "status": "passed",
+       "diff_pct": 0.0,
+       "max_diff_pct": 2.0
+      },
+      {
+       "scene": "PlayerToTrainingRoom: TopOfStairs",
+       "test": "PlayerToTrainingRoom",
+       "image": "TopOfStairs",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/PlayerToTrainingRoom_TopOfStairs.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/PlayerToTrainingRoom_TopOfStairs.jpg",
+       "status": "passed",
+       "diff_pct": 1.14,
+       "max_diff_pct": 3.24,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/differences/PlayerToTrainingRoom_TopOfStairs.jpg"
+      },
+      {
+       "scene": "PlayerToTrainingRoom: BelowStairs",
+       "test": "PlayerToTrainingRoom",
+       "image": "BelowStairs",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/PlayerToTrainingRoom_BelowStairs.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/PlayerToTrainingRoom_BelowStairs.jpg",
+       "status": "passed",
+       "diff_pct": 1.404,
+       "max_diff_pct": 3.12,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/differences/PlayerToTrainingRoom_BelowStairs.jpg"
+      },
+      {
+       "scene": "PlayerToTrainingRoom: Corridor",
+       "test": "PlayerToTrainingRoom",
+       "image": "Corridor",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/PlayerToTrainingRoom_Corridor.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/PlayerToTrainingRoom_Corridor.jpg",
+       "status": "passed",
+       "diff_pct": 1.564,
+       "max_diff_pct": 3.12,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/differences/PlayerToTrainingRoom_Corridor.jpg"
+      },
+      {
+       "scene": "PlayerToTrainingRoom: TrainingRoom",
+       "test": "PlayerToTrainingRoom",
+       "image": "TrainingRoom",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/PlayerToTrainingRoom_TrainingRoom.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/PlayerToTrainingRoom_TrainingRoom.jpg",
+       "status": "passed",
+       "diff_pct": 1.363,
+       "max_diff_pct": 3.24,
+       "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/differences/PlayerToTrainingRoom_TrainingRoom.jpg"
+      },
+      {
+       "scene": "ShaderWindow: MistakesInTwoStages",
+       "test": "ShaderWindow",
+       "image": "MistakesInTwoStages",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ShaderWindow_MistakesInTwoStages.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ShaderWindow_MistakesInTwoStages.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ShaderWindow: MistakesAreComments",
+       "test": "ShaderWindow",
+       "image": "MistakesAreComments",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ShaderWindow_MistakesAreComments.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ShaderWindow_MistakesAreComments.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ShaderWindow: StagesDoNotLink",
+       "test": "ShaderWindow",
+       "image": "StagesDoNotLink",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ShaderWindow_StagesDoNotLink.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ShaderWindow_StagesDoNotLink.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ShaderWindow: MistakeInPBRShader",
+       "test": "ShaderWindow",
+       "image": "MistakeInPBRShader",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ShaderWindow_MistakeInPBRShader.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ShaderWindow_MistakeInPBRShader.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ShaderWindow: DebugLines",
+       "test": "ShaderWindow",
+       "image": "DebugLines",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ShaderWindow_DebugLines.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ShaderWindow_DebugLines.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "ShaderWindow: WindowClosed",
+       "test": "ShaderWindow",
+       "image": "WindowClosed",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/ShaderWindow_WindowClosed.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/ShaderWindow_WindowClosed.jpg",
+       "status": "passed"
+      },
+      {
+       "scene": "TerrainMouseInteraction: TerrainSelected",
+       "test": "TerrainMouseInteraction",
+       "image": "TerrainSelected",
+       "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/TerrainMouseInteraction_TerrainSelected.jpg",
+       "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineScriptedTests/thumbs/TerrainMouseInteraction_TerrainSelected.jpg",
+       "status": "passed"
+      }
+     ],
+     "engine_commit": "44a297b6399b1e4decb405053c12f89f215d33f9"
     }
    ]
   },

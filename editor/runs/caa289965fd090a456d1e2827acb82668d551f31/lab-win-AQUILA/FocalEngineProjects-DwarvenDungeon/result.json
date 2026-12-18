@@ -1,0 +1,101 @@
+{
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "kind": "projects",
+ "passes": 3,
+ "status": "passed",
+ "started": "2026-12-18T13:05:22Z",
+ "finished": "2026-12-18T13:27:49Z",
+ "duration_sec": 1347,
+ "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/50301242439",
+ "commit": {
+  "author": "Azzinoth",
+  "date": "2026-12-18T02:48:57Z",
+  "message": "Version information is now added with fe_add_version_info from FEBasicApplication, removed copies of the version files from VersionInfo.",
+  "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/caa289965fd090a456d1e2827acb82668d551f31"
+ },
+ "project_sources": [
+  {
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "ref": "master",
+   "commit": "72de7c4f80e7a9fcf66d06a7ae5594a692fa7c92"
+  }
+ ],
+ "benchmark_commit": "901067423ee16fe9df6256dfc01a3ecaa7ed3627",
+ "machine": {
+  "os": "Windows 11 Enterprise build 26200.9457",
+  "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "driver": "560.94",
+  "ram_gb": 64
+ },
+ "tests": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 110878
+  },
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "source": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "tree": "4ada91fe7097883746777a2798e126b0293c0a34",
+   "ms": 2801,
+   "fps_avg": 13.504666666666667,
+   "frame_ms_median": 73.84966666666666,
+   "frame_ms_p95": 75.84033333333333,
+   "memory_mb": 696.9716666666667,
+   "memory_start_mb": 240.66933333333333,
+   "memory_peak_mb": 935.5506666666666,
+   "passes": [
+    {
+     "load_ms": 6819.0,
+     "fps_avg": 13.549,
+     "frame_ms_median": 73.39,
+     "frame_ms_p95": 76.342,
+     "memory_mb": 698.602,
+     "memory_start_mb": 239.16,
+     "memory_peak_mb": 942.387,
+     "gpu_load_before_pct": 0.106,
+     "cpu_load_before_pct": 0.466
+    },
+    {
+     "load_ms": 809.0,
+     "fps_avg": 13.465,
+     "frame_ms_median": 74.127,
+     "frame_ms_p95": 75.679,
+     "memory_mb": 696.215,
+     "memory_start_mb": 241.094,
+     "memory_peak_mb": 930.398,
+     "gpu_load_before_pct": 0.104,
+     "cpu_load_before_pct": 1.212
+    },
+    {
+     "load_ms": 774.0,
+     "fps_avg": 13.5,
+     "frame_ms_median": 74.032,
+     "frame_ms_p95": 75.5,
+     "memory_mb": 696.098,
+     "memory_start_mb": 241.754,
+     "memory_peak_mb": 933.867,
+     "gpu_load_before_pct": 0.101,
+     "cpu_load_before_pct": 0.746
+    }
+   ],
+   "gpu_load_before_pct": 0.106,
+   "cpu_load_before_pct": 1.212
+  }
+ ],
+ "screenshots": [
+  {
+   "scene": "POLYGON_Dwarven_Dungeon_Map",
+   "file": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-DwarvenDungeon/POLYGON_Dwarven_Dungeon_Map.jpg",
+   "thumb": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-DwarvenDungeon/thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+   "status": "passed",
+   "diff_pct": 0.749,
+   "max_diff_pct": 20.0,
+   "difference": "editor/runs/caa289965fd090a456d1e2827acb82668d551f31/lab-win-AQUILA/FocalEngineProjects-DwarvenDungeon/differences/POLYGON_Dwarven_Dungeon_Map.jpg",
+   "reference": "references/editor/2/001bc0a8-e135-4da8-b095-979aabf50746.png"
+  }
+ ],
+ "engine_commit": "44a297b6399b1e4decb405053c12f89f215d33f9"
+}
