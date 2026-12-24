@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T18:40:39Z",
+ "generated_at": "2026-12-24T19:53:00Z",
  "applications": [
   {
    "name": "FocalEngine",
@@ -10,6 +10,11 @@
    "name": "FocalEngineEditor",
    "repository": "Azzinoth/FocalEngineEditor",
    "folder": "FocalEngineEditor"
+  },
+  {
+   "name": "HabiCAT3D",
+   "repository": "Azzinoth/HabiCAT3D",
+   "folder": "HabiCAT3D"
   }
  ]
 }

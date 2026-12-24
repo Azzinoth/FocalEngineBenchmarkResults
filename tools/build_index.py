@@ -19,7 +19,8 @@ def write_json(path, data):
 
 def build_application(folder):
     reports = []
-    for path in sorted(folder.glob('*/*/*/report.json')):
+    # Paths are compared without case on Windows, parts of a path give the same order everywhere.
+    for path in sorted(folder.glob('*/*/*/report.json'), key=lambda path: path.parts):
         report = json.loads(path.read_text(encoding='utf-8-sig'))
         # Images and files of a report are next to it.
         report['folder'] = path.parent.relative_to(root).as_posix() + '/'

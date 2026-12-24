@@ -315,7 +315,7 @@ h3 .count { font-weight: 400; }
 .step-line { display: flex; align-items: center; gap: 9px; font-size: 14px; margin: 0 0 4px; }
 .step-line .step-time { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .step-msg { color: var(--critical-text); font-size: 13px; margin: 0 0 4px 25px; }
-.step-msg.is-note { color: var(--warning-text); }
+.step-msg.is-warning { color: var(--warning-text); }
 
 /* ---------------------------------------------------------------- suites */
 .table-note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
@@ -354,7 +354,8 @@ h3 .count { font-weight: 400; }
 /* Rows under a case, with its message and with what it shows when it is opened, belong to it. */
 .cases tr.is-continued > th, .cases tr.is-continued > td { border-bottom: 0; padding-bottom: 2px; }
 .cases td.case-message { text-align: left; white-space: normal; padding: 0 0 7px 25px; color: var(--critical-text); }
-.cases td.case-message.is-note { color: var(--warning-text); }
+.cases td.case-message.is-warning { color: var(--warning-text); }
+.cases td.case-message.is-note { color: var(--muted); }
 .cases td.case-more { text-align: left; white-space: normal; padding: 10px 0 18px 25px; }
 .cases tbody tr:last-child > th, .cases tbody tr:last-child > td { border-bottom: 0; }
 

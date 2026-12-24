@@ -836,7 +836,7 @@ const plural = (count, one) => `${count} ${one}${count === 1 ? '' : 's'}`;
 function stepsHTML(steps) {
   return steps.map((step) => `<p class="step-line">${statusIcon(step.status)}<span class="sr-only">${STATUS_LABEL[step.status]}</span><span>${esc(step.name)}</span>
     <span class="step-time">${step.ms != null ? fmtMs(step.ms) : ''}</span></p>
-    ${step.message ? `<p class="step-msg${step.status === 'passed' ? ' is-note' : ''}">${esc(step.message)}</p>` : ''}`).join('');
+    ${step.message ? `<p class="step-msg${step.status === 'passed' ? ' is-warning' : ''}">${esc(step.message)}</p>` : ''}`).join('');
 }
 
 // Change of a value from another result. A change smaller than noise of the value, or than the spread of passes
@@ -992,9 +992,10 @@ function caseRowsHTML(suite, k, run, runKey, machine, hasChecks) {
     ? `<td class="case-checks${passedChecks < checks.length ? ' is-failed' : ''}">${checks.length ? `${passedChecks} of ${checks.length}` : '–'}</td>` : '';
   const columnCount = 2 + suite.columns.length + (hasChecks ? 1 : 0);
 
-  // Message of a passed case is a note, for example that frame time did not settle.
-  const message = k.message
-    ? `<tr class="case-under${open ? ' is-continued' : ''}"><td></td><td colspan="${columnCount}" class="case-message${k.status === 'passed' ? ' is-note' : ''}">${esc(k.message)}</td></tr>` : '';
+  // Message of a passed case is a warning, for example that frame time did not settle. Note is not about a problem.
+  const messageRow = (text, kind, isContinued) => (text
+    ? `<tr class="case-under${isContinued ? ' is-continued' : ''}"><td></td><td colspan="${columnCount}" class="case-message${kind}">${esc(text)}</td></tr>` : '');
+  const message = messageRow(k.message, k.status === 'passed' ? ' is-warning' : '', k.note || open) + messageRow(k.note, ' is-note', open);
   const opened = open ? `<tr class="case-under"><td></td><td colspan="${columnCount}" class="case-more">${openedCaseHTML(suite, k, shots, runKey, run, machine)}</td></tr>` : '';
   return `<tr class="case-row${message || opened ? ' is-continued' : ''}${open ? ' is-open' : ''}${hasMore ? ' has-more' : ''}">
     <td class="case-icon">${statusIcon(k.status)}<span class="sr-only">${STATUS_LABEL[k.status]}</span></td>
