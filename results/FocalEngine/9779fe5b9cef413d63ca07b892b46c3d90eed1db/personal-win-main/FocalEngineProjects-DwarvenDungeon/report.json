@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "9779fe5b9cef413d63ca07b892b46c3d90eed1db",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home build 26200.9818",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "610.88",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-10T20:29:14Z",
+ "finished": "2026-11-10T20:55:22Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 23665
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     6540,
+     4285,
+     4316
+    ],
+    "fps_avg": [
+     1.543,
+     1.51,
+     1.484
+    ],
+    "frame_ms_median": [
+     646.927,
+     661.073,
+     670.721
+    ],
+    "frame_ms_p95": [
+     661.283,
+     679.394,
+     692.154
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.047,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/42895721915",
+  "benchmark_commit": "601a0393d73e2737d82c0cf7684ba9c7bb4e3296",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-07T00:36:41Z",
+   "message": "Updated FEBasicApplication submodule to the latest version.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/9779fe5b9cef413d63ca07b892b46c3d90eed1db"
+  }
+ }
+}

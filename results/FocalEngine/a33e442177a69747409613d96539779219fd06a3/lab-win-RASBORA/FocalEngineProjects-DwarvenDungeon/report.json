@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "a33e442177a69747409613d96539779219fd06a3",
+ "machine": {
+  "name": "lab-win-RASBORA",
+  "os": "Windows 11 Enterprise build 26200.9711",
+  "cpu": "Intel(R) Core(TM) Ultra 9 285K",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "driver": "621.01",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-12T01:15:38Z",
+ "finished": "2026-11-12T01:33:35Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 27938
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     3963,
+     1483,
+     1223
+    ],
+    "fps_avg": [
+     15.757,
+     15.671,
+     15.691
+    ],
+    "frame_ms_median": [
+     63.231,
+     63.73,
+     63.511
+    ],
+    "frame_ms_p95": [
+     65.392,
+     66.816,
+     66.118
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.037,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43133245054",
+  "benchmark_commit": "a051968ed4dfe598a51590494bbbd9701f2b49d9",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-12T01:11:58Z",
+   "message": "FENaiveSceneGraph::GetNodeByEntityID now finds node in map of entity ID to node, previously it searched the whole scene graph from the root on every call; FENaiveSceneGraphNode now stores graph it belongs to; FENaiveSceneGraphNode::AddChild and DetachChild now add and remove node with all its children in that map; FENaiveSceneGraph::Clear now clears the map before deleting nodes; Added FENaiveSceneGraph::ValidateEntityIndex, it returns true if the map holds exactly the nodes that are in the scene graph; FENaiveSceneGraphNode::AddChild now rejects node from a different scene; Added scene graph tests for the map and for AddChild with node from a different scene, existing tests now check the map after load, import, duplication and deletion.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/a33e442177a69747409613d96539779219fd06a3"
+  }
+ }
+}

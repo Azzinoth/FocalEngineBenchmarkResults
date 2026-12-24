@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "c47148cac7073ffe032fc43c8deaf96d80566633",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home build 26200.9974",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "610.88",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-15T21:43:21Z",
+ "finished": "2026-11-15T22:01:13Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 24720
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     1191,
+     1168,
+     1197
+    ],
+    "fps_avg": [
+     16.833,
+     16.883,
+     16.953
+    ],
+    "frame_ms_median": [
+     59.157,
+     58.925,
+     58.692
+    ],
+    "frame_ms_p95": [
+     61.988,
+     61.668,
+     62.346
+    ],
+    "memory_mb": [
+     666.195,
+     727.105,
+     670.758
+    ],
+    "memory_start_mb": [
+     113.383,
+     115.625,
+     114.648
+    ],
+    "memory_peak_mb": [
+     787.43,
+     789.461,
+     782.641
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.051,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43765234231",
+  "benchmark_commit": "9ed3b02d29fff16307902a0b1ed8824be02c0ebb",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-15T20:05:40Z",
+   "message": "Order of children of a scene graph node is now kept after saving and loading, previously children were loaded in the order of their IDs; FEScene::ImportEntity no longer logs an error for an entity that its filter leaves out; Added tests for both.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/c47148cac7073ffe032fc43c8deaf96d80566633"
+  }
+ }
+}

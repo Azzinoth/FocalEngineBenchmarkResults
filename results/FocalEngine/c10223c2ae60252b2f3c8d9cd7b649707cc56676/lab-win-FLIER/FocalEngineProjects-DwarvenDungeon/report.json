@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "c10223c2ae60252b2f3c8d9cd7b649707cc56676",
+ "machine": {
+  "name": "lab-win-FLIER",
+  "os": "Windows 11 Enterprise build 26100.7462",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+  "gpu": "NVIDIA GeForce RTX 3050",
+  "driver": "577.00",
+  "ram_gb": 64
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-10T21:36:44Z",
+ "finished": "2026-11-10T22:00:54Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 37700
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     3242,
+     3355,
+     3628
+    ],
+    "fps_avg": [
+     2.299,
+     2.124,
+     2.137
+    ],
+    "frame_ms_median": [
+     434.783,
+     468.669,
+     465.351
+    ],
+    "frame_ms_p95": [
+     441.482,
+     484.178,
+     478.803
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.102,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/42906710497",
+  "benchmark_commit": "601a0393d73e2737d82c0cf7684ba9c7bb4e3296",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-10T01:19:26Z",
+   "message": "PBR, Forward and Shadow map shaders now use white albedo when material has no albedo map.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/c10223c2ae60252b2f3c8d9cd7b649707cc56676"
+  }
+ }
+}

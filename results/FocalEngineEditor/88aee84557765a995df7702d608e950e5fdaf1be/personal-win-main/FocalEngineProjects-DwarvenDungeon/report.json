@@ -1,0 +1,88 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngineEditor",
+  "repository": "Azzinoth/FocalEngineEditor"
+ },
+ "commit": "88aee84557765a995df7702d608e950e5fdaf1be",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home build 26200.9818",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "610.88",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-11T15:23:16Z",
+ "finished": "2026-11-11T15:55:27Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 30724
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "73556cd877009c830343e2fc92e039d9281cc9c3"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "message": "Frame time did not settle before measuring in runs 1 and 3 of 3, FPS could be less accurate.",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     11910,
+     10742,
+     10903
+    ],
+    "fps_avg": [
+     0.937,
+     1.142,
+     1.194
+    ],
+    "frame_ms_median": [
+     1124.293,
+     876.655,
+     834.509
+    ],
+    "frame_ms_p95": [
+     1177.109,
+     893.417,
+     855.366
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0,
+     "reference": "references/editor/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43047833095",
+  "benchmark_commit": "a051968ed4dfe598a51590494bbbd9701f2b49d9",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-10T17:39:10Z",
+   "message": "Updated Focal Engine submodule to the latest version.",
+   "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/88aee84557765a995df7702d608e950e5fdaf1be"
+  }
+ }
+}

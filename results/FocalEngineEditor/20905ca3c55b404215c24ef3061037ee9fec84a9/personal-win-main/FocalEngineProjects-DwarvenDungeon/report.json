@@ -1,0 +1,118 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngineEditor",
+  "repository": "Azzinoth/FocalEngineEditor"
+ },
+ "commit": "20905ca3c55b404215c24ef3061037ee9fec84a9",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home build 26200.9974",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "610.88",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-16T02:07:23Z",
+ "finished": "2026-11-16T02:29:37Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 30969
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "9c15e9b3d5cff14e4e9e88a5db165a95da0732bf"
+  }
+ ],
+ "value_info": {
+  "memory_mb": {
+   "noise_pct": 12
+  }
+ },
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     2894.0,
+     3274.0,
+     3339.0
+    ],
+    "fps_avg": [
+     17.315,
+     17.271,
+     17.126
+    ],
+    "frame_ms_median": [
+     57.035,
+     57.343,
+     58.152
+    ],
+    "frame_ms_p95": [
+     61.171,
+     60.449,
+     61.511
+    ],
+    "memory_mb": [
+     841.523,
+     967.797,
+     967.422
+    ],
+    "memory_start_mb": [
+     243.688,
+     258.574,
+     272.582
+    ],
+    "memory_peak_mb": [
+     1173.883,
+     1148.215,
+     1169.891
+    ],
+    "gpu_load_before_pct": [
+     0.407,
+     0.297,
+     0.293
+    ],
+    "cpu_load_before_pct": [
+     2.901,
+     1.887,
+     1.76
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.005,
+     "max_diff_pct": 20.0,
+     "reference": "references/editor/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43790208395",
+  "benchmark_commit": "a591f9855c583fa4af3af4ae9e207280e102f5a4",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-16T01:55:15Z",
+   "message": "Updated Focal Engine submodule to the latest version.",
+   "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/20905ca3c55b404215c24ef3061037ee9fec84a9"
+  }
+ }
+}

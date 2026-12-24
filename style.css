@@ -111,7 +111,7 @@ a { color: var(--accent); }
 }
 .sha { font-family: var(--mono); font-size: 0.86em; font-weight: 500; letter-spacing: 0; }
 
-/* Page gets wider with the number of machines, so commit matrix keeps full width of its commit and screenshots columns: 730px is page padding, panel border and these two columns, see MATRIX in app.js. */
+/* Page gets wider with the number of machines, so commit matrix keeps full width of its commit and images columns: 730px is page padding, panel border and these two columns, see MATRIX in app.js. */
 .page { max-width: max(1280px, calc(730px + var(--m, 0) * 140px)); margin: 0 auto; padding: 32px 28px 48px; }
 .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
 
@@ -125,10 +125,6 @@ a { color: var(--accent); }
   padding: 2px 8px; border: 1px solid var(--rule-strong); border-radius: 999px;
 }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.source-pill {
-  font-size: 13px; color: var(--warning-text); background: color-mix(in srgb, var(--warning) 16%, transparent);
-  padding: 3px 10px; border-radius: 999px;
-}
 .theme-btn {
   font-size: 13px; background: transparent; border: 1px solid var(--rule-strong);
   border-radius: 6px; padding: 5px 10px; color: var(--ink-2);
@@ -160,13 +156,7 @@ a { color: var(--accent); }
 .si-passed circle { fill: var(--good); }
 .si-passed path, .si-failed path { stroke: #fff; stroke-width: 2; }
 .si-failed circle { fill: var(--critical); }
-.si-running .track { fill: none; stroke: var(--rule-strong); stroke-width: 2; }
-.si-running .arc { fill: none; stroke: var(--warning); stroke-width: 2.4; stroke-linecap: round; transform-origin: 8px 8px; animation: spin 1.1s linear infinite; }
-.si-queued circle { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2.2 2.2; }
-.si-queued path { stroke: var(--muted); stroke-width: 1.5; }
 .si-none path { stroke: var(--rule-strong); stroke-width: 2; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .si-running .arc { animation: none; } }
 
 .mk { flex: none; display: inline-block; vertical-align: middle; }
 
@@ -174,9 +164,9 @@ a { color: var(--accent); }
 .trend { padding: 20px 22px 14px; margin-bottom: 36px; }
 .trend-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
 .trend-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.project-pick { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); }
-.project-pick[hidden] { display: none; }
-.project-pick select {
+.case-pick { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); }
+.case-pick[hidden] { display: none; }
+.case-pick select {
   font: inherit; color: var(--ink); background: var(--surface);
   border: 1px solid var(--rule-strong); border-radius: 8px; padding: 5px 8px;
 }
@@ -277,8 +267,7 @@ h2 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
 
 .c-status .status { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--ink-2); }
 .c-status.s-failed .status-label { color: var(--critical-text); font-weight: 600; }
-.c-status.s-running .status-label { color: var(--warning-text); font-weight: 500; }
-.c-status.s-none .status-label, .c-status.s-queued .status-label { color: var(--muted); }
+.c-status.s-none .status-label { color: var(--muted); }
 .c-status .status-sub { display: block; color: var(--muted); font-size: 12.5px; margin: 1px 0 0 23px; font-variant-numeric: tabular-nums; }
 .cell-machine { display: none; }
 
@@ -314,9 +303,8 @@ h2 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
 .compare-btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .compare-btn:disabled { opacity: .5; }
 
-.machine-view { display: grid; grid-template-columns: minmax(300px, 500px) 1fr; gap: 32px; }
 .spec { color: var(--muted); font-size: 13.5px; margin-bottom: 4px; }
-.run-line { font-size: 14px; color: var(--ink-2); margin-bottom: 16px; }
+.run-line { font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
 .run-line a { white-space: nowrap; }
 .notice { color: var(--ink-2); font-size: 14.5px; padding: 6px 0 4px; }
 .notice .sub { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
@@ -324,46 +312,103 @@ h2 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
 h3 { font-size: 14.5px; font-weight: 650; margin: 0 0 8px; }
 h3 .count { font-weight: 400; }
 
-.build-line { display: flex; align-items: center; gap: 9px; font-size: 14px; margin: 0 0 4px; }
-.build-line .build-time { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.build-msg { color: var(--critical-text); font-size: 13px; margin: 0 0 4px 25px; }
-.build-line + h3, .build-msg + h3 { margin-top: 18px; }
+.step-line { display: flex; align-items: center; gap: 9px; font-size: 14px; margin: 0 0 4px; }
+.step-line .step-time { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.step-msg { color: var(--critical-text); font-size: 13px; margin: 0 0 4px 25px; }
+.step-msg.is-note { color: var(--warning-text); }
 
-.projects-wrap { overflow-x: auto; }
-.projects { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+/* ---------------------------------------------------------------- suites */
+.table-note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+.suite { margin-top: 22px; }
+.suite-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin-bottom: 6px; }
+.suite-title .count { margin-left: 4px; font-size: 12.5px; }
+.suite-related { color: var(--muted); font-size: 12.5px; font-weight: 400; }
+
+.table-wrap { overflow-x: auto; }
+.cases { width: 100%; table-layout: fixed; min-width: 760px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 /* Table sits inside the commit matrix, so sticky header cells of the matrix are reset. */
-.projects th, .projects td { position: static; background: none; padding: 7px 0 7px 14px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; vertical-align: baseline; }
-.projects thead th { padding-top: 0; font-size: 12.5px; font-weight: 500; color: var(--muted); vertical-align: bottom; white-space: normal; }
-.projects thead th:nth-child(2), .projects tbody th { text-align: left; padding-left: 9px; }
-.projects tbody th { font-weight: 500; white-space: normal; }
-.projects td { color: var(--ink-2); font-size: 13px; }
-.projects .p-icon { width: 16px; padding-left: 0; }
-.projects .p-icon .si { display: inline-block; vertical-align: -3px; }
-.projects td.p-fps { color: var(--ink); font-size: 15.5px; font-weight: 650; }
-.projects .change { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
-.projects .change.better { color: var(--good-text); }
-.projects .change.worse { color: var(--critical-text); }
-/* Change bigger than the fixed threshold, left gray because the runs of the project spread even more. */
+.cases th, .cases td { position: static; background: none; padding: 7px 0 7px 14px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; vertical-align: baseline; }
+.cases thead th { padding-top: 0; font-size: 12.5px; font-weight: 500; color: var(--muted); vertical-align: bottom; white-space: normal; border-bottom-color: var(--rule-strong); }
+.cases tbody th { text-align: left; padding-left: 9px; font-weight: 500; white-space: normal; overflow-wrap: break-word; }
+.cases td { color: var(--ink-2); font-size: 13px; }
+.cases .col-icon { width: 26px; }
+.cases .col-name { width: 300px; }
+.cases .col-value { width: 108px; }
+.cases tbody > .case-row > * { vertical-align: middle; padding-top: 5px; padding-bottom: 5px; }
+.cases .case-row.has-more { cursor: pointer; }
+.cases .case-row.has-more:hover > *, .cases .case-row.is-open > * { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.cases .case-icon { padding-left: 8px; }
+.cases .case-icon .si { display: inline-block; vertical-align: -3px; }
+/* First value of a suite is its main one. */
+.cases td.case-main { color: var(--ink); font-size: 15.5px; font-weight: 650; }
+.cases td.case-checks.is-failed { color: var(--critical-text); font-weight: 600; }
+.cases .change { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.change.better { color: var(--good-text) ; }
+.change.worse { color: var(--critical-text) ; }
+/* Change bigger than noise of the value, left gray because the passes of the case spread even more. */
 .is-noisy { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-.projects-note { color: var(--muted); font-size: 12.5px; margin: -4px 0 6px; }
-/* Shown only when a run used more than one project repo. */
-.projects tr.p-group th { text-align: left; padding: 12px 0 5px; font-size: 12.5px; font-weight: 650; color: var(--ink); border-bottom: 1px solid var(--rule-strong); }
-.projects tbody:first-of-type tr.p-group th { padding-top: 2px; }
-.projects tr.p-group .sha { margin-left: 8px; color: var(--muted); font-weight: 500; }
-.projects tr.p-group .count { margin-left: 8px; }
-.projects .p-changed, .cmp-commits .p-changed {
+.case-changed {
   display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.6;
   color: var(--warning-text); background: color-mix(in srgb, var(--warning) 16%, transparent); vertical-align: 1px;
 }
-.gallery-group { grid-column: 1 / -1; margin: 8px 0 -6px; font-size: 13px; font-weight: 650; color: var(--ink-2); }
-.gallery-group:first-child { margin-top: 0; }
-.projects .p-pending th { color: var(--muted); }
-.projects tr.has-message th, .projects tr.has-message td { border-bottom: 0; padding-bottom: 2px; }
-.projects td.p-message { text-align: left; white-space: normal; padding: 0 0 7px 9px; color: var(--critical-text); }
-.projects td.p-message.is-note { color: var(--warning-text); }
-.projects tbody tr:last-child th, .projects tbody tr:last-child td { border-bottom: 0; }
+/* Rows under a case, with its message and with what it shows when it is opened, belong to it. */
+.cases tr.is-continued > th, .cases tr.is-continued > td { border-bottom: 0; padding-bottom: 2px; }
+.cases td.case-message { text-align: left; white-space: normal; padding: 0 0 7px 25px; color: var(--critical-text); }
+.cases td.case-message.is-note { color: var(--warning-text); }
+.cases td.case-more { text-align: left; white-space: normal; padding: 10px 0 18px 25px; }
+.cases tbody tr:last-child > th, .cases tbody tr:last-child > td { border-bottom: 0; }
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px 14px; }
+.case-toggle { display: inline-grid; grid-template-columns: 12px 1fr; align-items: baseline; gap: 4px; padding: 0; border: 0; background: none; text-align: left; font-weight: 500; }
+.case-toggle:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.case-toggle .chev { width: 11px; height: 11px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s ease; }
+.case-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.case-plain { padding-left: 16px; }
+
+.case-open.is-split { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 36px; }
+/* Checks of a case without images have more place. */
+.case-open > div:last-child > .checks { columns: 3 340px; column-gap: 36px; }
+.case-open.is-split > div:first-child > .checks { columns: auto; }
+
+.strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding: 2px; }
+.strip-shot { flex: none; padding: 0; border: 0; background: var(--surface-3); border-radius: 4px; line-height: 0; }
+.strip-shot img { width: 92px; height: 52px; object-fit: cover; border-radius: 4px; }
+.strip-shot:hover img { filter: brightness(1.12); }
+.strip-shot.is-failed { outline: 2px solid var(--critical); outline-offset: 0; }
+.strip-text { align-self: center; margin-left: 6px; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.strip-text.is-failed { color: var(--critical-text); font-weight: 600; }
+.cases .case-strip { padding-left: 32px; text-align: left; }
+
+/* Numbers of every pass. */
+.passes-wrap { overflow-x: auto; margin: 0 0 14px; }
+.cases .passes { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cases .passes th, .cases .passes td { padding: 4px 0 4px 12px; font-size: 13px; font-weight: 400; color: var(--ink-2); text-align: right; white-space: nowrap; vertical-align: baseline; }
+.cases .passes th:first-child { padding-left: 0; text-align: left; color: var(--muted); }
+.cases .passes thead th { font-size: 12.5px; color: var(--muted); border-bottom-color: var(--rule-strong); }
+.cases .passes thead th:first-child { font-weight: 600; color: var(--ink); }
+
+.detail-values { list-style: none; display: grid; grid-template-columns: 1fr; gap: 3px; max-width: 400px; margin: 0 0 14px; padding: 0; font-size: 13px; }
+.detail-values li { display: flex; align-items: baseline; gap: 8px; color: var(--muted); }
+.detail-values b { margin-left: auto; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.detail-values .change { margin: 0; min-width: 44px; text-align: right; }
+
+.checks { list-style: none; margin: 0 0 8px; padding: 0; font-size: 13px; }
+.check { break-inside: avoid; display: grid; grid-template-columns: 14px 1fr auto; gap: 2px 8px; align-items: start; padding: 3px 0; color: var(--ink-2); }
+.check .si { width: 14px; height: 14px; margin-top: 2px; }
+.check-value { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+/* A failed check is also bold and has its expected and actual values under it, so it is not told apart by color alone. */
+.check.is-failed .check-name { color: var(--critical-text); font-weight: 600; }
+.check-detail { grid-column: 2 / -1; color: var(--critical-text); overflow-wrap: anywhere; }
+
+.file, .file-link { margin: 0 0 4px; font-size: 13px; }
+.file summary { cursor: pointer; color: var(--ink-2); padding: 2px 0; width: max-content; }
+.file pre {
+  margin: 6px 0 8px; padding: 10px 12px; max-height: 340px; overflow: auto; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--surface); font-family: var(--mono); font-size: 12px; line-height: 1.45; color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- images */
+.case-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px 14px; align-content: start; }
+.case-shots.is-one { grid-template-columns: minmax(0, 760px); }
 .shot { margin: 0; }
 .shot-btn { display: block; width: 100%; padding: 0; border: 0; background: var(--surface-3); border-radius: 6px; line-height: 0; }
 .shot-btn img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; }
@@ -373,11 +418,10 @@ h3 .count { font-weight: 400; }
 .shot .diff { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .shot .diff.is-failed { color: var(--critical-text); font-weight: 600; }
 .shot .diff .si { width: 14px; height: 14px; }
-.shot-pending { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed var(--rule-strong); border-radius: 6px; color: var(--muted); font-size: 13px; }
+.shot-missing { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed var(--rule-strong); border-radius: 6px; color: var(--muted); font-size: 13px; }
 
 .compare-wrap { overflow-x: auto; padding-bottom: 4px; }
 .compare-modes { margin-bottom: 16px; }
-/* Project names that are longer than their column wrap after an underscore. */
 .compare { display: grid; grid-template-columns: 150px repeat(var(--cols), minmax(190px, 300px)); gap: 12px 14px; align-items: center; }
 .compare .c-head { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; }
 .compare .c-head small { color: var(--muted); font-weight: 400; font-size: 12.5px; }
@@ -426,38 +470,13 @@ h3 .count { font-weight: 400; }
 .cmp-commits td { color: var(--ink-2); }
 .cmp-commits .cc-own { color: var(--ink); font-weight: 650; }
 .cmp-commits .cc-change { font-size: 12.5px; color: var(--muted); min-width: 56px; }
-.cmp-commits .change.better { color: var(--good-text); }
-.cmp-commits .change.worse { color: var(--critical-text); }
-.cmp-commits tr.p-group th { text-align: left; padding: 14px 0 5px; font-size: 12.5px; font-weight: 650; color: var(--ink); border-bottom: 1px solid var(--rule-strong); }
-.cmp-commits tr.p-group .sha { margin-left: 8px; color: var(--muted); font-weight: 500; }
-.cmp-commits tr.p-group .count { margin-left: 8px; }
 .cmp-commits tbody tr:last-child th, .cmp-commits tbody tr:last-child td { border-bottom: 0; }
 
-/* The two screenshots of a project next to each other, the other commit on the left. */
+/* The two images of a pair next to each other, the other commit on the left. */
 .against-shots { margin-top: 28px; }
 .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 22px 28px; }
 .pair h4 { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; }
 .pair-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-/* ---------------------------------------------------------------- scripted tests */
-/* A test is a row that opens to its checks. Tests are listed under projects when a run has both. */
-.projects-wrap + .tests-title { margin-top: 22px; }
-.against-kind:not(:first-of-type) { margin-top: 26px; }
-.test { border-top: 1px solid var(--rule); }
-.test:last-of-type { border-bottom: 1px solid var(--rule); }
-.test summary { padding: 8px 0; cursor: pointer; font-size: 14px; color: var(--muted); }
-.test-head { display: inline-flex; align-items: center; gap: 9px; width: calc(100% - 22px); vertical-align: middle; color: var(--ink); }
-.test-name { font-weight: 600; overflow-wrap: anywhere; }
-.test-info { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.test-metrics, .test-message { font-size: 13px; color: var(--ink-2); margin: 0 0 8px 22px; }
-.test-message { color: var(--critical-text); }
-.checks { list-style: none; margin: 0 0 12px 22px; padding: 0; font-size: 13px; }
-.check { display: grid; grid-template-columns: 14px 1fr auto; gap: 2px 8px; align-items: start; padding: 3px 0; color: var(--ink-2); }
-.check .si { width: 14px; height: 14px; margin-top: 2px; }
-.check-value { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
-/* A failed check is also bold and has its expected and actual values under it, so it is not told apart by color alone. */
-.check.is-failed .check-name { color: var(--critical-text); font-weight: 600; }
-.check-detail { grid-column: 2 / -1; color: var(--critical-text); overflow-wrap: anywhere; }
 
 .detail-empty { padding: 18px 22px 22px 36px; }
 
@@ -487,7 +506,7 @@ h3 .count { font-weight: 400; }
 
 /* ---------------------------------------------------------------- responsive */
 @media (max-width: 1100px) {
-  .machine-view { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .case-open.is-split { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 
 @media (max-width: 760px) {
@@ -499,7 +518,7 @@ h3 .count { font-weight: 400; }
   .trend { padding: 16px 14px 10px; }
   .legend .legend-gap { margin-left: 0; }
   .search { margin-left: 0; width: 100%; min-width: 0; }
-  .projects th, .projects td { padding-left: 8px; }
+  .cases th, .cases td { padding-left: 8px; }
 
   .matrix-wrap.is-scroll { overflow-x: visible; }
   .matrix, .matrix > tbody { display: block; min-width: 0; }
@@ -518,7 +537,16 @@ h3 .count { font-weight: 400; }
   .detail { padding: 0 14px 20px; }
   .detail-empty { padding: 4px 14px 18px; }
   .tab { padding: 9px 8px 8px; font-size: 13.5px; }
-  .gallery { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+  .case-shots:not(.is-one) { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+  /* Images are in the opened case, the row has place only for numbers. */
+  .cases { table-layout: auto; min-width: 0; }
+  .cases .case-strip { display: none; }
+  .cases th, .cases td { font-size: 12.5px; }
+  .cases td.case-main { font-size: 14px; }
+  .cases td.case-more { padding-left: 0; }
+  /* As wide as the screen: only the row of numbers may scroll to the side. */
+  .case-open { position: sticky; left: 0; width: calc(100vw - 92px); }
+  .cases .passes tbody th { white-space: normal; }
   .shot figcaption { flex-direction: column; gap: 0; }
   .empty-row { display: block; }
   .empty-row td { display: block; }

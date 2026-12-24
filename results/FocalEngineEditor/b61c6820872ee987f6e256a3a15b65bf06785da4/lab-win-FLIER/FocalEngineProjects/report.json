@@ -1,0 +1,635 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngineEditor",
+  "repository": "Azzinoth/FocalEngineEditor"
+ },
+ "commit": "b61c6820872ee987f6e256a3a15b65bf06785da4",
+ "machine": {
+  "name": "lab-win-FLIER",
+  "os": "Windows 11 Enterprise build 26100.7462",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+  "gpu": "Intel(R) UHD Graphics 770",
+  "driver": "32.0.101.7088",
+  "ram_gb": 64
+ },
+ "suite": "FocalEngineProjects",
+ "started": "2026-11-11T13:55:02Z",
+ "finished": "2026-11-11T15:42:06Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 60664
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects",
+   "repository": "Azzinoth/FocalEngineProjects",
+   "commit": "4add48363b1cdc9a14ca5782ad0c1b22c8717fea"
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "c10223c2ae60252b2f3c8d9cd7b649707cc56676"
+  }
+ ],
+ "cases": [
+  {
+   "name": "Bistro",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.79% of pixels, limit is 20%.",
+   "input_id": "9d695d9899b2de98d9541c3518bc6907a6bdbbd1",
+   "values": {
+    "load_ms": [
+     458373,
+     454133,
+     480869
+    ],
+    "fps_avg": [
+     2.707,
+     2.731,
+     2.02
+    ],
+    "frame_ms_median": [
+     368.653,
+     367.84,
+     492.007
+    ],
+    "frame_ms_p95": [
+     384.953,
+     387.248,
+     517.02
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Bistro.jpg",
+     "thumb": "thumbs/Bistro.jpg",
+     "difference": "differences/Bistro.jpg",
+     "status": "failed",
+     "diff_pct": 99.79,
+     "reference": "references/editor/fedb1b0f-f19a-4359-b8fb-e968bb1c1cd8.png"
+    }
+   ]
+  },
+  {
+   "name": "Complex_Forest",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.76% of pixels, limit is 20%.",
+   "input_id": "401a6ef3c08372b9e63f0470159fb57d7a08616e",
+   "values": {
+    "load_ms": [
+     484110,
+     485150,
+     487930
+    ],
+    "fps_avg": [
+     6.16,
+     6.169,
+     6.164
+    ],
+    "frame_ms_median": [
+     12.236,
+     12.627,
+     12.379
+    ],
+    "frame_ms_p95": [
+     2694.537,
+     2685.492,
+     2693.933
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Complex_Forest.jpg",
+     "thumb": "thumbs/Complex_Forest.jpg",
+     "difference": "differences/Complex_Forest.jpg",
+     "status": "failed",
+     "diff_pct": 99.759,
+     "reference": "references/editor/3a1fbe3f-0a31-5be7-8df6-2fb56dca5a2f.png"
+    }
+   ]
+  },
+  {
+   "name": "Corals",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.51% of pixels, limit is 20%.",
+   "input_id": "26166e1ce2969aba9677e258cec8501d0d53d81a",
+   "values": {
+    "load_ms": [
+     50869,
+     51188,
+     51787
+    ],
+    "fps_avg": [
+     14.203,
+     14.185,
+     14.189
+    ],
+    "frame_ms_median": [
+     1.586,
+     1.568,
+     1.661
+    ],
+    "frame_ms_p95": [
+     1152.891,
+     1158.212,
+     1149.143
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Corals.jpg",
+     "thumb": "thumbs/Corals.jpg",
+     "difference": "differences/Corals.jpg",
+     "status": "failed",
+     "diff_pct": 99.506,
+     "reference": "references/editor/77a800b2-2dd4-57bc-b959-6014ff15067d.png"
+    }
+   ]
+  },
+  {
+   "name": "New_Sponza",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.69% of pixels, limit is 20%.",
+   "input_id": "2a06c245c53def2ca797397205577a32f88e6b12",
+   "values": {
+    "load_ms": [
+     175736,
+     174565,
+     177703
+    ],
+    "fps_avg": [
+     10.657,
+     11.287,
+     11.3
+    ],
+    "frame_ms_median": [
+     14.142,
+     19.412,
+     19.568
+    ],
+    "frame_ms_p95": [
+     1521.44,
+     29.495,
+     24.862
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "New_Sponza.jpg",
+     "thumb": "thumbs/New_Sponza.jpg",
+     "difference": "differences/New_Sponza.jpg",
+     "status": "failed",
+     "diff_pct": 99.691,
+     "reference": "references/editor/fda7bff8-eb89-485c-af08-14f2fe389e4d.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Forest",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 98.91% of pixels, limit is 20%.",
+   "input_id": "cc08baee61594be127925b319b052c8ad3fa6e98",
+   "values": {
+    "load_ms": [
+     33233,
+     33031,
+     33854
+    ],
+    "fps_avg": [
+     11.336,
+     11.33,
+     11.422
+    ],
+    "frame_ms_median": [
+     1.549,
+     1.477,
+     1.934
+    ],
+    "frame_ms_p95": [
+     1469.426,
+     1467.674,
+     1453.213
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Forest.jpg",
+     "thumb": "thumbs/Simple_Forest.jpg",
+     "difference": "differences/Simple_Forest.jpg",
+     "status": "failed",
+     "diff_pct": 98.909,
+     "reference": "references/editor/e22ce3e4-0b29-5ff8-bf22-3ec74d6763d3.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.80% of pixels, limit is 20%.",
+   "input_id": "3c0222ece26cfded866cfb69e1599a7a1914f262",
+   "values": {
+    "load_ms": [
+     17202,
+     17284,
+     17072
+    ],
+    "fps_avg": [
+     26.506,
+     26.522,
+     26.777
+    ],
+    "frame_ms_median": [
+     1.109,
+     1.137,
+     1.124
+    ],
+    "frame_ms_p95": [
+     619.591,
+     618.296,
+     613.248
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene.jpg",
+     "thumb": "thumbs/Simple_Scene.jpg",
+     "difference": "differences/Simple_Scene.jpg",
+     "status": "failed",
+     "diff_pct": 99.804,
+     "reference": "references/editor/b684c5a5-085b-57c4-8889-0478963ac05d.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_2",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.75% of pixels, limit is 20%.",
+   "input_id": "67a47adea9cf70963ef8a0063e72d4aff8ae4fd0",
+   "values": {
+    "load_ms": [
+     42705,
+     43083,
+     44067
+    ],
+    "fps_avg": [
+     25.248,
+     25.257,
+     25.536
+    ],
+    "frame_ms_median": [
+     1.316,
+     1.276,
+     1.365
+    ],
+    "frame_ms_p95": [
+     648.505,
+     641.781,
+     641.201
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_2.jpg",
+     "thumb": "thumbs/Simple_Scene_2.jpg",
+     "difference": "differences/Simple_Scene_2.jpg",
+     "status": "failed",
+     "diff_pct": 99.75,
+     "reference": "references/editor/1e093847-a671-561f-ae87-f4fb241025d3.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_3",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.61% of pixels, limit is 20%.",
+   "input_id": "f8c71362f7a621faf2dce7f10040bd175feb8f97",
+   "values": {
+    "load_ms": [
+     52795,
+     52329,
+     52602
+    ],
+    "fps_avg": [
+     24.596,
+     24.454,
+     24.814
+    ],
+    "frame_ms_median": [
+     1.517,
+     1.417,
+     1.619
+    ],
+    "frame_ms_p95": [
+     665.507,
+     665.615,
+     655.632
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_3.jpg",
+     "thumb": "thumbs/Simple_Scene_3.jpg",
+     "difference": "differences/Simple_Scene_3.jpg",
+     "status": "failed",
+     "diff_pct": 99.611,
+     "reference": "references/editor/cf1e1b35-79f9-5d4a-a578-73112e029ceb.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_4",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.79% of pixels, limit is 20%.",
+   "input_id": "d78586e4a5ade831d64dfd1a36694d336ceb06f7",
+   "values": {
+    "load_ms": [
+     22079,
+     22056,
+     22131
+    ],
+    "fps_avg": [
+     27.64,
+     27.696,
+     28.067
+    ],
+    "frame_ms_median": [
+     1.303,
+     1.315,
+     1.41
+    ],
+    "frame_ms_p95": [
+     585.346,
+     587.6,
+     575.136
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_4.jpg",
+     "thumb": "thumbs/Simple_Scene_4.jpg",
+     "difference": "differences/Simple_Scene_4.jpg",
+     "status": "failed",
+     "diff_pct": 99.786,
+     "reference": "references/editor/eb47de18-dce6-5e2c-979f-676cfba338e9.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.44% of pixels, limit is 20%.",
+   "input_id": "a6d79edff311e0e891ee42f9b17a9af32b7983c2",
+   "values": {
+    "load_ms": [
+     10606,
+     10553,
+     10772
+    ],
+    "fps_avg": [
+     27.356,
+     27.365,
+     27.848
+    ],
+    "frame_ms_median": [
+     1.241,
+     1.24,
+     1.31
+    ],
+    "frame_ms_p95": [
+     596.533,
+     595.579,
+     584.153
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain.jpg",
+     "thumb": "thumbs/Simple_Terrrain.jpg",
+     "difference": "differences/Simple_Terrrain.jpg",
+     "status": "failed",
+     "diff_pct": 99.438,
+     "reference": "references/editor/045cd749-fd86-524d-ab5f-dcc32a2bbb30.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain_2",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.84% of pixels, limit is 20%.",
+   "input_id": "41d4cac26b897868948b6e1942482c150e62455c",
+   "values": {
+    "load_ms": [
+     72753,
+     72887,
+     73082
+    ],
+    "fps_avg": [
+     24.052,
+     24.078,
+     24.338
+    ],
+    "frame_ms_median": [
+     1.352,
+     1.367,
+     1.4
+    ],
+    "frame_ms_p95": [
+     671.26,
+     675.27,
+     667.665
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain_2.jpg",
+     "thumb": "thumbs/Simple_Terrrain_2.jpg",
+     "difference": "differences/Simple_Terrrain_2.jpg",
+     "status": "failed",
+     "diff_pct": 99.84,
+     "reference": "references/editor/2460e420-8cb8-5553-8da6-878789ada998.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain_Layers",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.79% of pixels, limit is 20%.",
+   "input_id": "de9d2bac9f93adf4afe131b2edf84acb7d3d96bc",
+   "values": {
+    "load_ms": [
+     32256,
+     32564,
+     32708
+    ],
+    "fps_avg": [
+     22.456,
+     22.431,
+     22.671
+    ],
+    "frame_ms_median": [
+     1.262,
+     1.282,
+     1.186
+    ],
+    "frame_ms_p95": [
+     724.125,
+     720.449,
+     725.896
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain_Layers.jpg",
+     "thumb": "thumbs/Simple_Terrrain_Layers.jpg",
+     "difference": "differences/Simple_Terrrain_Layers.jpg",
+     "status": "failed",
+     "diff_pct": 99.794,
+     "reference": "references/editor/e3b6cc59-71f7-59b0-aac9-1739d8e9db60.png"
+    }
+   ]
+  },
+  {
+   "name": "Sponza_OLD_without_graph",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.69% of pixels, limit is 20%.",
+   "input_id": "b7e1d1b782915f0399ab2d58d63e9fac8b987144",
+   "values": {
+    "load_ms": [
+     7172,
+     7526,
+     7300
+    ],
+    "fps_avg": [
+     23.206,
+     23.255,
+     23.541
+    ],
+    "frame_ms_median": [
+     1.629,
+     1.684,
+     1.759
+    ],
+    "frame_ms_p95": [
+     699.659,
+     694.083,
+     689.138
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Sponza_OLD_without_graph.jpg",
+     "thumb": "thumbs/Sponza_OLD_without_graph.jpg",
+     "difference": "differences/Sponza_OLD_without_graph.jpg",
+     "status": "failed",
+     "diff_pct": 99.686,
+     "reference": "references/editor/18c74324-89ca-5f4b-974a-fd136924c6a0.png"
+    }
+   ]
+  },
+  {
+   "name": "Tower Defence_Scripts",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.82% of pixels, limit is 20%.",
+   "input_id": "7ae57cf5eb95731a6402a9a8ff1ec818909474b8",
+   "values": {
+    "load_ms": [
+     4710,
+     4734,
+     4725
+    ],
+    "fps_avg": [
+     712.191,
+     717.512,
+     616.15
+    ],
+    "frame_ms_median": [
+     1.359,
+     1.344,
+     1.481
+    ],
+    "frame_ms_p95": [
+     1.614,
+     1.632,
+     2.486
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Tower_Defence_Scripts.jpg",
+     "thumb": "thumbs/Tower_Defence_Scripts.jpg",
+     "difference": "differences/Tower_Defence_Scripts.jpg",
+     "status": "failed",
+     "diff_pct": 99.819,
+     "reference": "references/editor/30e57a71-2894-57a8-96f6-6062efa9596f.png"
+    }
+   ]
+  },
+  {
+   "name": "Volumetric",
+   "status": "failed",
+   "message": "Screenshot differs from its reference in 99.82% of pixels, limit is 20%.",
+   "input_id": "cfe73e72bb4eaba76f3f51da5e22f8b7f218343d",
+   "values": {
+    "load_ms": [
+     1227,
+     1233,
+     1234
+    ],
+    "fps_avg": [
+     22.436,
+     22.385,
+     22.7
+    ],
+    "frame_ms_median": [
+     0.963,
+     0.98,
+     1.02
+    ],
+    "frame_ms_p95": [
+     732.923,
+     724.791,
+     724.144
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Volumetric.jpg",
+     "thumb": "thumbs/Volumetric.jpg",
+     "difference": "differences/Volumetric.jpg",
+     "status": "failed",
+     "diff_pct": 99.823,
+     "reference": "references/editor/269bb469-b8e0-4034-ba32-cecfbc076e21.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43033458763",
+  "benchmark_commit": "a051968ed4dfe598a51590494bbbd9701f2b49d9",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-10T01:21:35Z",
+   "message": "Updated Focal Engine submodule to the latest version.",
+   "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/b61c6820872ee987f6e256a3a15b65bf06785da4"
+  }
+ }
+}

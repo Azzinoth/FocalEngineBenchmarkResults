@@ -1,45 +1,55 @@
-"""Rebuilds index.json from results of engine commits in runs/<engine commit sha>/<machine>/
-and editor/index.json from results of editor commits in editor/runs/<editor commit sha>/<machine>/.
-Results of a commit on a machine are kept by suite, in <suite name>/result.json, a result from before suites
-were kept apart is result.json right in the folder of the machine. The index has a list of results for every commit and machine."""
+"""Rebuilds the index files that the results page reads, from every results/<application>/<commit>/<machine>/<suite>/report.json.
+
+results/index.json is the list of applications, an application is on the page when it has a report.
+results/<application>/index.json has all reports of the application, its machines, and commits that have results.
+Nothing here depends on an application, a suite or a value, what a report can have is described in Report/ReportFormat.md of the benchmark repo.
+"""
 import datetime
 import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
+results_folder = root / 'results'
+generated_at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def build_index(runs_folder, index_file):
+def write_json(path, data):
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
+
+
+def build_application(folder):
+    reports = []
+    for path in sorted(folder.glob('*/*/*/report.json')):
+        report = json.loads(path.read_text(encoding='utf-8-sig'))
+        # Images and files of a report are next to it.
+        report['folder'] = path.parent.relative_to(root).as_posix() + '/'
+        reports.append(report)
+
+    if not reports:
+        return None
+
+    # Name, repo and branch of the application, and info of a machine, are taken from the newest report that has them, so updates show up.
+    application = {}
+    machines = {}
     commits = {}
-    runs = {}
-    latest_machine_info = {}
-    for machine_folder in sorted(path for path in (root / runs_folder).glob('*/*') if path.is_dir()):
-        sha, machine_id = machine_folder.parent.name, machine_folder.name
-        paths = [machine_folder / 'result.json'] + sorted(machine_folder.glob('*/result.json'))
-        results = [json.loads(path.read_text(encoding='utf-8-sig')) for path in paths if path.is_file()]
-        if not results:
-            continue
+    for report in sorted(reports, key=lambda report: report['started']):
+        application.update(report['application'])
+        machines[report['machine']['name']] = report['machine']
+        commit = report.get('published', {}).get('commit')
+        if commit:
+            commits[report['commit']] = commit
 
-        runs.setdefault(sha, {})[machine_id] = results
-        for result in results:
-            if result.get('commit'):
-                commits.setdefault(sha, result['commit'])
-            # Machine list on page uses info from the newest run of each machine, so driver updates show up.
-            info = result.get('machine')
-            started = result.get('started', '')
-            if info and started >= latest_machine_info.get(machine_id, ('', None))[0]:
-                latest_machine_info[machine_id] = (started, {'id': machine_id, **info})
-
-    index = {
-        'generated_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'machines': [latest_machine_info[machine_id][1] for machine_id in sorted(latest_machine_info)],
+    write_json(folder / 'index.json', {
+        'generated_at': generated_at,
+        'application': application,
+        'machines': [machines[name] for name in sorted(machines)],
         'commits': commits,
-        'runs': runs,
-    }
-    (root / index_file).parent.mkdir(parents=True, exist_ok=True)
-    (root / index_file).write_text(json.dumps(index, indent=1) + '\n', encoding='utf-8')
-    print(f'{index_file}: {len(index["machines"])} machines, {len(runs)} commits.')
+        'reports': reports,
+    })
+    print(f'{application["name"]}: {len(machines)} machines, {len({report["commit"] for report in reports})} commits, {len(reports)} reports.')
+    return {**application, 'folder': folder.name}
 
 
-build_index('runs', 'index.json')
-build_index('editor/runs', 'editor/index.json')
+applications = [build_application(folder) for folder in sorted(results_folder.iterdir()) if folder.is_dir()]
+applications = sorted((application for application in applications if application), key=lambda application: application['name'].lower())
+write_json(results_folder / 'index.json', {'generated_at': generated_at, 'applications': applications})

@@ -1,0 +1,15 @@
+{
+ "generated_at": "2026-12-24T17:18:30Z",
+ "applications": [
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "folder": "FocalEngine"
+  },
+  {
+   "name": "FocalEngineEditor",
+   "repository": "Azzinoth/FocalEngineEditor",
+   "folder": "FocalEngineEditor"
+  }
+ ]
+}

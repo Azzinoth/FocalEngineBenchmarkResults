@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "0e74f68ba832f4707f976f13f08b273c922025ff",
+ "machine": {
+  "name": "personal-win-R11",
+  "os": "Windows 11 Pro build 26300.9974",
+  "cpu": "Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "driver": "621.14",
+  "ram_gb": 128
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-14T20:46:00Z",
+ "finished": "2026-11-14T21:19:47Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 46741
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "message": "Frame time did not settle before measuring in runs 1 and 2 of 3, FPS could be less accurate.",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     5958,
+     6040,
+     6008
+    ],
+    "fps_avg": [
+     1.016,
+     1.007,
+     1.015
+    ],
+    "frame_ms_median": [
+     985.698,
+     995.92,
+     990.453
+    ],
+    "frame_ms_p95": [
+     1014.204,
+     1035.213,
+     1025.274
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "difference": "differences/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 1.101,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43639211230",
+  "benchmark_commit": "09ff7f2a0986b472850e155dbeeb876ed0a6bc6c",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-08T17:36:06Z",
+   "message": "FERenderer now checks standard, terrain and SSAO blur uniforms with FEShader::HasUniform, previously it used GetUniform, which logged a warning for every uniform a shader does not have, on every draw; FEShader::HasUniform now takes uniform name as const std::string&.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/0e74f68ba832f4707f976f13f08b273c922025ff"
+  }
+ }
+}

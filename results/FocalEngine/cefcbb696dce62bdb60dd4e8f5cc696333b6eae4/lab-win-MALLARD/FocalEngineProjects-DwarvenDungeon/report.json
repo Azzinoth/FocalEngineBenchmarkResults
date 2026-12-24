@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "cefcbb696dce62bdb60dd4e8f5cc696333b6eae4",
+ "machine": {
+  "name": "lab-win-MALLARD",
+  "os": "Windows 11 Pro build 26100.8457",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+  "gpu": "NVIDIA RTX A5000",
+  "driver": "553.62",
+  "ram_gb": 128
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-12T03:31:32Z",
+ "finished": "2026-11-12T03:50:49Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 121074
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     1265,
+     1261,
+     1302
+    ],
+    "fps_avg": [
+     11.675,
+     11.675,
+     11.67
+    ],
+    "frame_ms_median": [
+     85.296,
+     85.445,
+     85.529
+    ],
+    "frame_ms_p95": [
+     87.899,
+     87.196,
+     87.232
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "difference": "differences/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.238,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43148773553",
+  "benchmark_commit": "a051968ed4dfe598a51590494bbbd9701f2b49d9",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-12T03:25:03Z",
+   "message": "FEGBuffer and FESSAO now delete their framebuffers in destructors, previously framebuffers and all G-buffer textures were leaked every time camera rendering data was recreated; FECameraRenderingData now deletes post process effects that were created by renderer, they are stored in EngineProvidedPostProcessEffects, effects added by application are not deleted; FEPostProcess now deletes its stages; FERenderer::InitializeComputeShaderPointCloudRendering now frees initial data of point cloud buffer after it is uploaded to GPU; FEMesh now deletes its index, position, color, normal, tangent, UV and material index buffers in destructor, previously only VAO was deleted; FEResourceManager::AddColorToFEMeshVertices now deletes old color buffer before creating new one; FEMesh::GetTrianglePositions and GetTriangleUVs now free buffers with data that was read from GPU; FEPointCloud now deletes its compute shader buffers in destructor; FEResourceManager::SetUpPointCloudGPUBuffers now deletes and clears additional compute shader buffers before creating new ones; FELineCollection now stores ID of quad buffer in QuadBufferID and deletes quad and line buffers in destructor; FEGLTFLoader::Clear now frees data of loaded buffers, previously whole .bin file was leaked on every import; FEResourceManager::SaveFENativeScriptModule now frees copies of script and project asset packages after they are written to file; LoadTextureFileAsync now deletes its input data as LoadTextureAsyncInfo, previously it was deleted as void*, so file path was leaked; LoadTextureFileAsyncCallBack now frees file data with delete[]; FETerrainSystem::SetHeightMap, SaveTerrainLayerMask, DeleteTerrainLayerMask and LoadTerrainLayerMask now free texture data that was read from GPU; FETerrainSystem::LoadTerrainLayerMask now deletes texture that was loaded from mask file; Cached data of terrain layer maps is now freed with delete[] and is freed when terrain component is destroyed; FETerrainSystem::DuplicateTerrainComponent no longer copies pointers to cached data of layer maps, previously copy and original were sharing the same buffers.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/cefcbb696dce62bdb60dd4e8f5cc696333b6eae4"
+  }
+ }
+}

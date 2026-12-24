@@ -23,8 +23,7 @@
         <h1 class="repo" id="repo-name">Test results</h1>
         <span class="branch" id="branch-name"></span>
         <div class="top-actions">
-          <nav class="segmented view-switch" id="view-switch" aria-label="What was benchmarked"></nav>
-          <span class="source-pill" id="source-pill" hidden>Sample data</span>
+          <nav class="segmented" id="app-switch" aria-label="Applications"></nav>
           <button class="theme-btn" id="theme-btn" type="button">Theme: Auto</button>
         </div>
       </div>
@@ -40,11 +39,11 @@
             <p class="trend-note" id="trend-note"></p>
           </div>
           <div class="trend-controls">
-            <label class="project-pick" id="project-pick" hidden>
-              <span>Project</span>
-              <select id="project-select"></select>
+            <label class="case-pick" id="case-pick" hidden>
+              <span>Case</span>
+              <select id="case-select"></select>
             </label>
-            <div class="segmented" id="metric-switch" role="group" aria-label="Chart measure"></div>
+            <div class="segmented" id="value-switch" role="group" aria-label="Value shown in the chart"></div>
           </div>
         </div>
         <ul class="legend" id="legend" aria-label="Machines"></ul>
@@ -82,16 +81,16 @@
     <div class="lb-top">
       <p class="lb-caption" id="lb-caption"></p>
       <span class="lb-count" id="lb-count"></span>
-      <button class="lb-btn" type="button" data-lb="close" aria-label="Close screenshot viewer">
+      <button class="lb-btn" type="button" data-lb="close" aria-label="Close image viewer">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
       </button>
     </div>
     <div class="lb-stage">
-      <button class="lb-btn lb-nav" type="button" data-lb="prev" aria-label="Previous screenshot">
+      <button class="lb-btn lb-nav" type="button" data-lb="prev" aria-label="Previous image">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
       </button>
       <img id="lb-img" alt="">
-      <button class="lb-btn lb-nav" type="button" data-lb="next" aria-label="Next screenshot">
+      <button class="lb-btn lb-nav" type="button" data-lb="next" aria-label="Next image">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
       </button>
     </div>

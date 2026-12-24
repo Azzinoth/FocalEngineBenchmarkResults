@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "c2787cfd1ae6f0553a95ad996b89862eb5beaa72",
+ "machine": {
+  "name": "lab-win-AQUILA",
+  "os": "Windows 11 Enterprise build 26200.9457",
+  "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "driver": "560.94",
+  "ram_gb": 64
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-18T02:41:46Z",
+ "finished": "2026-11-18T02:58:29Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 50809
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     3874.0,
+     980.0,
+     938.0
+    ],
+    "fps_avg": [
+     10.59,
+     10.699,
+     10.738
+    ],
+    "frame_ms_median": [
+     93.82,
+     93.229,
+     92.209
+    ],
+    "frame_ms_p95": [
+     99.939,
+     96.957,
+     98.273
+    ],
+    "memory_mb": [
+     638.293,
+     634.078,
+     639.59
+    ],
+    "memory_start_mb": [
+     132.23,
+     129.234,
+     131.566
+    ],
+    "memory_peak_mb": [
+     718.523,
+     702.422,
+     704.746
+    ],
+    "gpu_load_before_pct": [
+     0.004,
+     0.007,
+     0.007
+    ],
+    "cpu_load_before_pct": [
+     0.648,
+     0.722,
+     0.746
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "difference": "differences/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 1.123,
+     "max_diff_pct": 20.0,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/44225092306",
+  "benchmark_commit": "d4937d1bad974c2c1a25f68e35c7f97c1b890e86",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-18T01:58:21Z",
+   "message": "Debug lines bookkeeping at the start and end of a frame now goes only through lines in use, previously through all 50000 slots; Framebuffers of post process stages are now bound before their attachment is changed, previously each change bound and unbound them one more time; Solid color shader now starts with BrightnessFactor of 1, previously materials that do not set it were drawn black.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/c2787cfd1ae6f0553a95ad996b89862eb5beaa72"
+  }
+ }
+}

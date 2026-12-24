@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "f20b480f65c367c19d25e0c9da49b0802d98dfa5",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home build 26200.10075",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "610.88",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-TopDownAdventure",
+ "started": "2026-11-22T00:28:51Z",
+ "finished": "2026-11-22T00:45:27Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 23085
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-TopDownAdventure",
+   "repository": "Azzinoth/FocalEngineProjects-TopDownAdventure",
+   "commit": "f2cd23c2ce175290b8e4577ca0ba007adb25ff4f"
+  }
+ ],
+ "cases": [
+  {
+   "name": "TopDownAdventure",
+   "status": "passed",
+   "input_id": "6762784acc14e9ea4e56dc755c4f4492df1b4195",
+   "values": {
+    "load_ms": [
+     637.0,
+     233.0,
+     220.0
+    ],
+    "fps_avg": [
+     76.168,
+     77.36,
+     77.358
+    ],
+    "frame_ms_median": [
+     13.006,
+     12.776,
+     12.794
+    ],
+    "frame_ms_p95": [
+     14.711,
+     14.43,
+     14.609
+    ],
+    "memory_mb": [
+     577.465,
+     576.297,
+     579.074
+    ],
+    "memory_start_mb": [
+     115.699,
+     115.957,
+     117.496
+    ],
+    "memory_peak_mb": [
+     688.484,
+     702.027,
+     701.785
+    ],
+    "gpu_load_before_pct": [
+     0.603,
+     0.513,
+     0.579
+    ],
+    "cpu_load_before_pct": [
+     3.38,
+     2.175,
+     3.048
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "TopDownAdventure.jpg",
+     "thumb": "thumbs/TopDownAdventure.jpg",
+     "new_reference": "references/9d004811-4cb5-40cc-9974-10917d3011e3.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/44966800519",
+  "benchmark_commit": "ca70104123ce324ca3d04a75a83aabf80d046a26",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-20T02:05:09Z",
+   "message": "FEShaderUniformValue::SetValue now overwrites stored value in place, previously memory was allocated and freed on every call.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/f20b480f65c367c19d25e0c9da49b0802d98dfa5"
+  }
+ }
+}

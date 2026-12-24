@@ -1,0 +1,87 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngineEditor",
+  "repository": "Azzinoth/FocalEngineEditor"
+ },
+ "commit": "b35c426b0bef8e205bdd2653b831d86aa757b359",
+ "machine": {
+  "name": "lab-win-RASBORA",
+  "os": "Windows 11 Enterprise build 26200.9711",
+  "cpu": "Intel(R) Core(TM) Ultra 9 285K",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "driver": "621.01",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-12T01:46:54Z",
+ "finished": "2026-11-12T02:09:44Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 38556
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "a33e442177a69747409613d96539779219fd06a3"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     7093,
+     7077,
+     7158
+    ],
+    "fps_avg": [
+     3.765,
+     3.755,
+     3.747
+    ],
+    "frame_ms_median": [
+     265.463,
+     266.077,
+     266.758
+    ],
+    "frame_ms_p95": [
+     269.979,
+     276.256,
+     273.572
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0,
+     "reference": "references/editor/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43136827330",
+  "benchmark_commit": "a051968ed4dfe598a51590494bbbd9701f2b49d9",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-12T01:14:55Z",
+   "message": "Updated Focal Engine submodule to the latest version.",
+   "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/b35c426b0bef8e205bdd2653b831d86aa757b359"
+  }
+ }
+}

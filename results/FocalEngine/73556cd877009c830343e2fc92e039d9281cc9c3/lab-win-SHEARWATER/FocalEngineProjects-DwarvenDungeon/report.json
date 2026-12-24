@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "73556cd877009c830343e2fc92e039d9281cc9c3",
+ "machine": {
+  "name": "lab-win-SHEARWATER",
+  "os": "Windows 11 Enterprise build 26200.9445",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700K",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "616.92",
+  "ram_gb": 64
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-10T19:40:38Z",
+ "finished": "2026-11-10T20:05:14Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 36007
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     3453,
+     3415,
+     3113
+    ],
+    "fps_avg": [
+     2.162,
+     2.386,
+     2.417
+    ],
+    "frame_ms_median": [
+     461.611,
+     417.978,
+     413.161
+    ],
+    "frame_ms_p95": [
+     469.16,
+     425.565,
+     420.91
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.046,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/42887618305",
+  "benchmark_commit": "601a0393d73e2737d82c0cf7684ba9c7bb4e3296",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-10T17:38:14Z",
+   "message": "FEShader::GetUniform now looks up uniform once, previously it called find and then operator[], so every found uniform was hashed twice; FEShader::GetUniform, UpdateUniformData, LoadUniformDataToGPU and GetUniformData now take uniform name as const std::string&; Added FEShader::FindUniform, it returns nullptr without logging warning when shader does not have uniform; FEShader::GetUniform and HasUniform now use FEShader::FindUniform; FERenderer::LoadStandardUniforms now gets each uniform once with FEShader::FindUniform and sets its value directly.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/73556cd877009c830343e2fc92e039d9281cc9c3"
+  }
+ }
+}

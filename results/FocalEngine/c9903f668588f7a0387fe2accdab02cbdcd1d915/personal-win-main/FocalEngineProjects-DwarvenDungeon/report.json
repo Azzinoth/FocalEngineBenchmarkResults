@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "c9903f668588f7a0387fe2accdab02cbdcd1d915",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home build 26200.9974",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "610.88",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-16T03:36:00Z",
+ "finished": "2026-11-16T03:50:34Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 22348
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     805.0,
+     818.0,
+     797.0
+    ],
+    "fps_avg": [
+     16.945,
+     16.924,
+     16.933
+    ],
+    "frame_ms_median": [
+     58.898,
+     58.565,
+     59.059
+    ],
+    "frame_ms_p95": [
+     62.096,
+     62.167,
+     61.552
+    ],
+    "memory_mb": [
+     639.598,
+     643.312,
+     632.371
+    ],
+    "memory_start_mb": [
+     118.066,
+     118.16,
+     116.199
+    ],
+    "memory_peak_mb": [
+     717.863,
+     742.555,
+     748.691
+    ],
+    "gpu_load_before_pct": [
+     0.384,
+     0.308,
+     0.326
+    ],
+    "cpu_load_before_pct": [
+     1.42,
+     1.906,
+     2.731
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.066,
+     "max_diff_pct": 20.0,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43799131690",
+  "benchmark_commit": "a591f9855c583fa4af3af4ae9e207280e102f5a4",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-16T03:30:22Z",
+   "message": "Updated FEBasicApplication submodule to the latest version; Compressed textures now keep mipmap levels of their file, previously every level was generated again after loading; All levels of a texture that is not square are now loaded, previously the smallest ones were skipped; Added FE_GL_CLEAR_ERRORS.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/c9903f668588f7a0387fe2accdab02cbdcd1d915"
+  }
+ }
+}

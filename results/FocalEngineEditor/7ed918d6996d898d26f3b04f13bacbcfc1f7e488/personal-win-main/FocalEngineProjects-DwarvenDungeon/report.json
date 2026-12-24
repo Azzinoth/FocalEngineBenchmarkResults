@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngineEditor",
+  "repository": "Azzinoth/FocalEngineEditor"
+ },
+ "commit": "7ed918d6996d898d26f3b04f13bacbcfc1f7e488",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home build 26200.9974",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "610.88",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-15T21:17:24Z",
+ "finished": "2026-11-15T21:38:41Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 31310
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "c47148cac7073ffe032fc43c8deaf96d80566633"
+  }
+ ],
+ "value_info": {
+  "memory_mb": {
+   "noise_pct": 12
+  }
+ },
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     5600,
+     2761,
+     2743
+    ],
+    "fps_avg": [
+     17.176,
+     17.14,
+     17.174
+    ],
+    "frame_ms_median": [
+     58.087,
+     57.767,
+     57.644
+    ],
+    "frame_ms_p95": [
+     61.495,
+     61.466,
+     61.815
+    ],
+    "memory_mb": [
+     970.156,
+     952.98,
+     957.723
+    ],
+    "memory_start_mb": [
+     254.637,
+     267.223,
+     267.004
+    ],
+    "memory_peak_mb": [
+     1223.926,
+     1165.281,
+     1176.867
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "new_reference": "references/editor/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43762831883",
+  "benchmark_commit": "9ed3b02d29fff16307902a0b1ed8824be02c0ebb",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-15T20:11:03Z",
+   "message": "Updated Focal Engine submodule to the latest version; FEProject now creates Shaders directory of virtual file system when it is missing, previously a new project logged an error for every shader; Debug window and Temporary debug window are now hidden until turned on in Window > Debug; Game mode is now run with a play button at the top center of the main window, previously with a button in Debug window; Gizmo buttons are moved to the top right corner of scene window; Added Project menu with Build executable, Build button is removed from main.cpp.",
+   "url": "https://github.com/Azzinoth/FocalEngineEditor/commit/7ed918d6996d898d26f3b04f13bacbcfc1f7e488"
+  }
+ }
+}

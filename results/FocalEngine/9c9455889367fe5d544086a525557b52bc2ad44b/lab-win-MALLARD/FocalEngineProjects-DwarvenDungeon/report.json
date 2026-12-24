@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "9c9455889367fe5d544086a525557b52bc2ad44b",
+ "machine": {
+  "name": "lab-win-MALLARD",
+  "os": "Windows 11 Pro build 26100.8457",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+  "gpu": "NVIDIA RTX A5000",
+  "driver": "553.62",
+  "ram_gb": 128
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-12T02:22:16Z",
+ "finished": "2026-11-12T02:41:38Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 120360
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     1294,
+     1275,
+     1258
+    ],
+    "fps_avg": [
+     11.522,
+     11.557,
+     11.686
+    ],
+    "frame_ms_median": [
+     86.336,
+     86.173,
+     85.339
+    ],
+    "frame_ms_p95": [
+     89.753,
+     89.238,
+     87.201
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "difference": "differences/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 0.226,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43140912988",
+  "benchmark_commit": "a051968ed4dfe598a51590494bbbd9701f2b49d9",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-12T02:18:18Z",
+   "message": "FEResourceManager::CreateCopyOfTexture now copies uncompressed 2D GL_RGB and GL_RGBA textures on GPU with glCopyImageSubData; FEResourceManager::CreateCopyOfTexture now frees buffer with downloaded pixels, previously it was leaked on every copy; FEShaderUniform::LoadUniformToGPU no longer logs 'Unknown uniform type' error for texture uniforms; Renamed compactMaterialPacking uniform to bCompactPacking and declared it as bool in G-buffer PBR shader, previously it was int while FERenderer was sending bool, so value was rejected with type mismatch error on every draw; Displacement of material with compact packing is no longer multiplied by FEMetalnessMapIntensity in G-buffer PBR shader.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/9c9455889367fe5d544086a525557b52bc2ad44b"
+  }
+ }
+}

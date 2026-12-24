@@ -1,0 +1,602 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "a33e442177a69747409613d96539779219fd06a3",
+ "machine": {
+  "name": "lab-win-RASBORA",
+  "os": "Windows 11 Enterprise build 26200.9711",
+  "cpu": "Intel(R) Core(TM) Ultra 9 285K",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "driver": "621.01",
+  "ram_gb": 63
+ },
+ "suite": "FocalEngineProjects",
+ "started": "2026-11-12T01:15:38Z",
+ "finished": "2026-11-12T01:33:35Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 27938
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects",
+   "repository": "Azzinoth/FocalEngineProjects",
+   "commit": "4add48363b1cdc9a14ca5782ad0c1b22c8717fea"
+  }
+ ],
+ "cases": [
+  {
+   "name": "Bistro",
+   "status": "passed",
+   "input_id": "9d695d9899b2de98d9541c3518bc6907a6bdbbd1",
+   "values": {
+    "load_ms": [
+     31868,
+     19509,
+     19549
+    ],
+    "fps_avg": [
+     15.461,
+     15.515,
+     15.475
+    ],
+    "frame_ms_median": [
+     64.367,
+     64.463,
+     64.483
+    ],
+    "frame_ms_p95": [
+     69.149,
+     68.825,
+     69.387
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Bistro.jpg",
+     "thumb": "thumbs/Bistro.jpg",
+     "status": "passed",
+     "diff_pct": 0.076,
+     "reference": "references/fedb1b0f-f19a-4359-b8fb-e968bb1c1cd8.png"
+    }
+   ]
+  },
+  {
+   "name": "Complex_Forest",
+   "status": "passed",
+   "input_id": "401a6ef3c08372b9e63f0470159fb57d7a08616e",
+   "values": {
+    "load_ms": [
+     32259,
+     31247,
+     30981
+    ],
+    "fps_avg": [
+     80.443,
+     80.858,
+     80.866
+    ],
+    "frame_ms_median": [
+     12.403,
+     12.377,
+     12.396
+    ],
+    "frame_ms_p95": [
+     13.558,
+     13.682,
+     13.217
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Complex_Forest.jpg",
+     "thumb": "thumbs/Complex_Forest.jpg",
+     "status": "passed",
+     "diff_pct": 0.053,
+     "reference": "references/3a1fbe3f-0a31-5be7-8df6-2fb56dca5a2f.png"
+    }
+   ]
+  },
+  {
+   "name": "Corals",
+   "status": "passed",
+   "input_id": "26166e1ce2969aba9677e258cec8501d0d53d81a",
+   "values": {
+    "load_ms": [
+     3220,
+     3069,
+     3011
+    ],
+    "fps_avg": [
+     610.491,
+     606.718,
+     600.199
+    ],
+    "frame_ms_median": [
+     1.486,
+     1.491,
+     1.496
+    ],
+    "frame_ms_p95": [
+     2.199,
+     2.262,
+     2.213
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Corals.jpg",
+     "thumb": "thumbs/Corals.jpg",
+     "status": "passed",
+     "diff_pct": 0.159,
+     "reference": "references/77a800b2-2dd4-57bc-b959-6014ff15067d.png"
+    }
+   ]
+  },
+  {
+   "name": "New_Sponza",
+   "status": "passed",
+   "input_id": "2a06c245c53def2ca797397205577a32f88e6b12",
+   "values": {
+    "load_ms": [
+     12536,
+     10827,
+     10968
+    ],
+    "fps_avg": [
+     124.387,
+     124.723,
+     111.295
+    ],
+    "frame_ms_median": [
+     8.06,
+     8.048,
+     8.957
+    ],
+    "frame_ms_p95": [
+     8.512,
+     8.456,
+     9.546
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "New_Sponza.jpg",
+     "thumb": "thumbs/New_Sponza.jpg",
+     "difference": "differences/New_Sponza.jpg",
+     "status": "passed",
+     "diff_pct": 1.94,
+     "reference": "references/fda7bff8-eb89-485c-af08-14f2fe389e4d.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Forest",
+   "status": "passed",
+   "input_id": "cc08baee61594be127925b319b052c8ad3fa6e98",
+   "values": {
+    "load_ms": [
+     5257,
+     5136,
+     4993
+    ],
+    "fps_avg": [
+     338.544,
+     339.456,
+     338.563
+    ],
+    "frame_ms_median": [
+     2.852,
+     2.846,
+     2.937
+    ],
+    "frame_ms_p95": [
+     3.803,
+     3.753,
+     3.523
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Forest.jpg",
+     "thumb": "thumbs/Simple_Forest.jpg",
+     "status": "passed",
+     "diff_pct": 0.07,
+     "reference": "references/e22ce3e4-0b29-5ff8-bf22-3ec74d6763d3.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene",
+   "status": "passed",
+   "input_id": "3c0222ece26cfded866cfb69e1599a7a1914f262",
+   "values": {
+    "load_ms": [
+     1040,
+     1004,
+     1009
+    ],
+    "fps_avg": [
+     1213.019,
+     1217.689,
+     1212.64
+    ],
+    "frame_ms_median": [
+     0.8,
+     0.799,
+     0.803
+    ],
+    "frame_ms_p95": [
+     1.001,
+     0.988,
+     0.984
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene.jpg",
+     "thumb": "thumbs/Simple_Scene.jpg",
+     "status": "passed",
+     "diff_pct": 0.009,
+     "reference": "references/b684c5a5-085b-57c4-8889-0478963ac05d.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_2",
+   "status": "passed",
+   "input_id": "67a47adea9cf70963ef8a0063e72d4aff8ae4fd0",
+   "values": {
+    "load_ms": [
+     3373,
+     3264,
+     3061
+    ],
+    "fps_avg": [
+     1069.543,
+     1069.455,
+     1064.883
+    ],
+    "frame_ms_median": [
+     0.905,
+     0.906,
+     0.907
+    ],
+    "frame_ms_p95": [
+     1.109,
+     1.101,
+     1.141
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_2.jpg",
+     "thumb": "thumbs/Simple_Scene_2.jpg",
+     "status": "passed",
+     "diff_pct": 0.075,
+     "reference": "references/1e093847-a671-561f-ae87-f4fb241025d3.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_3",
+   "status": "passed",
+   "input_id": "f8c71362f7a621faf2dce7f10040bd175feb8f97",
+   "values": {
+    "load_ms": [
+     8077,
+     8043,
+     8131
+    ],
+    "fps_avg": [
+     904.184,
+     896.341,
+     905.394
+    ],
+    "frame_ms_median": [
+     1.069,
+     1.076,
+     1.076
+    ],
+    "frame_ms_p95": [
+     1.329,
+     1.373,
+     1.288
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_3.jpg",
+     "thumb": "thumbs/Simple_Scene_3.jpg",
+     "difference": "differences/Simple_Scene_3.jpg",
+     "status": "passed",
+     "diff_pct": 0.517,
+     "reference": "references/cf1e1b35-79f9-5d4a-a578-73112e029ceb.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_4",
+   "status": "passed",
+   "input_id": "d78586e4a5ade831d64dfd1a36694d336ceb06f7",
+   "values": {
+    "load_ms": [
+     1439,
+     1365,
+     1368
+    ],
+    "fps_avg": [
+     1067.764,
+     1062.736,
+     1055.827
+    ],
+    "frame_ms_median": [
+     0.918,
+     0.923,
+     0.928
+    ],
+    "frame_ms_p95": [
+     1.105,
+     1.106,
+     1.101
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_4.jpg",
+     "thumb": "thumbs/Simple_Scene_4.jpg",
+     "status": "passed",
+     "diff_pct": 0.015,
+     "reference": "references/eb47de18-dce6-5e2c-979f-676cfba338e9.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain",
+   "status": "passed",
+   "input_id": "a6d79edff311e0e891ee42f9b17a9af32b7983c2",
+   "values": {
+    "load_ms": [
+     823,
+     810,
+     987
+    ],
+    "fps_avg": [
+     1036.875,
+     1034.519,
+     1043.132
+    ],
+    "frame_ms_median": [
+     0.877,
+     0.873,
+     0.874
+    ],
+    "frame_ms_p95": [
+     1.349,
+     1.363,
+     1.355
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain.jpg",
+     "thumb": "thumbs/Simple_Terrrain.jpg",
+     "status": "passed",
+     "diff_pct": 0.012,
+     "reference": "references/045cd749-fd86-524d-ab5f-dcc32a2bbb30.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain_2",
+   "status": "passed",
+   "input_id": "41d4cac26b897868948b6e1942482c150e62455c",
+   "values": {
+    "load_ms": [
+     4990,
+     4899,
+     4931
+    ],
+    "fps_avg": [
+     985.381,
+     990.615,
+     986.756
+    ],
+    "frame_ms_median": [
+     0.917,
+     0.92,
+     0.922
+    ],
+    "frame_ms_p95": [
+     1.438,
+     1.399,
+     1.428
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain_2.jpg",
+     "thumb": "thumbs/Simple_Terrrain_2.jpg",
+     "status": "passed",
+     "diff_pct": 0.026,
+     "reference": "references/2460e420-8cb8-5553-8da6-878789ada998.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain_Layers",
+   "status": "passed",
+   "input_id": "de9d2bac9f93adf4afe131b2edf84acb7d3d96bc",
+   "values": {
+    "load_ms": [
+     1844,
+     1788,
+     1579
+    ],
+    "fps_avg": [
+     974.13,
+     975.067,
+     982.813
+    ],
+    "frame_ms_median": [
+     0.925,
+     0.926,
+     0.922
+    ],
+    "frame_ms_p95": [
+     1.442,
+     1.43,
+     1.428
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain_Layers.jpg",
+     "thumb": "thumbs/Simple_Terrrain_Layers.jpg",
+     "status": "passed",
+     "diff_pct": 0.012,
+     "reference": "references/e3b6cc59-71f7-59b0-aac9-1739d8e9db60.png"
+    }
+   ]
+  },
+  {
+   "name": "Sponza_OLD_without_graph",
+   "status": "passed",
+   "input_id": "b7e1d1b782915f0399ab2d58d63e9fac8b987144",
+   "values": {
+    "load_ms": [
+     787,
+     658,
+     635
+    ],
+    "fps_avg": [
+     886.463,
+     887.725,
+     885.257
+    ],
+    "frame_ms_median": [
+     1.102,
+     1.097,
+     1.1
+    ],
+    "frame_ms_p95": [
+     1.301,
+     1.307,
+     1.323
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Sponza_OLD_without_graph.jpg",
+     "thumb": "thumbs/Sponza_OLD_without_graph.jpg",
+     "status": "passed",
+     "diff_pct": 0.073,
+     "reference": "references/18c74324-89ca-5f4b-974a-fd136924c6a0.png"
+    }
+   ]
+  },
+  {
+   "name": "Tower Defence_Scripts",
+   "status": "passed",
+   "input_id": "7ae57cf5eb95731a6402a9a8ff1ec818909474b8",
+   "values": {
+    "load_ms": [
+     237,
+     193,
+     190
+    ],
+    "fps_avg": [
+     905.221,
+     912.157,
+     903.899
+    ],
+    "frame_ms_median": [
+     1.068,
+     1.069,
+     1.081
+    ],
+    "frame_ms_p95": [
+     1.338,
+     1.302,
+     1.29
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Tower_Defence_Scripts.jpg",
+     "thumb": "thumbs/Tower_Defence_Scripts.jpg",
+     "status": "passed",
+     "diff_pct": 0,
+     "reference": "references/30e57a71-2894-57a8-96f6-6062efa9596f.png"
+    }
+   ]
+  },
+  {
+   "name": "Volumetric",
+   "status": "passed",
+   "input_id": "cfe73e72bb4eaba76f3f51da5e22f8b7f218343d",
+   "values": {
+    "load_ms": [
+     443,
+     390,
+     394
+    ],
+    "fps_avg": [
+     962.294,
+     964.11,
+     965.422
+    ],
+    "frame_ms_median": [
+     0.94,
+     0.936,
+     0.938
+    ],
+    "frame_ms_p95": [
+     1.446,
+     1.496,
+     1.44
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Volumetric.jpg",
+     "thumb": "thumbs/Volumetric.jpg",
+     "status": "passed",
+     "diff_pct": 0.001,
+     "reference": "references/269bb469-b8e0-4034-ba32-cecfbc076e21.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/43133245054",
+  "benchmark_commit": "a051968ed4dfe598a51590494bbbd9701f2b49d9",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-12T01:11:58Z",
+   "message": "FENaiveSceneGraph::GetNodeByEntityID now finds node in map of entity ID to node, previously it searched the whole scene graph from the root on every call; FENaiveSceneGraphNode now stores graph it belongs to; FENaiveSceneGraphNode::AddChild and DetachChild now add and remove node with all its children in that map; FENaiveSceneGraph::Clear now clears the map before deleting nodes; Added FENaiveSceneGraph::ValidateEntityIndex, it returns true if the map holds exactly the nodes that are in the scene graph; FENaiveSceneGraphNode::AddChild now rejects node from a different scene; Added scene graph tests for the map and for AddChild with node from a different scene, existing tests now check the map after load, import, duplication and deletion.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/a33e442177a69747409613d96539779219fd06a3"
+  }
+ }
+}

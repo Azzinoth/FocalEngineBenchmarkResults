@@ -1,0 +1,601 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "19e642f511080b9b4c79de8034c48e183d99c7e7",
+ "machine": {
+  "name": "lab-win-FLIER",
+  "os": "Windows 11 Enterprise build 26100.7462",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+  "gpu": "NVIDIA GeForce RTX 3050",
+  "driver": "577.00",
+  "ram_gb": 64
+ },
+ "suite": "FocalEngineProjects",
+ "started": "2026-11-10T19:15:26Z",
+ "finished": "2026-11-10T19:42:00Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 36539
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects",
+   "repository": "Azzinoth/FocalEngineProjects",
+   "commit": "4add48363b1cdc9a14ca5782ad0c1b22c8717fea"
+  }
+ ],
+ "cases": [
+  {
+   "name": "Bistro",
+   "status": "passed",
+   "input_id": "9d695d9899b2de98d9541c3518bc6907a6bdbbd1",
+   "values": {
+    "load_ms": [
+     76545,
+     74840,
+     77710
+    ],
+    "fps_avg": [
+     1.672,
+     1.73,
+     1.655
+    ],
+    "frame_ms_median": [
+     597.897,
+     576.188,
+     602.852
+    ],
+    "frame_ms_p95": [
+     609.052,
+     587.95,
+     616.067
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Bistro.jpg",
+     "thumb": "thumbs/Bistro.jpg",
+     "status": "passed",
+     "diff_pct": 0.147,
+     "reference": "references/fedb1b0f-f19a-4359-b8fb-e968bb1c1cd8.png"
+    }
+   ]
+  },
+  {
+   "name": "Complex_Forest",
+   "status": "passed",
+   "input_id": "401a6ef3c08372b9e63f0470159fb57d7a08616e",
+   "values": {
+    "load_ms": [
+     41164,
+     40815,
+     42356
+    ],
+    "fps_avg": [
+     31.568,
+     31.179,
+     31.43
+    ],
+    "frame_ms_median": [
+     31.66,
+     32.082,
+     31.787
+    ],
+    "frame_ms_p95": [
+     32.57,
+     32.844,
+     32.987
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Complex_Forest.jpg",
+     "thumb": "thumbs/Complex_Forest.jpg",
+     "status": "passed",
+     "diff_pct": 0.091,
+     "reference": "references/3a1fbe3f-0a31-5be7-8df6-2fb56dca5a2f.png"
+    }
+   ]
+  },
+  {
+   "name": "Corals",
+   "status": "passed",
+   "input_id": "26166e1ce2969aba9677e258cec8501d0d53d81a",
+   "values": {
+    "load_ms": [
+     3534,
+     3546,
+     3638
+    ],
+    "fps_avg": [
+     88.442,
+     88.227,
+     88.736
+    ],
+    "frame_ms_median": [
+     11.335,
+     11.336,
+     11.285
+    ],
+    "frame_ms_p95": [
+     11.762,
+     11.822,
+     11.731
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Corals.jpg",
+     "thumb": "thumbs/Corals.jpg",
+     "difference": "differences/Corals.jpg",
+     "status": "passed",
+     "diff_pct": 0.307,
+     "reference": "references/77a800b2-2dd4-57bc-b959-6014ff15067d.png"
+    }
+   ]
+  },
+  {
+   "name": "New_Sponza",
+   "status": "passed",
+   "input_id": "2a06c245c53def2ca797397205577a32f88e6b12",
+   "values": {
+    "load_ms": [
+     13923,
+     14232,
+     13751
+    ],
+    "fps_avg": [
+     32.888,
+     32.827,
+     32.649
+    ],
+    "frame_ms_median": [
+     30.189,
+     30.363,
+     30.582
+    ],
+    "frame_ms_p95": [
+     31.667,
+     31.425,
+     31.459
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "New_Sponza.jpg",
+     "thumb": "thumbs/New_Sponza.jpg",
+     "status": "passed",
+     "diff_pct": 0.155,
+     "reference": "references/fda7bff8-eb89-485c-af08-14f2fe389e4d.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Forest",
+   "status": "passed",
+   "input_id": "cc08baee61594be127925b319b052c8ad3fa6e98",
+   "values": {
+    "load_ms": [
+     6037,
+     5988,
+     5997
+    ],
+    "fps_avg": [
+     60.265,
+     60.185,
+     60.51
+    ],
+    "frame_ms_median": [
+     16.581,
+     16.627,
+     16.509
+    ],
+    "frame_ms_p95": [
+     17.249,
+     17.166,
+     17.0
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Forest.jpg",
+     "thumb": "thumbs/Simple_Forest.jpg",
+     "status": "passed",
+     "diff_pct": 0.159,
+     "reference": "references/e22ce3e4-0b29-5ff8-bf22-3ec74d6763d3.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene",
+   "status": "passed",
+   "input_id": "3c0222ece26cfded866cfb69e1599a7a1914f262",
+   "values": {
+    "load_ms": [
+     994,
+     1046,
+     1034
+    ],
+    "fps_avg": [
+     193.368,
+     193.718,
+     193.247
+    ],
+    "frame_ms_median": [
+     5.052,
+     5.059,
+     5.047
+    ],
+    "frame_ms_p95": [
+     5.681,
+     5.677,
+     5.7
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene.jpg",
+     "thumb": "thumbs/Simple_Scene.jpg",
+     "status": "passed",
+     "diff_pct": 0.01,
+     "reference": "references/b684c5a5-085b-57c4-8889-0478963ac05d.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_2",
+   "status": "passed",
+   "input_id": "67a47adea9cf70963ef8a0063e72d4aff8ae4fd0",
+   "values": {
+    "load_ms": [
+     3725,
+     3816,
+     3805
+    ],
+    "fps_avg": [
+     167.376,
+     168.194,
+     167.976
+    ],
+    "frame_ms_median": [
+     5.874,
+     5.84,
+     5.85
+    ],
+    "frame_ms_p95": [
+     6.444,
+     6.386,
+     6.47
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_2.jpg",
+     "thumb": "thumbs/Simple_Scene_2.jpg",
+     "status": "passed",
+     "diff_pct": 0.084,
+     "reference": "references/1e093847-a671-561f-ae87-f4fb241025d3.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_3",
+   "status": "passed",
+   "input_id": "f8c71362f7a621faf2dce7f10040bd175feb8f97",
+   "values": {
+    "load_ms": [
+     9429,
+     9412,
+     9465
+    ],
+    "fps_avg": [
+     170.966,
+     171.461,
+     171.417
+    ],
+    "frame_ms_median": [
+     5.736,
+     5.722,
+     5.723
+    ],
+    "frame_ms_p95": [
+     6.324,
+     6.34,
+     6.396
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_3.jpg",
+     "thumb": "thumbs/Simple_Scene_3.jpg",
+     "status": "passed",
+     "diff_pct": 0.094,
+     "reference": "references/cf1e1b35-79f9-5d4a-a578-73112e029ceb.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Scene_4",
+   "status": "passed",
+   "input_id": "d78586e4a5ade831d64dfd1a36694d336ceb06f7",
+   "values": {
+    "load_ms": [
+     1469,
+     1479,
+     1479
+    ],
+    "fps_avg": [
+     197.918,
+     194.745,
+     195.443
+    ],
+    "frame_ms_median": [
+     4.942,
+     5.015,
+     5.001
+    ],
+    "frame_ms_p95": [
+     5.486,
+     5.753,
+     5.649
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Scene_4.jpg",
+     "thumb": "thumbs/Simple_Scene_4.jpg",
+     "status": "passed",
+     "diff_pct": 0.028,
+     "reference": "references/eb47de18-dce6-5e2c-979f-676cfba338e9.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain",
+   "status": "passed",
+   "input_id": "a6d79edff311e0e891ee42f9b17a9af32b7983c2",
+   "values": {
+    "load_ms": [
+     785,
+     778,
+     812
+    ],
+    "fps_avg": [
+     166.165,
+     165.589,
+     167.277
+    ],
+    "frame_ms_median": [
+     5.923,
+     5.935,
+     5.943
+    ],
+    "frame_ms_p95": [
+     6.497,
+     6.575,
+     6.438
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain.jpg",
+     "thumb": "thumbs/Simple_Terrrain.jpg",
+     "status": "passed",
+     "diff_pct": 0.019,
+     "reference": "references/045cd749-fd86-524d-ab5f-dcc32a2bbb30.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain_2",
+   "status": "passed",
+   "input_id": "41d4cac26b897868948b6e1942482c150e62455c",
+   "values": {
+    "load_ms": [
+     5939,
+     5900,
+     5933
+    ],
+    "fps_avg": [
+     158.49,
+     158.104,
+     158.416
+    ],
+    "frame_ms_median": [
+     6.23,
+     6.238,
+     6.235
+    ],
+    "frame_ms_p95": [
+     6.794,
+     6.863,
+     6.779
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain_2.jpg",
+     "thumb": "thumbs/Simple_Terrrain_2.jpg",
+     "status": "passed",
+     "diff_pct": 0.044,
+     "reference": "references/2460e420-8cb8-5553-8da6-878789ada998.png"
+    }
+   ]
+  },
+  {
+   "name": "Simple_Terrrain_Layers",
+   "status": "passed",
+   "input_id": "de9d2bac9f93adf4afe131b2edf84acb7d3d96bc",
+   "values": {
+    "load_ms": [
+     2008,
+     1977,
+     2021
+    ],
+    "fps_avg": [
+     162.744,
+     161.884,
+     163.5
+    ],
+    "frame_ms_median": [
+     6.061,
+     6.068,
+     6.01
+    ],
+    "frame_ms_p95": [
+     6.683,
+     6.742,
+     6.562
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Simple_Terrrain_Layers.jpg",
+     "thumb": "thumbs/Simple_Terrrain_Layers.jpg",
+     "status": "passed",
+     "diff_pct": 0.015,
+     "reference": "references/e3b6cc59-71f7-59b0-aac9-1739d8e9db60.png"
+    }
+   ]
+  },
+  {
+   "name": "Sponza_OLD_without_graph",
+   "status": "passed",
+   "input_id": "b7e1d1b782915f0399ab2d58d63e9fac8b987144",
+   "values": {
+    "load_ms": [
+     575,
+     535,
+     512
+    ],
+    "fps_avg": [
+     144.165,
+     144.539,
+     144.881
+    ],
+    "frame_ms_median": [
+     6.848,
+     6.837,
+     6.823
+    ],
+    "frame_ms_p95": [
+     7.496,
+     7.484,
+     7.364
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Sponza_OLD_without_graph.jpg",
+     "thumb": "thumbs/Sponza_OLD_without_graph.jpg",
+     "status": "passed",
+     "diff_pct": 0.091,
+     "reference": "references/18c74324-89ca-5f4b-974a-fd136924c6a0.png"
+    }
+   ]
+  },
+  {
+   "name": "Tower Defence_Scripts",
+   "status": "passed",
+   "input_id": "7ae57cf5eb95731a6402a9a8ff1ec818909474b8",
+   "values": {
+    "load_ms": [
+     215,
+     211,
+     215
+    ],
+    "fps_avg": [
+     204.738,
+     204.871,
+     204.604
+    ],
+    "frame_ms_median": [
+     4.783,
+     4.775,
+     4.783
+    ],
+    "frame_ms_p95": [
+     5.362,
+     5.317,
+     5.401
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Tower_Defence_Scripts.jpg",
+     "thumb": "thumbs/Tower_Defence_Scripts.jpg",
+     "status": "passed",
+     "diff_pct": 0,
+     "reference": "references/30e57a71-2894-57a8-96f6-6062efa9596f.png"
+    }
+   ]
+  },
+  {
+   "name": "Volumetric",
+   "status": "passed",
+   "input_id": "cfe73e72bb4eaba76f3f51da5e22f8b7f218343d",
+   "values": {
+    "load_ms": [
+     197,
+     214,
+     217
+    ],
+    "fps_avg": [
+     152.427,
+     154.002,
+     154.101
+    ],
+    "frame_ms_median": [
+     6.502,
+     6.455,
+     6.448
+    ],
+    "frame_ms_p95": [
+     7.11,
+     6.996,
+     6.989
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "Volumetric.jpg",
+     "thumb": "thumbs/Volumetric.jpg",
+     "status": "passed",
+     "diff_pct": 0.001,
+     "reference": "references/269bb469-b8e0-4034-ba32-cecfbc076e21.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/42883402753",
+  "benchmark_commit": "01d1a5e6f8cbbeb6f6a212da78dbd351266e15f4",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-08T05:04:32Z",
+   "message": "FEEntity::IsVisible now walks up the scene graph once and checks visibility components of the entity and its parents directly, previously it called IsVisible recursively for every parent, which searched the scene graph again for each of them.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/19e642f511080b9b4c79de8034c48e183d99c7e7"
+  }
+ }
+}

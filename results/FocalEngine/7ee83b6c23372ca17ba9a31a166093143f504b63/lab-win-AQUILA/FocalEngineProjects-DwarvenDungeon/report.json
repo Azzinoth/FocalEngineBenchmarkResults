@@ -1,0 +1,109 @@
+{
+ "format": 1,
+ "application": {
+  "name": "FocalEngine",
+  "repository": "Azzinoth/FocalEngine"
+ },
+ "commit": "7ee83b6c23372ca17ba9a31a166093143f504b63",
+ "machine": {
+  "name": "lab-win-AQUILA",
+  "os": "Windows 11 Enterprise build 26200.9457",
+  "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "driver": "560.94",
+  "ram_gb": 64
+ },
+ "suite": "FocalEngineProjects-DwarvenDungeon",
+ "started": "2026-11-17T15:50:06Z",
+ "finished": "2026-11-17T16:06:43Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 56447
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "FocalEngineProjects-DwarvenDungeon",
+   "repository": "Azzinoth/FocalEngineProjects-DwarvenDungeon",
+   "commit": "90de5cc71abf4c229cbf19f9b2ecdd0abeb1b4b7"
+  }
+ ],
+ "cases": [
+  {
+   "name": "POLYGON_Dwarven_Dungeon_Map",
+   "status": "passed",
+   "input_id": "78bd4b92904eff1604ac8d13c32e451621e16040",
+   "values": {
+    "load_ms": [
+     1050.0,
+     1068.0,
+     1084.0
+    ],
+    "fps_avg": [
+     13.476,
+     13.499,
+     13.678
+    ],
+    "frame_ms_median": [
+     73.805,
+     74.098,
+     72.958
+    ],
+    "frame_ms_p95": [
+     78.179,
+     75.502,
+     75.341
+    ],
+    "memory_mb": [
+     636.488,
+     634.414,
+     639.777
+    ],
+    "memory_start_mb": [
+     128.062,
+     128.633,
+     130.172
+    ],
+    "memory_peak_mb": [
+     711.465,
+     701.695,
+     707.531
+    ],
+    "gpu_load_before_pct": [
+     0.125,
+     0.125,
+     0.12
+    ],
+    "cpu_load_before_pct": [
+     0.766,
+     1.368,
+     1.568
+    ]
+   },
+   "images": [
+    {
+     "name": "Screenshot",
+     "file": "POLYGON_Dwarven_Dungeon_Map.jpg",
+     "thumb": "thumbs/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "difference": "differences/POLYGON_Dwarven_Dungeon_Map.jpg",
+     "status": "passed",
+     "diff_pct": 1.117,
+     "max_diff_pct": 20.0,
+     "reference": "references/001bc0a8-e135-4da8-b095-979aabf50746.png"
+    }
+   ]
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/44118828563",
+  "benchmark_commit": "a4c033d4f04878db7729722f38f28ba2d25270b3",
+  "commit": {
+   "author": "Azzinoth",
+   "date": "2026-11-17T01:51:38Z",
+   "message": "Debug lines are now uploaded and drawn only when there are some, previously the whole buffer of lines was uploaded on every render.",
+   "url": "https://github.com/Azzinoth/FocalEngine/commit/7ee83b6c23372ca17ba9a31a166093143f504b63"
+  }
+ }
+}

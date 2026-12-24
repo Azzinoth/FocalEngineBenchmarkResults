@@ -1,74 +1,44 @@
 'use strict';
 
 /* ============================================================================
-   Settings
+   Results page
 
-   source: 'sample'  reads window.SAMPLE_DATA from sample-data.js. This works when
-                     you open index.html straight from your disk.
-           'live'    reads the commit list from the GitHub API and run results from
-                     index.json at resultsBase. Browsers block fetch() on file://
-                     pages, so serve the folder over http(s) (GitHub Pages, or
-                     `python -m http.server` for a local test).
+   The page has no list of applications, suites or values, it shows what it finds in reports.
+   Format of a report is described in Report/ReportFormat.md of the benchmark repo.
 
-   index.json format (written by your workflows):
-   {
-     "generated_at": "2026-11-03T18:20:00Z",
-     "machines": [ { "id": "lab-win-01", "os": "...", "cpu": "...", "gpu": "...",
-                     "driver": "...", "ram_gb": 32 } ],
-     "commits": { "<full commit sha>": { "message": "...", "author": "...", "date": ISO time } },
-     "runs": {
-       "<full commit sha>": {
-         "lab-win-01": {
-           "status": "passed" | "failed" | "running" | "queued",
-           "started": ISO time, "finished": ISO time, "duration_sec": 412,
-           "run_url": "https://github.com/.../actions/runs/...",
-           "tests": [ { "name": "Build (Release)", "status": "passed", "ms": 412345 },
-                      { "name": "Terrain", "status": "passed", "ms": 2900, "fps_avg": 164.2, "frame_ms_p95": 7.6,
-                        "memory_mb": 812.4, "memory_start_mb": 301.2, "memory_peak_mb": 954.0, "message": "..." } ],
-           ("ms" of a project is its load time when it loaded, its run time when it did not,
-            memory is of the process: with the project loaded, before loading, and the largest since start,
-            newer results also have "gpu_load_before_pct" and "cpu_load_before_pct", load of the machine before the runs, the highest of them)
-           "screenshots": [ { "scene": "Terrain", "file": "runs/<sha>/lab-win-01/01.jpg",
-                              "thumb": "runs/<sha>/lab-win-01/thumbs/01.jpg",
-                              "status": "passed", "diff_pct": 0.3, "reference": "references/<project ID>.png",
-                              "difference": "runs/<sha>/lab-win-01/differences/01.jpg" } ]
-           ("reference_created": true instead of diff_pct when screenshot became the reference,
-            "size": "1920x1061", "reference_size": "1920x1080" instead of diff_pct when sizes differ and nothing was compared,
-            older results have "diff_against": "<sha>" instead of "reference")
-         }
-       }
-     }
-   }
-   Editor view reads editor/index.json in the same format, its commits are editor commits
-   and each run has "engine_commit", the engine commit that editor commit was built with.
-   Results of a commit on a machine are kept by suite, "runs" has a list of them: [ { "suite": "<name>", "kind": "projects" | "scripted" | "gtest", ... } ].
-   A suite is a repo with projects, which are opened and measured, a repo with scripted tests, or console tests of the commit itself. A scripted test has
-   "checks": [ { "name", "status", "actual", "expected", "message" } ] and "metrics": { name: number } instead of measured values,
-   images that tests captured are in "screenshots" with "test" and "image" names. Console tests are shown as tests too:
-   every group of tests is a test, its tests are checks with only "name", "status" and "message". The page shows the suites as one run.
-   A result from before suites were kept apart is one object without "suite", it is shown the same way.
-   Relative screenshot paths are read from resultsBase, reference PNGs from pngBase.
-   Commits listed in "commits" are shown even when they are not among the newest
-   maxCommits commits of branch, so results never drop off the page.
+   tools/build_index.py writes the files that the page reads:
+   results/index.json                 list of applications
+   results/<application>/index.json   { application, machines, commits, reports }, every report has "folder", its place in this repo
+
+   Names used here:
+   run     all reports of one commit on one machine, the page shows them together
+   suite   one report of a run
+   case    one row of a suite, it is found in other runs by its key, "<suite>/<case>"
 ============================================================================ */
 const CONFIG = {
-  source: 'live',
-  // Editor results are kept by editor commit, the engine they were built with is in their run details.
-  views: {
-    engine: { title: 'Engine', repo: 'Azzinoth/FocalEngine', index: 'index.json' },
-    editor: { title: 'Editor', repo: 'Azzinoth/FocalEngineEditor', index: 'editor/index.json' },
-  },
-  branch: 'master',
-  resultsBase: 'https://azzinoth.github.io/FocalEngineBenchmarkResults/',
-  // references folder is left out of the site (see _config.yml), so reference PNGs are read straight from the repo.
-  pngBase: 'https://raw.githubusercontent.com/Azzinoth/FocalEngineBenchmarkResults/master/',
+  // References are left out of the site (see _config.yml), so they are read straight from the repo.
+  referencesBase: 'https://raw.githubusercontent.com/Azzinoth/FocalEngineBenchmarkResults/master/',
   maxCommits: 100,
 };
 
-// Page address ?view=editor opens editor view, any other address opens engine view.
-const REQUESTED_VIEW = new URLSearchParams(window.location.search).get('view');
-const VIEW_ID = Object.hasOwn(CONFIG.views, REQUESTED_VIEW ?? '') ? REQUESTED_VIEW : 'engine';
-const VIEW = CONFIG.views[VIEW_ID];
+// How to show values that many applications have. A report can change it, and describe its own values, with value_info.
+const KNOWN_VALUES = {
+  fps_avg: { title: 'Average FPS', unit: 'fps', better: 'higher', noise_pct: 4, about: 'Average frames per second' },
+  frame_ms_p95: { title: 'p95 frame time', unit: 'ms', better: 'lower', noise_pct: 6, digits: 2, about: '95th percentile frame time, 95% of frames were faster' },
+  frame_ms_median: { title: 'Median frame time', unit: 'ms', better: 'lower', noise_pct: 6, digits: 2, place: 'details' },
+  load_ms: { title: 'Load time', unit: 'ms', better: 'lower', summary: 'median', noise_pct: 4 },
+  time_ms: { title: 'Time', unit: 'ms', better: 'lower', summary: 'median', noise_pct: 15 },
+  memory_mb: { title: 'Memory', unit: 'mb', better: 'lower', noise_pct: 4, about: 'Memory of the process, with memory of the graphics driver' },
+  memory_start_mb: { title: 'Memory before loading', unit: 'mb', better: 'lower', noise_pct: 4, place: 'details' },
+  memory_peak_mb: { title: 'Peak memory', unit: 'mb', better: 'lower', noise_pct: 4, place: 'details' },
+  cpu_load_before_pct: { title: 'CPU load before', unit: 'percent', summary: 'max', place: 'details', about: 'Load of the machine right before the case, a busy machine gives worse values' },
+  gpu_load_before_pct: { title: 'GPU load before', unit: 'percent', summary: 'max', place: 'details', about: 'Load of the machine right before the case, a busy machine gives worse values' },
+};
+const DEFAULT_VALUE = { unit: '', better: 'none', summary: 'mean', noise_pct: 5, place: 'table' };
+const SUMMARY_TITLE = { mean: 'Average', median: 'Median', min: 'Smallest', max: 'Largest', last: 'Last' };
+const BETTER_TITLE = { higher: 'Higher is better', lower: 'Lower is better' };
+// An image with this name is shown with the name of its case only.
+const DEFAULT_IMAGE_NAME = 'Screenshot';
 
 /* ============================================================================
    Helpers
@@ -76,14 +46,12 @@ const VIEW = CONFIG.views[VIEW_ID];
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = (sha) => sha.slice(0, 7);
-const repoName = (repository) => repository.split('/').pop();
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let DATA = null;
-let refNow = () => new Date();
 
-const STATUS_LABEL = { passed: 'Passed', failed: 'Failed', running: 'Running', queued: 'Queued', pending: 'Pending', none: 'Not run' };
+const STATUS_LABEL = { passed: 'Passed', failed: 'Failed', none: 'Not run' };
 
 function statusIcon(status) {
   switch (status) {
@@ -91,11 +59,6 @@ function statusIcon(status) {
       return '<svg class="si si-passed" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5"/><path d="M4.8 8.3l2.1 2.1 4.3-4.6"/></svg>';
     case 'failed':
       return '<svg class="si si-failed" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8"/></svg>';
-    case 'running':
-      return '<svg class="si si-running" viewBox="0 0 16 16" aria-hidden="true"><circle class="track" cx="8" cy="8" r="6"/><path class="arc" d="M8 2a6 6 0 0 1 6 6"/></svg>';
-    case 'queued':
-    case 'pending':
-      return '<svg class="si si-queued" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 5v3.3l2 1.3"/></svg>';
     default:
       return '<svg class="si si-none" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg>';
   }
@@ -130,7 +93,7 @@ function machineMark(i, size = 10) {
 
 const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 function ago(iso) {
-  const s = (new Date(iso) - refNow()) / 1000;
+  const s = (new Date(iso) - new Date()) / 1000;
   const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
   for (const [u, n] of units) if (Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
   return 'just now';
@@ -145,7 +108,7 @@ function fmtDur(sec) {
   return s ? `${m} min ${s} s` : `${m} min`;
 }
 function fmtMs(ms) {
-  if (ms < 1000) return `${ms} ms`;
+  if (ms < 1000) return `${Math.round(ms)} ms`;
   if (ms < 60000) return `${(ms / 1000).toFixed(1)} s`;
   return fmtDur(ms / 1000);
 }
@@ -159,35 +122,126 @@ function joinList(items) {
 }
 
 /* ============================================================================
+   Values
+============================================================================ */
+const KNOWN_NAMES = Object.keys(KNOWN_VALUES);
+
+const valueInfo = (report, name) => ({ name, title: name, ...DEFAULT_VALUE, ...KNOWN_VALUES[name], ...report.value_info?.[name] });
+
+// Values that cases of a report have: known to the page first, then in the order of value_info, then the rest.
+function reportValues(report) {
+  const used = new Set(report.cases.flatMap((k) => Object.keys(k.values || {})));
+  const order = [...new Set([...KNOWN_NAMES, ...Object.keys(report.value_info || {}), ...used])];
+  return order.filter((name) => used.has(name)).map((name) => valueInfo(report, name));
+}
+
+// Numbers of all passes of a value, a pass without it has null.
+const passesOf = (k, info) => (k?.values && Object.hasOwn(k.values, info.name) ? [k.values[info.name]].flat() : []);
+
+function median(numbers) {
+  const sorted = [...numbers].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+// One number for a value of a case, null when the case does not have it.
+function numberOf(k, info) {
+  const numbers = passesOf(k, info).filter((v) => v != null);
+  if (!numbers.length) return null;
+
+  switch (info.summary) {
+    case 'median': return median(numbers);
+    case 'min': return Math.min(...numbers);
+    case 'max': return Math.max(...numbers);
+    case 'last': return numbers[numbers.length - 1];
+    default: return numbers.reduce((sum, v) => sum + v, 0) / numbers.length;
+  }
+}
+
+// Difference between the largest and the smallest pass, in % of the shown number.
+function spreadPct(k, info) {
+  let numbers = passesOf(k, info).filter((v) => v != null);
+  const shown = numberOf(k, info);
+  if (numbers.length < 2 || !shown) return 0;
+
+  // One slow pass does not change a median, for example the first load after the PC started, so it does not count here either.
+  if (info.summary === 'median' && numbers.length > 2) {
+    const farthest = numbers.reduce((far, v) => (Math.abs(v - shown) > Math.abs(far - shown) ? v : far));
+    numbers = numbers.toSpliced(numbers.indexOf(farthest), 1);
+  }
+
+  return ((Math.max(...numbers) - Math.min(...numbers)) / Math.abs(shown)) * 100;
+}
+
+// Short number: whole numbers stay as they are, others get fewer digits when they are larger.
+function fmtNumber(v) {
+  const size = Math.abs(v);
+  if (Number.isInteger(v)) return v.toLocaleString('en-US');
+  if (size >= 100) return Math.round(v).toLocaleString('en-US');
+  if (size >= 10) return v.toFixed(1);
+  return size >= 1 ? v.toFixed(2) : String(Number(v.toPrecision(3)));
+}
+
+function fmtValue(v, info) {
+  const number = info.digits != null ? v.toFixed(info.digits) : fmtNumber(v);
+  switch (info.unit) {
+    // A value with its own number of digits is always in milliseconds, a frame time of a slow scene can be over a second.
+    case 'ms': return Math.abs(v) >= 1000 && info.digits == null ? fmtMs(v) : `${number} ms`;
+    case 'mb': return Math.abs(v) >= 10 ? fmtMemory(v) : `${number} MB`;
+    case 'fps': return `${v.toFixed(1)} fps`;
+    case 'percent': return `${number}%`;
+    case 'count': return number;
+    default: return info.unit ? `${number} ${info.unit}` : number;
+  }
+}
+// Columns of FPS have it in their title.
+const fmtCell = (v, info) => (info.unit === 'fps' ? v.toFixed(1) : fmtValue(v, info));
+
+/* ============================================================================
    Data
 ============================================================================ */
-async function loadData() {
-  if (CONFIG.source === 'sample') {
-    if (!window.SAMPLE_DATA) throw new Error('sample-data.js did not load. Keep it in the same folder as index.html.');
-    return window.SAMPLE_DATA;
+async function fetchJson(path) {
+  const response = await fetch(path, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`${path} could not be loaded (HTTP ${response.status}).`);
+  return response.json();
+}
+
+// Commits of the branch, null when GitHub does not give them: the application has no repo, the repo is private,
+// or the hourly limit for anonymous requests was reached. The page then shows only commits that have results.
+async function loadBranchCommits(application) {
+  if (!application.repository) return null;
+
+  try {
+    const response = await fetch(`https://api.github.com/repos/${application.repository}/commits?sha=${encodeURIComponent(application.branch)}&per_page=${CONFIG.maxCommits}`);
+    if (!response.ok) return null;
+
+    return (await response.json()).map((c) => ({
+      sha: c.sha,
+      message: c.commit.message.split('\n')[0],
+      author: c.author?.login || c.commit.author.name,
+      date: c.commit.author.date,
+    }));
+  } catch (err) {
+    return null;
   }
-  const [commitsRes, indexRes] = await Promise.all([
-    fetch(`https://api.github.com/repos/${VIEW.repo}/commits?sha=${encodeURIComponent(CONFIG.branch)}&per_page=${CONFIG.maxCommits}`),
-    fetch(new URL(VIEW.index, CONFIG.resultsBase), { cache: 'no-cache' }),
-  ]);
-  if (!commitsRes.ok) throw new Error(`GitHub returned ${commitsRes.status} for the commit list. If it is 403, the hourly limit for anonymous requests was reached; try again later.`);
-  if (!indexRes.ok) throw new Error(`${VIEW.index} could not be loaded (HTTP ${indexRes.status}). Check resultsBase in app.js.`);
-  const gh = await commitsRes.json();
-  const index = await indexRes.json();
-  const branchCommits = gh.map((c) => ({
-    sha: c.sha,
-    message: c.commit.message.split('\n')[0],
-    author: c.author?.login || c.commit.author.name,
-    date: c.commit.author.date,
-    url: c.html_url,
-  }));
+}
+
+async function loadData(folder) {
+  const index = await fetchJson(`results/${encodeURIComponent(folder)}/index.json`);
+  const application = { branch: 'master', ...index.application };
+  const branchCommits = await loadBranchCommits(application);
+
+  // A report that was not published by the publish script has no message and date of its commit.
+  const resultCommits = {};
+  for (const r of index.reports) resultCommits[r.commit] ||= { message: '', author: '', date: r.started, ...index.commits[r.commit] };
+
   return {
-    repo: VIEW.repo,
-    branch: CONFIG.branch,
+    application,
     generated_at: index.generated_at,
-    machines: index.machines,
-    runs: index.runs || {},
-    commits: mergeCommits(branchCommits, index.commits || {}),
+    hasBranch: branchCommits !== null,
+    machines: index.machines.map((m, i) => ({ ...m, id: m.name, index: i })),
+    commits: mergeCommits(branchCommits || [], resultCommits),
+    reports: index.reports,
   };
 }
 
@@ -207,129 +261,117 @@ function mergeCommits(branchCommits, resultCommits) {
   return merged.concat(extra.slice(k));
 }
 
-// Value of a project result and the name of the same value in each of its runs.
-const PASS_VALUE_KEYS = [['fps_avg', 'fps_avg'], ['frame_ms_median', 'frame_ms_median'], ['frame_ms_p95', 'frame_ms_p95'], ['ms', 'load_ms'],
-  ['memory_mb', 'memory_mb'], ['memory_start_mb', 'memory_start_mb'], ['memory_peak_mb', 'memory_peak_mb']];
+const caseTitle = (k, image) => (image.name === DEFAULT_IMAGE_NAME ? k.name : `${k.name}: ${image.name}`);
 
-// Publish job names the build tests "Build (...)", every other test is a project or a scripted test.
-const isBuildTest = (t) => t.name.startsWith('Build (');
-// A scripted test has checks, a project has measured values.
-const isScripted = (t) => t.kind === 'scripted' || t.checks !== undefined;
+function prepareSuite(report) {
+  const cases = report.cases.map((k) => ({ ...k, suite: report.suite, key: `${report.suite}/${k.name}`, folder: report.folder }));
+  const steps = report.steps || [];
+  const values = reportValues(report);
+  return {
+    ...report,
+    name: report.suite,
+    steps,
+    cases,
+    // A report without cases did not get to them.
+    status: cases.length && [...steps, ...cases].every((x) => x.status === 'passed') ? 'passed' : 'failed',
+    columns: values.filter((info) => info.place !== 'details'),
+    details: values.filter((info) => info.place === 'details'),
+    shots: cases.flatMap((k) => (k.images || []).map((image) => ({
+      ...image,
+      key: `${k.key}/${image.name}`,
+      case: k,
+      title: caseTitle(k, image),
+      file: report.folder + image.file,
+      thumb: report.folder + (image.thumb || image.file),
+      difference: image.difference && report.folder + image.difference,
+      reference: image.reference && CONFIG.referencesBase + image.reference,
+    }))),
+  };
+}
 
-// Results of a commit on a machine are kept by suite, the page works with them as with one run.
-function mergeSuites(results) {
-  // A result from before suites were kept apart already has everything in it.
-  if (results.length === 1 && !results[0].suite) return results[0];
+function prepareRun(reports) {
+  const suites = reports.map(prepareSuite).sort((a, b) => a.name.localeCompare(b.name));
+  const newest = suites.reduce((a, b) => (new Date(b.started) > new Date(a.started) ? b : a));
 
-  const byStart = [...results].sort((a, b) => new Date(a.started) - new Date(b.started));
-  const latest = byStart[byStart.length - 1];
-  // Suites that were run by one job have its times, so each job is counted once.
-  const jobs = [...new Map(results.map((r) => [r.run_url, r])).values()];
-  const tests = [];
-  for (const r of results) {
-    for (const t of r.tests || []) {
-      // Project suites of one job share a build.
-      if (isBuildTest(t) && tests.some((x) => x.name === t.name && x.ms === t.ms && x.status === t.status)) continue;
+  // Suites of one job have the same link, their time is counted once. Reports without a link are timed on their own.
+  const jobs = new Map();
+  for (const s of suites) {
+    if (!s.finished) continue;
 
-      tests.push(isBuildTest(t) ? t : { ...t, kind: r.kind });
-    }
+    const id = s.published?.run_url ?? `${s.started} ${s.finished}`;
+    const job = jobs.get(id) ?? { started: Infinity, finished: -Infinity };
+    jobs.set(id, { started: Math.min(job.started, new Date(s.started)), finished: Math.max(job.finished, new Date(s.finished)) });
   }
 
+  // Suites of one job can share a step, for example a build.
+  const steps = new Map(suites.flatMap((s) => s.steps.map((step) => [JSON.stringify([step.name, step.status, step.ms]), step])));
+
   return {
-    ...latest,
-    status: results.some((r) => r.status === 'failed') ? 'failed' : latest.status,
-    started: byStart[0].started,
-    duration_sec: jobs.reduce((sum, r) => sum + (r.duration_sec || 0), 0),
-    project_sources: results.flatMap((r) => (r.project_sources || []).map((source) => ({ ...source, kind: r.kind }))),
-    // Builds first, as they are listed above projects and tests.
-    tests: [...tests.filter(isBuildTest), ...tests.filter((t) => !isBuildTest(t))],
-    screenshots: results.flatMap((r) => r.screenshots || []),
+    suites,
+    steps: [...steps.values()],
+    status: suites.every((s) => s.status === 'passed') ? 'passed' : 'failed',
+    started: suites.reduce((first, s) => (new Date(s.started) < new Date(first) ? s.started : first), suites[0].started),
+    duration_sec: jobs.size ? [...jobs.values()].reduce((sum, job) => sum + (job.finished - job.started) / 1000, 0) : null,
+    run_url: newest.published?.run_url,
+    machine: newest.machine,
+    cases: new Map(suites.flatMap((s) => s.cases.map((k) => [k.key, k]))),
+    shots: suites.flatMap((s) => s.shots),
   };
 }
 
 function prepare(raw) {
-  const base = CONFIG.source === 'sample' ? '' : CONFIG.resultsBase;
-  const abs = (p) => (!p || /^https?:\/\//.test(p) || !base ? p : new URL(p, base).href);
-  const machines = raw.machines.map((m, index) => ({ ...m, index }));
   const commits = raw.commits.map((c) => {
-    // An index from before suites were kept apart has one result for a machine, not a list.
-    const runs = Object.fromEntries(Object.entries(raw.runs[c.sha] || {}).map(([machine, results]) => [machine, mergeSuites([results].flat())]));
-    for (const r of Object.values(runs)) {
-      r.screenshots = (r.screenshots || []).map((s) => ({
-        ...s, file: abs(s.file), thumb: abs(s.thumb || s.file), difference: abs(s.difference),
-        reference: s.reference ? new URL(s.reference, CONFIG.pngBase).href : null,
-      }));
-      r.tests = r.tests || [];
-      // Values of a project are averages of its runs, computed here from the runs, so results published with medians compare the same way.
-      for (const t of r.tests) {
-        if (!t.passes || t.passes.length < 2) continue;
+    const byMachine = Map.groupBy(raw.reports.filter((r) => r.commit === c.sha), (r) => r.machine.name);
+    return { ...c, runs: Object.fromEntries([...byMachine].map(([machine, reports]) => [machine, prepareRun(reports)])) };
+  });
 
-        for (const [testKey, passKey] of PASS_VALUE_KEYS) {
-          const values = t.passes.map((p) => p[passKey]).filter((v) => v != null);
-          if (!values.length) continue;
-
-          const average = values.reduce((sum, v) => sum + v, 0) / values.length;
-          t[testKey] = testKey === 'ms' ? Math.round(average) : average;
+  // Commits go from newest to oldest. Each suite gets the previous commit it was run for on the same machine,
+  // and each case its newest older result that passed, which its changes are compared with.
+  for (const m of raw.machines) {
+    const previousSha = new Map();
+    const lastPassed = new Map();
+    for (const c of commits.toReversed()) {
+      for (const s of c.runs[m.id]?.suites || []) {
+        s.previousSha = previousSha.get(s.name);
+        previousSha.set(s.name, c.sha);
+        for (const k of s.cases) {
+          k.previous = lastPassed.get(k.key);
+          if (k.status === 'passed') lastPassed.set(k.key, { case: k, sha: c.sha });
         }
       }
-      // Screenshots follow the order of project repos, as they are grouped on the page and in the screenshot viewer.
-      const sourceOrder = (r.project_sources || []).map((s) => s.repository);
-      if (sourceOrder.length > 1) {
-        const sourceIndex = (s) => sourceOrder.indexOf(r.tests.find((t) => t.name === s.scene)?.source);
-        r.screenshots.sort((a, b) => sourceIndex(a) - sourceIndex(b));
-      }
     }
-    return { ...c, runs };
-  });
-  // Commits go from newest to oldest. Each finished run gets the previous finished run on its machine,
-  // and for every project the newest older passed result on that machine, for the change shown in projects table.
-  for (const m of machines) {
-    let previousSha = null;
-    const lastPassed = {};
-    for (let i = commits.length - 1; i >= 0; i--) {
-      const r = commits[i].runs[m.id];
-      if (!isFinished(r)) continue;
+  }
 
-      r.previousSha = previousSha;
-      r.previous = { ...lastPassed };
-      for (const t of r.tests) {
-        if (t.status === 'passed') lastPassed[t.name] = { ...t, sha: commits[i].sha };
-      }
-      previousSha = commits[i].sha;
+  // What the chart can show: every case with values that are columns in its table, described as in its newest report.
+  const charted = new Map();
+  for (const s of commits.flatMap((c) => Object.values(c.runs).flatMap((r) => r.suites))) {
+    for (const k of s.cases) {
+      const entry = charted.get(k.key) ?? { key: k.key, suite: s.name, name: k.name, values: new Map() };
+      charted.set(k.key, entry);
+      for (const info of s.columns) if (!entry.values.has(info.name) && passesOf(k, info).length) entry.values.set(info.name, info);
     }
   }
-  // Every project has a screenshot when it ran, test names also include the build.
-  // What the chart can be of: every project and every scripted test that has a result.
-  const allTests = commits.flatMap((c) => Object.values(c.runs).flatMap((r) => r.tests.filter((t) => !isBuildTest(t))));
-  const projects = [...new Set(allTests.map((t) => t.name))].sort();
-  const scriptedNames = new Set(allTests.filter(isScripted).map((t) => t.name));
-  // Repo of each project, from its newest result, for grouping the project picker of the chart.
-  const projectSources = {};
-  for (const c of commits) {
-    for (const r of Object.values(c.runs)) {
-      for (const t of r.tests) {
-        if (t.source && !(t.name in projectSources)) projectSources[t.name] = t.source;
-      }
-    }
-  }
-  return { ...raw, machines, commits, projects, projectSources, scriptedNames };
+  const chartCases = [...charted.values()]
+    .map((entry) => ({ ...entry, values: sortValues([...entry.values.values()]) }))
+    .sort((a, b) => a.suite.localeCompare(b.suite) || a.name.localeCompare(b.name));
+  return { ...raw, commits, chartCases };
 }
+
+const knownIndex = (info) => (KNOWN_NAMES.includes(info.name) ? KNOWN_NAMES.indexOf(info.name) : KNOWN_NAMES.length);
+const sortValues = (values) => values.sort((a, b) => knownIndex(a) - knownIndex(b));
 
 // Of shown machines only, so a commit that failed only on a hidden machine is not counted as failed.
 function commitState(c) {
-  const s = visibleRuns(c).map((r) => r.status);
-  if (!s.length) return 'none';
-  if (s.includes('failed')) return 'failed';
-  if (s.includes('running') || s.includes('queued')) return 'running';
-  return 'passed';
+  const runs = visibleRuns(c);
+  if (!runs.length) return 'none';
+  return runs.some((r) => r.status === 'failed') ? 'failed' : 'passed';
 }
-const isFinished = (r) => r && (r.status === 'passed' || r.status === 'failed');
 
 /* ============================================================================
    State
 ============================================================================ */
 // Machines hidden from the chart and the commits table with the machine buttons of the legend, by id.
-// Saved in the browser, so they stay hidden on the next visit. Engine and editor views share the list.
+// Saved in the browser, so they stay hidden on the next visit. All applications share the list.
 const HIDDEN_MACHINES_KEY = 'ci-hidden-machines';
 
 function loadHiddenMachines() {
@@ -340,6 +382,9 @@ function loadHiddenMachines() {
   }
 }
 
+// Time of the whole run, the only thing the chart can show that is not a value of a case.
+const RUN_TIME = 'run time';
+
 const state = {
   filter: 'all',
   query: '',
@@ -348,16 +393,17 @@ const state = {
   compare: {},
   // SHA of the commit that an open commit is compared with, by SHA of the open commit.
   against: {},
-  // What Compare machines shows, kept for all commits: 'screenshots' or 'metrics'.
-  compareMode: 'screenshots',
-  metric: 'fps_avg',
-  // Tests that were opened or closed by hand, by commit SHA, machine and test name.
-  testOpen: {},
-  project: null,
+  // What Compare machines shows, kept for all commits: 'images' or 'values'.
+  compareMode: 'images',
+  // What the chart shows: key of a case, and name of its value or RUN_TIME.
+  chartCase: null,
+  chartValue: null,
+  // Cases that were opened or closed by hand, by commit SHA, machine and key of the case.
+  caseOpen: {},
   hidden: loadHiddenMachines(),
 };
 
-// A view whose machines were all hidden from the other view shows them all.
+// An application whose machines were all hidden from another one shows them all.
 function visibleMachines() {
   const shown = DATA.machines.filter((m) => !state.hidden.has(m.id));
   return shown.length ? shown : DATA.machines;
@@ -365,116 +411,113 @@ function visibleMachines() {
 const visibleRuns = (c) => visibleMachines().map((m) => c.runs[m.id]).filter(Boolean);
 
 function toggleMachine(id) {
-  // When every machine of this view is shown, those that the other view hid are cleared first, so only this one gets hidden.
+  // When every machine of this application is shown, those that another one hid are cleared first, so only this one gets hidden.
   if (visibleMachines().length === DATA.machines.length) for (const m of DATA.machines) state.hidden.delete(m.id);
   if (state.hidden.has(id)) state.hidden.delete(id);
   else state.hidden.add(id);
   try { localStorage.setItem(HIDDEN_MACHINES_KEY, JSON.stringify([...state.hidden])); } catch (err) { /* storage can be blocked; machines stay hidden until the page is closed */ }
 }
 
-const projectTest = (r, project) => r?.tests?.find((t) => t.name === project);
-
-// kind says what a measure is of: 'projects', 'scripted', or both when it has none.
-const METRICS = {
-  test_s: {
-    button: 'Test time', perProject: true, kind: 'scripted',
-    note: 'Time the test took, without start of the editor, in seconds. Lower is better.',
-    get: (r, p) => { const t = projectTest(r, p); return t?.ms != null ? t.ms / 1000 : undefined; },
-    fmt: (v) => `${v.toFixed(2)} s`, tick: (v) => `${v}`,
-  },
-  fps_avg: {
-    button: 'Average FPS', perProject: true, kind: 'projects',
-    note: 'Average frames per second of the project, measured after frame time settles. Higher is better.',
-    get: (r, p) => projectTest(r, p)?.fps_avg, fmt: (v) => `${v.toFixed(1)} fps`, tick: (v) => `${v}`,
-  },
-  frame_ms_p95: {
-    button: 'Frame time', perProject: true, kind: 'projects',
-    note: '95th percentile frame time of the project in milliseconds, 95% of frames were faster. Lower is better.',
-    get: (r, p) => projectTest(r, p)?.frame_ms_p95, fmt: (v) => `${v.toFixed(2)} ms`, tick: (v) => `${v}`,
-  },
-  load_s: {
-    button: 'Load time', perProject: true, kind: 'projects',
-    note: 'Time to load the project, in seconds. Lower is better.',
-    get: (r, p) => { const t = projectTest(r, p); return t?.status === 'passed' && t.ms != null ? t.ms / 1000 : undefined; },
-    fmt: (v) => `${v.toFixed(2)} s`, tick: (v) => `${v}`,
-  },
-  memory_mb: {
-    button: 'Memory', perProject: true,
-    note: 'Memory of the process with the project loaded, or after the test, in megabytes. It includes memory of the graphics driver, so compare a machine only with itself. Lower is better.',
-    get: (r, p) => { const t = projectTest(r, p); return t?.memory_mb ?? t?.metrics?.memory_mb; }, fmt: fmtMemory, tick: (v) => `${v}`,
-  },
-  duration_min: {
-    button: 'Run time', note: 'Total job time, from checkout to upload, in minutes. Lower is better.',
-    get: (r) => (r?.duration_sec != null ? r.duration_sec / 60 : undefined), fmt: (v) => `${v.toFixed(1)} min`, tick: (v) => `${v}`,
-  },
-};
-
 /* ============================================================================
    Header and footer
 ============================================================================ */
+const machineSpec = (m, names) => names.map((name) => ({ ram_gb: `${m.ram_gb} GB RAM`, driver: `driver ${m.driver}` }[name] ?? m[name]))
+  .filter((text, i) => m[names[i]] != null).join(', ');
+
 function describe(c) {
   const machines = visibleMachines();
-  const by = {};
-  for (const m of machines) {
-    const st = c.runs[m.id]?.status;
-    if (st) (by[st] ||= []).push(m.id);
-  }
-  const total = machines.length;
-  if ((by.passed || []).length === total) return total === 1 ? `passed on ${by.passed[0]}` : `passed on all ${total} machines`;
-  const parts = [];
-  if (by.running) parts.push(`running on ${joinList(by.running)}`);
-  if (by.queued) parts.push(`queued on ${joinList(by.queued)}`);
-  if (by.failed) parts.push(`failed on ${joinList(by.failed)}`);
-  if (by.passed) parts.push(`passed on ${joinList(by.passed)}`);
-  let text = parts.length > 1 && (by.running || by.queued) ? joinList(parts) : parts.join(', ');
-  if (by.running || by.queued) text = 'is ' + text;
-  return text;
+  const withStatus = (status) => machines.filter((m) => c.runs[m.id]?.status === status).map((m) => m.id);
+  const passed = withStatus('passed'), failed = withStatus('failed');
+  if (passed.length === machines.length) return machines.length === 1 ? `passed on ${passed[0]}` : `passed on all ${machines.length} machines`;
+  return [failed.length ? `failed on ${joinList(failed)}` : '', passed.length ? `passed on ${joinList(passed)}` : ''].filter(Boolean).join(', ');
 }
 const shaLink = (sha) => `<button class="sha-link sha" type="button" data-open="${sha}">${short(sha)}</button>`;
 
-// Drawn before results are loaded, so another view can be opened when results of this one can not be loaded.
-function renderViewSwitch() {
-  $('#view-switch').innerHTML = Object.entries(CONFIG.views)
-    .map(([id, view]) => `<a href="${id === 'engine' ? './' : `?view=${id}`}"${id === VIEW_ID ? ' aria-current="page"' : ''}>${esc(view.title)}</a>`)
+// Drawn before results are loaded, so another application can be opened when results of this one can not be loaded.
+function renderApplicationSwitch(applications, selected) {
+  $('#app-switch').innerHTML = applications
+    .map((a, i) => `<a href="${i ? `?app=${encodeURIComponent(a.folder)}` : './'}"${a === selected ? ' aria-current="page"' : ''}>${esc(a.name)}</a>`)
     .join('');
 }
 
 function renderHeader() {
-  const [owner, name] = DATA.repo.split('/');
-  $('#repo-name').innerHTML = `<span class="owner">${esc(owner)}/</span>${esc(name)}`;
+  const { name, repository, branch } = DATA.application;
+  const [owner, repo] = (repository || '').split('/');
+  $('#repo-name').innerHTML = repository ? `<span class="owner">${esc(owner)}/</span>${esc(repo)}` : esc(name);
   document.title = `${name} test results`;
-  $('#branch-name').textContent = DATA.branch;
-  $('#source-pill').hidden = CONFIG.source !== 'sample';
+  $('#branch-name').textContent = branch;
+  $('#branch-name').hidden = !DATA.hasBranch;
   const latest = DATA.commits[0];
-  const finished = DATA.commits.find((c) => visibleRuns(c).some(isFinished));
+  const finished = DATA.commits.find((c) => visibleRuns(c).length);
   let s = '';
-  if (latest) {
-    const latestState = commitState(latest);
-    s = visibleRuns(latest).length
-      ? `Latest commit ${shaLink(latest.sha)} ${describe(latest)}.`
-      : `Latest commit ${shaLink(latest.sha)} has no runs.`;
-    if (finished && finished !== latest && latestState !== 'passed' && latestState !== 'failed') {
-      s += ` The last finished commit, ${shaLink(finished.sha)}, ${describe(finished)}.`;
-    }
-  }
+  if (latest === finished && latest) s = `Latest commit ${shaLink(latest.sha)} ${esc(describe(latest))}.`;
+  else if (latest) s = `Latest commit ${shaLink(latest.sha)} has no runs.${finished ? ` The last commit with a run, ${shaLink(finished.sha)}, ${esc(describe(finished))}.` : ''}`;
   $('#summary').innerHTML = s || 'No commits found.';
 
-  const weekAgo = refNow() - 7 * 86400000;
-  let runs = 0, failed = 0;
-  for (const c of DATA.commits) for (const r of visibleRuns(c)) {
-    if (isFinished(r) && new Date(r.started) >= weekAgo) { runs++; if (r.status === 'failed') failed++; }
-  }
+  const weekAgo = new Date() - 7 * 86400000;
+  const recent = DATA.commits.flatMap(visibleRuns).filter((r) => new Date(r.started) >= weekAgo);
+  const failed = recent.filter((r) => r.status === 'failed').length;
   $('#summary-sub').textContent =
-    `Last 7 days: ${runs} ${runs === 1 ? 'run' : 'runs'}, ${failed} failed. Updated ${fmtDate(DATA.generated_at)}.`;
+    `Last 7 days: ${recent.length} ${recent.length === 1 ? 'run' : 'runs'}, ${failed} failed. Updated ${fmtDate(DATA.generated_at)}.`
+    + (DATA.hasBranch ? '' : ` ${repository ? 'GitHub did not give the commit list, only' : 'Only'} commits with results are shown.`);
 
-  $('#foot').innerHTML = CONFIG.source === 'sample'
-    ? 'This page shows sample data from <code>sample-data.js</code>. To show real results, set <code>source</code> to <code>\'live\'</code> in <code>app.js</code> and point <code>resultsBase</code> at the folder that holds <code>index.json</code>.'
-    : `Commits from GitHub, results from <code>${esc(CONFIG.resultsBase)}${esc(VIEW.index)}</code>.`;
+  $('#foot').innerHTML = `${DATA.hasBranch ? 'Commits from GitHub, results' : 'Results'} from <code>results/${esc(DATA.folder)}/index.json</code>.`;
 }
 
 /* ============================================================================
    Chart
 ============================================================================ */
+const chartCase = () => DATA.chartCases.find((k) => k.key === state.chartCase);
+
+// What the chart shows: number of a run, and how to write it. Long times are in seconds, so labels of the axis stay short.
+function chartMeasure() {
+  if (state.chartValue === RUN_TIME) {
+    return {
+      title: 'Run time', heading: 'Run time', note: 'Time of the whole run, in minutes. Lower is better.',
+      get: (run) => (run.duration_sec != null ? run.duration_sec / 60 : null), fmt: (v) => `${v.toFixed(1)} min`,
+    };
+  }
+
+  const entry = chartCase();
+  const info = entry.values.find((x) => x.name === state.chartValue);
+  const numbers = DATA.commits.flatMap((c) => Object.values(c.runs)).map((run) => numberOf(run.cases.get(entry.key), info) ?? 0);
+  const inSeconds = info.unit === 'ms' && info.digits == null && Math.max(...numbers) >= 1000;
+  const unit = { ms: inSeconds ? 'seconds' : 'milliseconds', mb: 'megabytes', percent: '%', fps: '', count: '' }[info.unit] ?? info.unit;
+  return {
+    title: info.title,
+    heading: `${info.title} of ${entry.name}`,
+    note: `${[info.about || info.title, unit].filter(Boolean).join(', in ')}. ${BETTER_TITLE[info.better] ? `${BETTER_TITLE[info.better]}.` : ''}`,
+    get: (run) => { const v = numberOf(run.cases.get(entry.key), info); return v != null && inSeconds ? v / 1000 : v; },
+    fmt: (v) => (inSeconds ? `${v.toFixed(2)} s` : fmtValue(v, info)),
+  };
+}
+
+// First case with the most common value is shown when the page opens.
+function selectDefaultChart() {
+  for (const name of KNOWN_NAMES) {
+    const entry = DATA.chartCases.find((k) => k.values.some((info) => info.name === name));
+    if (entry) { state.chartCase = entry.key; state.chartValue = name; return; }
+  }
+
+  state.chartCase = (DATA.chartCases.find((k) => k.values.length) || DATA.chartCases[0])?.key ?? null;
+}
+
+function renderChartControls() {
+  // Cases have different values, only those of the selected one are offered.
+  const offered = (chartCase()?.values || []).map((info) => [info.name, info.title]);
+  if (DATA.commits.some((c) => Object.values(c.runs).some((r) => r.duration_sec != null)) || !offered.length) offered.push([RUN_TIME, 'Run time']);
+  if (!offered.some(([name]) => name === state.chartValue)) state.chartValue = offered[0][0];
+
+  $('#value-switch').innerHTML = offered
+    .map(([name, title]) => `<button type="button" data-value="${esc(name)}" aria-pressed="${name === state.chartValue}">${esc(title)}</button>`)
+    .join('');
+  $('#case-select').innerHTML = [...new Set(DATA.chartCases.map((k) => k.suite))].map((suite) => `<optgroup label="${esc(suite)}">${DATA.chartCases
+    .filter((k) => k.suite === suite)
+    .map((k) => `<option value="${esc(k.key)}"${k.key === state.chartCase ? ' selected' : ''}>${esc(k.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#case-pick').hidden = !DATA.chartCases.length;
+  $('#trend-note').textContent = chartMeasure().note;
+}
+
 function niceTicks(lo, hi, n) {
   const raw = (hi - lo) / n;
   const mag = 10 ** Math.floor(Math.log10(raw));
@@ -485,32 +528,6 @@ function niceTicks(lo, hi, n) {
   return out;
 }
 
-function renderMetricSwitch() {
-  // A project and a scripted test have different measures, only those of the selected one are offered.
-  const kind = DATA.scriptedNames.has(state.project) ? 'scripted' : 'projects';
-  const offered = Object.entries(METRICS).filter(([, m]) => !m.kind || m.kind === kind);
-  if (!offered.some(([k]) => k === state.metric)) state.metric = offered[0][0];
-
-  const metric = METRICS[state.metric];
-  $('#metric-switch').innerHTML = offered
-    .map(([k, m]) => `<button type="button" data-metric="${k}" aria-pressed="${k === state.metric}">${m.button}</button>`)
-    .join('');
-  $('#project-select').innerHTML = projectOptionsHTML();
-  $('#project-pick span').textContent = DATA.scriptedNames.size ? 'Project or test' : 'Project';
-  $('#project-pick').hidden = !metric.perProject || !DATA.projects.length;
-  $('#trend-note').textContent = metric.note;
-}
-
-function projectOptionsHTML() {
-  const option = (p) => `<option${p === state.project ? ' selected' : ''}>${esc(p)}</option>`;
-  const repos = [...new Set(Object.values(DATA.projectSources))];
-  if (repos.length < 2) return DATA.projects.map(option).join('');
-
-  return repos.map((r) => `<optgroup label="${esc(repoName(r))}">${DATA.projects.filter((p) => DATA.projectSources[p] === r).map(option).join('')}</optgroup>`).join('');
-}
-
-const chartTitle = (metric) => (metric.perProject ? `${metric.button} of ${state.project}` : metric.button);
-
 // Machines are buttons that hide or show them. The last shown machine can not be hidden.
 function renderLegend() {
   const shown = visibleMachines();
@@ -520,7 +537,7 @@ function renderLegend() {
       const isLast = isShown && shown.length === 1;
       const title = isLast ? 'At least one machine stays shown' : `${isShown ? 'Hide' : 'Show'} ${m.id} in the chart and the commits table`;
       return `<li><button class="legend-machine" type="button" data-machine="${esc(m.id)}" aria-pressed="${isShown}" title="${esc(title)}"${isLast ? ' disabled' : ''}>
-        ${machineMark(m.index, 11)}<span class="legend-id">${esc(m.id)}</span><span class="gpu">${esc(m.gpu)}</span></button></li>`;
+        ${machineMark(m.index, 11)}<span class="legend-id">${esc(m.id)}</span>${m.gpu ? `<span class="gpu">${esc(m.gpu)}</span>` : ''}</button></li>`;
     })
     .join('')
     + '<li class="legend-gap"><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5"/></svg>Dotted: commits in between were not run</li>';
@@ -529,15 +546,13 @@ function renderLegend() {
 let chartCtx = null;
 function renderChart() {
   const box = $('#chart');
-  const metric = METRICS[state.metric];
+  const measure = chartMeasure();
   const machines = visibleMachines();
-  const val = (c, m) => (isFinished(c.runs[m.id]) ? metric.get(c.runs[m.id], state.project) : undefined);
+  const val = (c, m) => (c.runs[m.id] ? measure.get(c.runs[m.id]) : null);
   const list = DATA.commits.slice().reverse().filter((c) => machines.some((m) => val(c, m) != null));
-  renderChartTable(list, val, metric, machines);
+  renderChartTable(list, val, measure, machines);
   if (!list.length) {
-    box.innerHTML = `<p class="chart-empty">${metric.perProject && state.project
-      ? `No finished run has ${esc(metric.button.toLowerCase())} of ${esc(state.project)} yet.`
-      : 'The chart fills in once a run finishes.'}</p>`;
+    box.innerHTML = `<p class="chart-empty">No shown run has ${esc(measure.heading)}.</p>`;
     return;
   }
   const W = Math.max(280, box.clientWidth);
@@ -559,7 +574,7 @@ function renderChart() {
   let svg = '';
   for (const t of ticks) {
     svg += `<line class="grid" x1="${M.l}" x2="${M.l + pw}" y1="${y(t)}" y2="${y(t)}"/>`;
-    svg += `<text class="tick" x="${M.l - 8}" y="${y(t)}" dy="0.32em" text-anchor="end">${metric.tick(t)}</text>`;
+    svg += `<text class="tick" x="${M.l - 8}" y="${y(t)}" dy="0.32em" text-anchor="end">${t}</text>`;
   }
   svg += `<line class="axis" x1="${M.l}" x2="${M.l + pw}" y1="${M.t + ph}" y2="${M.t + ph}"/>`;
   const step = dx ? Math.max(1, Math.ceil(60 / dx)) : 1;
@@ -591,9 +606,9 @@ function renderChart() {
   svg += `<rect class="hit" x="${M.l - 12}" y="0" width="${pw + 24}" height="${H}"/>`;
 
   box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="img"
-      aria-label="${esc(chartTitle(metric))} per commit for each machine. Use left and right arrow keys to read values, Enter to open the commit.">${svg}</svg>
+      aria-label="${esc(measure.heading)} per commit for each machine. Use left and right arrow keys to read values, Enter to open the commit.">${svg}</svg>
     <div class="chart-tip" id="chart-tip" hidden></div>`;
-  chartCtx = { list, machines, x, y, val, metric, M, pw, dx, W, hovered: null };
+  chartCtx = { list, machines, x, y, val, measure, M, pw, dx, W, hovered: null };
   bindChart();
 }
 
@@ -611,7 +626,7 @@ function bindChart() {
       const v = ctx.val(c, m);
       const r = c.runs[m.id];
       if (v != null) dots += `<g class="mk-svg" style="fill:${seriesColor(m.index)}">${shapePath(m.index, ctx.x(i), ctx.y(v), 12)}</g>`;
-      const valText = v != null ? ctx.metric.fmt(v) : r ? STATUS_LABEL[r.status] : 'Not run';
+      const valText = v != null ? esc(ctx.measure.fmt(v)) : r ? 'No value' : 'Not run';
       rows += `<div class="tip-row">${machineMark(m.index)}<span>${esc(m.id)}</span>${r?.status === 'failed' ? '<span class="tip-fail">failed</span>' : ''}<b>${valText}</b></div>`;
     }
     $('#hover-dots').innerHTML = dots;
@@ -647,13 +662,13 @@ function bindChart() {
   });
 }
 
-function renderChartTable(list, val, metric, machines) {
+function renderChartTable(list, val, measure, machines) {
   const head = `<tr><th>Commit</th>${machines.map((m) => `<th>${esc(m.id)}</th>`).join('')}</tr>`;
   const body = list.slice().reverse()
     .map((c) => `<tr><td><span class="sha">${short(c.sha)}</span> ${esc(c.message)}</td>${machines
-      .map((m) => { const v = val(c, m); return `<td>${v != null ? metric.fmt(v) : '–'}</td>`; }).join('')}</tr>`)
+      .map((m) => { const v = val(c, m); return `<td>${v != null ? esc(measure.fmt(v)) : '–'}</td>`; }).join('')}</tr>`)
     .join('');
-  $('#chart-table').innerHTML = `<table><caption class="sr-only">${esc(chartTitle(metric))} per commit</caption><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  $('#chart-table').innerHTML = `<table><caption class="sr-only">${esc(measure.heading)} per commit</caption><thead>${head}</thead><tbody>${body}</tbody></table>`;
 }
 
 /* ============================================================================
@@ -662,7 +677,7 @@ function renderChartTable(list, val, metric, machines) {
 // Column widths in pixels, style.css has the same numbers in max-width of .page.
 const MATRIX = { commitMin: 280, machine: 140, film: 392, filmMin: 212 };
 
-// Commit column takes what is left, but never less than commitMin: screenshots column gets narrower first, then the matrix scrolls sideways.
+// Commit column takes what is left, but never less than commitMin: images column gets narrower first, then the matrix scrolls sideways.
 function fitMatrix() {
   const wrap = $('.matrix-wrap');
   const fixed = MATRIX.commitMin + visibleMachines().length * MATRIX.machine;
@@ -682,10 +697,10 @@ function renderMatrixHead() {
   fitMatrix();
   $('#matrix-head').innerHTML = `<tr>
     <th scope="col"><span class="th-title">Commit</span></th>
-    ${machines.map((m) => `<th scope="col" title="${esc(`${m.os}, ${m.cpu}, ${m.gpu}, ${m.ram_gb} GB RAM`)}">
+    ${machines.map((m) => `<th scope="col" title="${esc(machineSpec(m, ['os', 'cpu', 'gpu', 'ram_gb']))}">
       <span class="th-machine">${machineMark(m.index, 11)}${esc(m.id)}</span>
       <span class="th-spec">${esc(m.gpu)}</span></th>`).join('')}
-    <th scope="col"><span class="th-title">Screenshots</span></th></tr>`;
+    <th scope="col"><span class="th-title">Images</span></th></tr>`;
 }
 
 function filtered() {
@@ -713,27 +728,20 @@ function renderFilters() {
 function statusCell(c, m) {
   const r = c.runs[m.id];
   const st = r ? r.status : 'none';
-  let sub = '';
-  if (isFinished(r) && r.duration_sec != null) sub = fmtDur(r.duration_sec);
-  else if (st === 'running' && r.started) sub = `for ${fmtDur((refNow() - new Date(r.started)) / 1000)}`;
   return `<td class="c-status s-${st}">
     <span class="cell-machine">${machineMark(m.index)}${esc(m.id)}</span>
     <span class="status">${statusIcon(st)}<span class="status-label">${STATUS_LABEL[st]}</span></span>
-    ${sub ? `<span class="status-sub">${sub}</span>` : ''}</td>`;
-}
-
-function filmMachine(c) {
-  const withShots = visibleMachines().filter((m) => c.runs[m.id]?.screenshots?.length);
-  return withShots.find((m) => c.runs[m.id].screenshots.some((s) => s.status === 'failed')) || withShots[0];
+    ${r?.duration_sec != null ? `<span class="status-sub">${fmtDur(r.duration_sec)}</span>` : ''}</td>`;
 }
 
 function filmstrip(c) {
-  const m = filmMachine(c);
-  if (!m) return `<span class="film-empty">${visibleRuns(c).length ? 'Not captured yet' : '–'}</span>`;
-  const shots = c.runs[m.id].screenshots;
-  return `<div class="film">${shots.map((s, i) => `<button class="thumb${s.status === 'failed' ? ' is-failed' : ''}" type="button"
-      data-shots="${c.sha}|${m.id}" data-i="${i}" aria-label="Open ${esc(s.scene)} screenshot from ${esc(m.id)}${s.status === 'failed' ? ', failed' : ''}"
-      title="${esc(s.scene)}${s.status === 'failed' ? ' (failed)' : ''}"><img src="${esc(s.thumb)}" alt="" loading="lazy" width="56" height="32"></button>`).join('')}</div>
+  const withShots = visibleMachines().filter((m) => c.runs[m.id]?.shots.length);
+  const m = withShots.find((x) => c.runs[x.id].shots.some((s) => s.status === 'failed')) || withShots[0];
+  if (!m) return '<span class="film-empty">–</span>';
+
+  return `<div class="film">${c.runs[m.id].shots.map((s, i) => `<button class="thumb${s.status === 'failed' ? ' is-failed' : ''}" type="button"
+      data-shots="${c.sha}|${esc(m.id)}" data-i="${i}" aria-label="Open image ${esc(s.title)} from ${esc(m.id)}${s.status === 'failed' ? ', failed' : ''}"
+      title="${esc(s.title)}${s.status === 'failed' ? ' (failed)' : ''}"><img src="${esc(s.thumb)}" alt="" loading="lazy" width="56" height="32"></button>`).join('')}</div>
     <div class="film-src">${machineMark(m.index)}From ${esc(m.id)}</div>`;
 }
 
@@ -748,7 +756,7 @@ function rowHTML(c) {
       <button class="row-toggle" type="button" aria-expanded="${open}" aria-controls="${id}" data-toggle="${c.sha}">
         ${chevron}<span class="msg" title="${esc(c.message)}"><span class="sha">${short(c.sha)}</span>${esc(c.message)}</span>
       </button>
-      <div class="meta">${esc(c.author)}, <time datetime="${c.date}" title="${esc(fmtDate(c.date))}">${ago(c.date)}</time></div>
+      <div class="meta">${c.author ? `${esc(c.author)}, ` : ''}<time datetime="${c.date}" title="${esc(fmtDate(c.date))}">${ago(c.date)}</time></div>
     </td>
     ${machines.map((m) => statusCell(c, m)).join('')}
     <td class="c-film">${filmstrip(c)}</td>
@@ -775,10 +783,7 @@ function renderRows(focusSel) {
 ============================================================================ */
 function defaultTab(c) {
   const ms = visibleMachines();
-  return (ms.find((m) => c.runs[m.id]?.status === 'failed')
-    || ms.find((m) => isFinished(c.runs[m.id]))
-    || ms.find((m) => c.runs[m.id])
-    || ms[0]).id;
+  return (ms.find((m) => c.runs[m.id]?.status === 'failed') || ms.find((m) => c.runs[m.id]) || ms[0]).id;
 }
 
 // A tab selected before its machine was hidden falls back to the default one.
@@ -800,24 +805,23 @@ function detailHTML(c) {
   const compare = !!state.compare[c.sha];
   const other = DATA.commits.find((x) => x.sha === state.against[c.sha]);
   const active = activeTab(c);
-  const canCompare = machines.filter((m) => c.runs[m.id]?.screenshots?.length || hasProjectResults(c.runs[m.id])).length >= 2;
   const tabs = machines.map((m) => {
     const st = c.runs[m.id]?.status || 'none';
     const sel = !compare && m.id === active;
-    return `<button class="tab${sel ? ' is-active' : ''}" type="button" role="tab" aria-selected="${sel}" data-tab="${c.sha}|${m.id}">
+    return `<button class="tab${sel ? ' is-active' : ''}" type="button" role="tab" aria-selected="${sel}" data-tab="${c.sha}|${esc(m.id)}">
       ${machineMark(m.index)}<span>${esc(m.id)}</span>${statusIcon(st)}<span class="sr-only">${STATUS_LABEL[st]}</span></button>`;
   }).join('');
   const btn = `<button class="compare-btn" type="button" aria-pressed="${compare}" data-compare="${c.sha}"
-    ${canCompare ? '' : 'disabled title="Needs results from at least two machines"'}>Compare machines</button>`;
+    ${visibleRuns(c).length >= 2 ? '' : 'disabled title="Needs results from at least two machines"'}>Compare machines</button>`;
   const machine = machines.find((m) => m.id === active);
   const body = compare ? compareHTML(c) : other ? againstHTML(c, other, machine) : machineHTML(c, machine);
   return `<div class="detail">${message}<div class="detail-bar"><div class="tabs" role="tablist" aria-label="Machines">${tabs}</div>
     <div class="detail-actions">${againstPickHTML(c, other)}${btn}</div></div>${body}</div>`;
 }
 
-// List of commits that a commit can be compared with, every other commit that has project results.
+// List of commits that a commit can be compared with, every other commit that has results.
 function againstPickHTML(c, other) {
-  const commits = DATA.commits.filter((x) => x.sha !== c.sha && visibleRuns(x).some(hasProjectResults));
+  const commits = DATA.commits.filter((x) => x.sha !== c.sha && visibleRuns(x).length);
   const text = (x) => `${short(x.sha)} ${x.message.length > 70 ? `${x.message.slice(0, 69)}…` : x.message}`;
   return `<select class="against-pick${other ? ' is-on' : ''}" data-against="${c.sha}" aria-label="Compare with another commit"
     ${commits.length ? '' : 'disabled title="No other commit has results"'}>
@@ -825,381 +829,335 @@ function againstPickHTML(c, other) {
     ${commits.map((x) => `<option value="${x.sha}"${x.sha === other?.sha ? ' selected' : ''}>${esc(text(x))}</option>`).join('')}</select>`;
 }
 
-const hasProjectResults = (run) => !!run?.tests?.some((t) => !isBuildTest(t));
-// For a project that did not load, ms is its run time, not load time. A project that failed only on its screenshot has values of its runs.
-// For a scripted test ms is time of the test, it has no load time.
-const loadMsOf = (t) => (!isScripted(t) && (t.status === 'passed' || t.passes) ? t.ms ?? null : null);
+// Long names wrap after an underscore.
+const nameHTML = (name) => esc(name).replace(/_/g, '_<wbr>');
+const plural = (count, one) => `${count} ${one}${count === 1 ? '' : 's'}`;
 
-function buildHTML(run) {
-  return run.tests.filter(isBuildTest).map((t) => `<p class="build-line">${statusIcon(t.status)}<span>${esc(t.name)}</span>
-    <span class="build-time">${t.ms != null ? fmtMs(t.ms) : STATUS_LABEL[t.status]}</span></p>
-    ${t.message ? `<p class="build-msg">${esc(t.message)}</p>` : ''}`).join('');
+function stepsHTML(steps) {
+  return steps.map((step) => `<p class="step-line">${statusIcon(step.status)}<span class="sr-only">${STATUS_LABEL[step.status]}</span><span>${esc(step.name)}</span>
+    <span class="step-time">${step.ms != null ? fmtMs(step.ms) : ''}</span></p>
+    ${step.message ? `<p class="step-msg${step.status === 'passed' ? ' is-note' : ''}">${esc(step.message)}</p>` : ''}`).join('');
 }
 
-// Changes under these are left gray, they are within run to run noise of 3 runs, measured on Simple_Scene.
-// Memory of the same build of Simple_Scene varied over 5 runs by 2.6% in the engine benchmark and by 11% in the editor one.
-// A test takes about a second, its time was not measured for noise yet, so its limit is a guess.
-const GRAY_BELOW_PCT = { fps: 4, frameP95: 6, load: 4, memory: VIEW_ID === 'engine' ? 4 : 12, testTime: 15 };
-
-// Difference between the slowest and the fastest run of a project result, in % of their average.
-function runSpreadPct(t, passKey) {
-  const values = (t?.passes || []).map((p) => p[passKey]).filter((v) => v != null);
-  if (values.length < 2) return 0;
-
-  const average = values.reduce((sum, v) => sum + v, 0) / values.length;
-  return ((Math.max(...values) - Math.min(...values)) / average) * 100;
-}
-
-// Change from the previous result of the project on this machine. A change smaller than the spread of the runs
-// of either result is left gray too, light scenes vary much more between runs than the fixed threshold.
-function changeHTML(value, previousValue, previousSha, higherIsBetter, grayBelowPct, noisePct, fmt) {
+// Change of a value from another result. A change smaller than noise of the value, or than the spread of passes
+// of either result, is left gray, light scenes vary much more between passes than the noise of the value.
+function changeHTML(k, previous, previousSha, info) {
+  const value = numberOf(k, info), previousValue = numberOf(previous, info);
   if (value == null || previousValue == null) return '';
+  if (previousValue === 0) return value === 0 ? '' : `<span class="change">was ${esc(fmtValue(0, info))}</span>`;
 
-  const pct = Math.round(((value - previousValue) / previousValue) * 1000) / 10;
-  const better = higherIsBetter ? pct > 0 : pct < 0;
-  const withinNoise = Math.abs(pct) >= grayBelowPct && Math.abs(pct) < noisePct;
-  const tone = Math.abs(pct) < Math.max(grayBelowPct, noisePct) ? '' : better ? ' better' : ' worse';
+  const pct = Math.round(((value - previousValue) / Math.abs(previousValue)) * 1000) / 10;
+  const size = Math.abs(pct);
+  const spread = Math.max(spreadPct(k, info), spreadPct(previous, info));
+  const withinSpread = info.better !== 'none' && size >= info.noise_pct && size < spread;
+  const isColored = info.better !== 'none' && size >= Math.max(info.noise_pct, spread) && pct !== 0;
+  const tone = !isColored ? '' : (info.better === 'higher') === (pct > 0) ? ' better' : ' worse';
   const sign = pct > 0 ? '+' : pct < 0 ? '−' : '±';
-  const title = `${fmt(previousValue)} in ${short(previousSha)}`
-    + (withinNoise ? `. Not colored: runs of this project spread by ${noisePct.toFixed(1)}%, more than this change.` : '');
-  return `<span class="change${tone}${withinNoise ? ' is-noisy' : ''}" title="${esc(title)}">${sign}${Math.abs(pct).toFixed(1)}%</span>`;
+  const title = `${fmtValue(previousValue, info)} in ${short(previousSha)}`
+    + (withinSpread ? `. Not colored: passes of this case spread by ${spread.toFixed(1)}%, more than this change.` : '');
+  return `<span class="change${tone}${withinSpread ? ' is-noisy' : ''}" title="${esc(title)}">${sign}${size.toFixed(1)}%</span>`;
 }
 
-// Values of a project are averages of its runs, this text shows the range of the runs.
-function rangeText(t, key, fmt) {
-  const values = (t.passes || []).map((p) => p[key]).filter((v) => v != null);
-  if (values.length < 2) return '';
+// Tooltip of a value has numbers of all its passes.
+function passesTitle(k, info) {
+  const passes = passesOf(k, info);
+  if (passes.length < 2) return '';
 
-  return `${fmt(Math.min(...values))} to ${fmt(Math.max(...values))} over ${values.length} runs`;
+  const text = `${SUMMARY_TITLE[info.summary]} of ${passes.length} passes: ${passes.map((v) => (v != null ? fmtValue(v, info) : 'no value')).join(', ')}`;
+  return ` title="${esc(text)}"`;
 }
 
-// Load of the machine is measured before every run of a project, results from before it was measured have none.
-// A busy machine gives lower values, so tooltips of the values show it.
-function machineLoadText(t) {
-  const runs = t.passes || [];
-  const range = (key) => {
-    const values = runs.map((p) => p[key]).filter((v) => v != null);
-    if (!values.length && t[key] != null) values.push(t[key]);
-    if (!values.length) return '';
+const columnTitle = (info) => esc([info.about || info.title, BETTER_TITLE[info.better]?.toLowerCase()].filter(Boolean).join(', '));
 
-    const lowest = Math.round(Math.min(...values));
-    const highest = Math.round(Math.max(...values));
-    return lowest === highest ? `${highest}%` : `${lowest}% to ${highest}%`;
-  };
-  const gpu = range('gpu_load_before_pct');
-  const cpu = range('cpu_load_before_pct');
-  const parts = [gpu ? `GPU ${gpu}` : '', cpu ? `CPU ${cpu}` : ''].filter(Boolean);
-  return parts.length ? `Load of the machine before the ${runs.length > 1 ? 'runs' : 'run'}: ${parts.join(', ')}` : '';
-}
+const relatedHTML = (related) => `${esc(related.name)} at <span class="sha"${related.repository ? ` title="${esc(related.repository)}"` : ''}>${short(related.commit)}</span>`;
+const sameRelated = (a, b) => a.name === b.name && a.commit === b.commit;
 
-function rangeTitle(t, key, fmt) {
-  const text = [rangeText(t, key, fmt), machineLoadText(t)].filter(Boolean).join('. ');
-  return text ? ` title="${esc(text)}"` : '';
-}
+function checksHTML(k) {
+  if (!k.checks?.length) return '';
 
-// Tooltip of memory also has memory before loading and the largest value since start.
-function memoryTitle(t) {
-  const parts = [rangeText(t, 'memory_mb', fmtMemory)];
-  if (t.memory_start_mb != null) parts.push(`${fmtMemory(t.memory_start_mb)} before loading`);
-  if (t.memory_peak_mb != null) parts.push(`${fmtMemory(t.memory_peak_mb)} at its largest`);
-  const text = [parts.filter(Boolean).join(', '), machineLoadText(t)].filter(Boolean).join('. ');
-  return text ? ` title="${esc(text)}"` : '';
-}
-
-// With several project repos, projects and screenshots are grouped by repo, in the order of project_sources.
-function sourceGroups(run, items, sourceOf) {
-  const sources = run.project_sources || [];
-  if (sources.length < 2) return [{ source: null, items }];
-
-  return sources.map((s) => ({ source: s, items: items.filter((it) => sourceOf(it) === s.repository) })).filter((g) => g.items.length);
-}
-
-function projectsHTML(run) {
-  const projects = run.tests.filter((t) => !isBuildTest(t) && !isScripted(t));
-  if (!projects.length) return '';
-
-  const passed = projects.filter((t) => t.status === 'passed').length;
-  const failed = projects.filter((t) => t.status === 'failed').length;
-  const pending = projects.filter((t) => t.status === 'pending').length;
-  let count = `${passed} of ${projects.length} passed`;
-  if (failed) count += `, ${failed} failed`;
-  if (pending) count += `, ${pending} pending`;
-
-  const projectRow = (t) => {
-    const loadMs = loadMsOf(t);
-    const load = loadMs != null ? fmtMs(loadMs) : '–';
-    const previous = run.previous?.[t.name];
-    // Files of the project differ from its previous result, so a change in numbers may come from the project, not from the engine.
-    const changed = previous?.tree && t.tree && previous.tree !== t.tree
-      ? ` <span class="p-changed" title="Files of this project changed since ${short(previous.sha)}">changed</span>` : '';
-    const fmtFps = (v) => `${v.toFixed(1)} fps`;
-    const fmtFrameMs = (v) => `${v.toFixed(2)} ms`;
-    const noisePct = (passKey) => Math.max(runSpreadPct(t, passKey), runSpreadPct(previous, passKey));
-    const fpsChange = changeHTML(t.fps_avg, previous?.fps_avg, previous?.sha, true, GRAY_BELOW_PCT.fps, noisePct('fps_avg'), fmtFps);
-    const p95Change = changeHTML(t.frame_ms_p95, previous?.frame_ms_p95, previous?.sha, false, GRAY_BELOW_PCT.frameP95, noisePct('frame_ms_p95'), fmtFrameMs);
-    const loadChange = changeHTML(loadMs, previous?.ms, previous?.sha, false, GRAY_BELOW_PCT.load, noisePct('load_ms'), fmtMs);
-    const memoryChange = changeHTML(t.memory_mb, previous?.memory_mb, previous?.sha, false, GRAY_BELOW_PCT.memory, noisePct('memory_mb'), fmtMemory);
-    // Message of a passed project is a note, for example that frame time did not settle.
-    const message = t.message
-      ? `<tr class="p-message-row"><td></td><td colspan="5" class="p-message${t.status === 'passed' ? ' is-note' : ''}">${esc(t.message)}</td></tr>`
-      : '';
-    return `<tr class="p-${t.status}${t.message ? ' has-message' : ''}">
-      <td class="p-icon">${statusIcon(t.status)}<span class="sr-only">${STATUS_LABEL[t.status]}</span></td>
-      <th scope="row">${esc(t.name).replace(/_/g, '_<wbr>')}${changed}</th>
-      <td class="p-fps"${rangeTitle(t, 'fps_avg', fmtFps)}>${t.fps_avg != null ? t.fps_avg.toFixed(1) : '–'}${fpsChange}</td>
-      <td${rangeTitle(t, 'frame_ms_p95', fmtFrameMs)}>${t.frame_ms_p95 != null ? fmtFrameMs(t.frame_ms_p95) : '–'}${p95Change}</td>
-      <td${rangeTitle(t, 'load_ms', fmtMs)}>${load}${loadChange}</td>
-      <td${memoryTitle(t)}>${t.memory_mb != null ? fmtMemory(t.memory_mb) : '–'}${memoryChange}</td></tr>${message}`;
-  };
-  const body = sourceGroups(run, projects, (t) => t.source).map((g) => {
-    const header = g.source
-      ? `<tr class="p-group"><th colspan="6" scope="rowgroup">${esc(repoName(g.source.repository))}<span class="sha">${short(g.source.commit)}</span>`
-        + `<span class="count">${g.items.length} ${g.items.length === 1 ? 'project' : 'projects'}</span></th></tr>`
-      : '';
-    return `<tbody>${header}${g.items.map(projectRow).join('')}</tbody>`;
-  }).join('');
-
-  const passCount = Math.max(0, ...projects.map((t) => t.passes?.length || 0));
-  const averages = passCount > 1
-    ? ` Values are averages of ${passCount} runs, hover a value to see the range.`
-      + (run.previousSha ? ' A change smaller than the spread of the runs is <span class="is-noisy">not colored</span>.' : '')
-    : '';
-  const note = (run.previousSha
-    ? `Changes are compared with the previous run on this machine, <span class="sha">${short(run.previousSha)}</span>.`
-    : 'First run on this machine, there is nothing to compare with yet.') + averages;
-  return `<h3>Projects <span class="count">${count}</span></h3>
-    <p class="projects-note">${note}</p>
-    <div class="projects-wrap"><table class="projects">
-      <thead><tr><th><span class="sr-only">Status</span></th><th scope="col">Project</th><th scope="col">Average FPS</th>
-        <th scope="col" title="95th percentile frame time, 95% of frames were faster">p95 frame time</th><th scope="col">Load time</th>
-        <th scope="col" title="Memory of the process with the project loaded, with memory of the graphics driver">Memory</th></tr></thead>
-      ${body}
-    </table></div>`;
-}
-
-// label is shown in place of the project name when showScene is false.
-function shotFigure(s, key, i, m, showScene = true, label = '') {
-  const failed = s.status === 'failed';
-  const diffTitle = s.diff_against ? ` title="Compared with ${short(s.diff_against)}"` : s.reference ? ' title="Compared with the reference image"' : '';
-  const diffText = s.reference_created ? 'New reference' : s.diff_pct != null ? `${s.diff_pct.toFixed(2)}% different`
-    : s.size ? `${esc(s.size)}, reference is ${esc(s.reference_size)}` : '';
-  return `<figure class="shot${failed ? ' is-failed' : ''}">
-    <button type="button" class="shot-btn" data-shots="${key}" data-i="${i}" aria-label="Open ${esc(s.scene)} screenshot from ${esc(m.id)}">
-      <img src="${esc(s.file)}" alt="${esc(s.scene)} on ${esc(m.id)}" loading="lazy" width="960" height="540"></button>
-    <figcaption>${showScene ? `<span>${esc(s.scene)}</span>` : label}
-      <span class="diff${failed ? ' is-failed' : ''}"${diffTitle}>${failed ? statusIcon('failed') : ''}${diffText}</span></figcaption>
-  </figure>`;
-}
-
-// Screenshots of projects, images of scripted tests follow them, grouped by test.
-function galleryHTML(run, key, m) {
-  const sourceOfShot = (s) => run.tests.find((t) => t.name === s.scene)?.source;
-  const indexed = run.screenshots.map((s, i) => ({ s, i })).filter(({ s }) => !s.test);
-  return sourceGroups(run, indexed, ({ s }) => sourceOfShot(s)).map((g) =>
-    (g.source ? `<h4 class="gallery-group">${esc(repoName(g.source.repository))}</h4>` : '')
-    + g.items.map(({ s, i }) => shotFigure(s, key, i, m)).join('')).join('');
-}
-
-// Images that tests captured, grouped by test.
-function testGalleryHTML(run, key, m) {
-  const testNames = [...new Set(run.screenshots.filter((s) => s.test).map((s) => s.test))];
-  return testNames.map((name) => `<h4 class="gallery-group">${esc(name)}</h4>`
-    + run.screenshots.map((s, i) => (s.test === name ? shotFigure(s, key, i, m, false, `<span>${esc(s.image)}</span>`) : '')).join('')).join('');
-}
-
-// Memory and load of the machine, which every test has, are shown as sentences, other metrics as name and value.
-function testMetricsHTML(t) {
-  const metrics = t.metrics || {};
-  const memory = metrics.memory_mb != null
-    ? `Memory: ${metrics.memory_start_mb != null ? `${fmtMemory(metrics.memory_start_mb)} before the test, ` : ''}${fmtMemory(metrics.memory_mb)} after it`
-      + `${metrics.memory_peak_mb != null ? `, ${fmtMemory(metrics.memory_peak_mb)} at its largest` : ''}.`
-    : '';
-  const loadMetrics = [['GPU', 'gpu_load_before_pct'], ['CPU', 'cpu_load_before_pct']];
-  const loadParts = loadMetrics.filter(([, name]) => metrics[name] != null).map(([title, name]) => `${title} ${Math.round(metrics[name])}%`);
-  const load = loadParts.length ? `Load of the machine before the test: ${loadParts.join(', ')}.` : '';
-  const other = Object.entries(metrics).filter(([name]) => !name.startsWith('memory_') && !loadMetrics.some(([, loadName]) => loadName === name))
-    .map(([name, value]) => `${esc(name)}: ${Number.isInteger(value) ? value : Number(value).toFixed(3)}`);
-  const text = [memory, load, ...other].filter(Boolean).join(' ');
-  return text ? `<p class="test-metrics">${text}</p>` : '';
-}
-
-function testHTML(t, key, onlyTest) {
-  const checks = t.checks || [];
-  const passedChecks = checks.filter((check) => check.status === 'passed').length;
-  const testKey = `${key}|${t.name}`;
-  // A failed test is opened, a passed one only when it is the only test, until it is opened or closed by hand.
-  const open = state.testOpen[testKey] ?? (t.status !== 'passed' || onlyTest);
-  const rows = checks.map((check) => {
+  return `<ul class="checks">${k.checks.map((check) => {
     const failed = check.status !== 'passed';
+    const values = [check.expected !== undefined ? `Expected ${check.expected}` : '', check.actual !== undefined ? `got ${check.actual}` : ''].filter(Boolean).join(', ');
     // Value of a passed check is shown when it says more than "true".
-    // A failed console test has only the message of its assertions.
-    const values = check.expected !== undefined ? `Expected ${esc(check.expected)}, got ${esc(check.actual)}.` : '';
     const detail = failed
-      ? `<span class="check-detail">${[values, check.message ? esc(check.message) : ''].filter(Boolean).join(' ')}</span>`
-      : check.actual && check.actual !== 'true' ? `<span class="check-value">${esc(check.actual)}</span>` : '';
-    return `<li class="check${failed ? ' is-failed' : ''}">${statusIcon(failed ? 'failed' : 'passed')}<span class="sr-only">${failed ? 'Failed' : 'Passed'}</span>
+      ? `<span class="check-detail">${esc([values ? `${values[0].toUpperCase()}${values.slice(1)}.` : '', check.message].filter(Boolean).join(' '))}</span>`
+      : check.actual !== undefined && String(check.actual) !== 'true'
+        ? `<span class="check-value"${check.expected !== undefined ? ` title="Expected ${esc(check.expected)}"` : ''}>${esc(check.actual)}</span>` : '';
+    return `<li class="check${failed ? ' is-failed' : ''}">${statusIcon(check.status)}<span class="sr-only">${STATUS_LABEL[check.status]}</span>
       <span class="check-name">${esc(check.name)}</span>${detail}</li>`;
-  }).join('');
-  const info = [checks.length ? `${passedChecks} of ${checks.length} checks` : '', t.ms != null ? fmtMs(t.ms) : ''].filter(Boolean).join(', ');
-  // Message of the run says why a test without a failed check failed, for example that it crashed or did not finish in time.
-  const message = t.message && passedChecks === checks.length ? `<p class="test-message">${esc(t.message)}</p>` : '';
-  return `<details class="test${t.status === 'passed' ? '' : ' is-failed'}" data-test="${esc(testKey)}"${open ? ' open' : ''}>
-    <summary><span class="test-head">${statusIcon(t.status)}<span class="sr-only">${STATUS_LABEL[t.status]}</span><span class="test-name">${esc(t.name)}</span><span class="test-info">${info}</span></span></summary>
-    ${message}${testMetricsHTML(t)}
-    ${rows ? `<ul class="checks">${rows}</ul>` : ''}
-  </details>`;
+  }).join('')}</ul>`;
 }
 
-function testsHTML(run, key) {
-  const tests = run.tests.filter((t) => !isBuildTest(t) && isScripted(t));
-  if (!tests.length) return '';
+// Text of opened files by address, so a file stays open when rows are rendered again.
+const fileTexts = new Map();
 
-  const passed = tests.filter((t) => t.status === 'passed').length;
-  return `<h3 class="tests-title">Tests <span class="count">${passed} of ${tests.length} passed</span></h3>
-    ${tests.map((t) => testHTML(t, key, tests.length === 1)).join('')}`;
+function filesHTML(k) {
+  return (k.files || []).map((file) => {
+    const address = k.folder + file.file;
+    const link = `<a href="${esc(address)}" target="_blank" rel="noopener"${/\.(txt|log)$/i.test(file.file) ? '' : ' download'}>${/\.(txt|log)$/i.test(file.file) ? 'Open in a new tab' : esc(file.name)}</a>`;
+    if (!/\.(txt|log)$/i.test(file.file)) return `<p class="file-link">${link}</p>`;
+
+    return `<details class="file" data-file="${esc(address)}"${fileTexts.has(address) ? ' open' : ''}>
+      <summary>${esc(file.name)}</summary>${link}<pre>${esc(fileTexts.get(address) ?? 'Loading…')}</pre></details>`;
+  }).join('');
+}
+
+async function openFile(details) {
+  const address = details.dataset.file;
+  if (!details.open) { fileTexts.delete(address); return; }
+  if (fileTexts.has(address)) return;
+
+  let text;
+  try {
+    const response = await fetch(address);
+    text = response.ok ? await response.text() : `The file could not be loaded (HTTP ${response.status}).`;
+  } catch (err) {
+    text = `The file could not be loaded. ${err.message}`;
+  }
+  fileTexts.set(address, text);
+  // Rows could be rendered again while the file was loading.
+  for (const el of document.querySelectorAll(`[data-file="${CSS.escape(address)}"] pre`)) el.textContent = text;
+}
+
+function detailValuesHTML(suite, k) {
+  const rows = suite.details.filter((info) => numberOf(k, info) != null).map((info) => `<li title="${columnTitle(info)}"><span>${esc(info.title)}</span>
+    <b${passesTitle(k, info)}>${esc(fmtValue(numberOf(k, info), info))}</b>${changeHTML(k, k.previous?.case, k.previous?.sha, info)}</li>`);
+  return rows.length ? `<ul class="detail-values">${rows.join('')}</ul>` : '';
+}
+
+// Numbers of every pass, for a case that was run several times.
+function passesHTML(suite, k) {
+  const values = [...suite.columns, ...suite.details].filter((info) => passesOf(k, info).length > 1);
+  if (!values.length) return '';
+
+  const count = passesOf(k, values[0]).length;
+  const rows = values.map((info) => `<tr><th scope="row" title="${SUMMARY_TITLE[info.summary]} of the passes is shown as the result">${esc(info.title)}</th>
+    ${passesOf(k, info).map((v) => `<td>${v != null ? esc(fmtCell(v, info)) : '–'}</td>`).join('')}</tr>`).join('');
+  return `<div class="passes-wrap"><table class="passes">
+    <thead><tr><th scope="col">All ${count} passes</th>${Array.from({ length: count }, (_, i) => `<th scope="col">${i + 1}</th>`).join('')}</tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+function caseShotsHTML(shots, runKey, run, machine) {
+  if (!shots.length) return '';
+
+  const figures = shots.map((s) => shotFigure(s, runKey, run.shots.indexOf(s), machine, `<span>${esc(s.name)}</span>`)).join('');
+  return `<div class="case-shots${shots.length === 1 ? ' is-one' : ''}">${figures}</div>`;
+}
+
+// Small images in the row of a case. An opened case has them larger under its row, so only their number is left.
+function stripHTML(shots, runKey, run, open) {
+  if (!shots.length) return '';
+  if (open) return `<span class="strip-text">${plural(shots.length, 'image')}</span>`;
+
+  const thumbs = shots.map((s) => {
+    const difference = s.diff_pct != null ? `${s.diff_pct.toFixed(2)}% different` : '';
+    return `<button class="strip-shot${s.status === 'failed' ? ' is-failed' : ''}" type="button" data-shots="${esc(runKey)}" data-i="${run.shots.indexOf(s)}"
+      title="${esc([s.title, difference].filter(Boolean).join(', '))}"><img src="${esc(s.thumb)}" alt="${esc(s.title)}" loading="lazy" width="92" height="52"></button>`;
+  }).join('');
+  const only = shots.length === 1 ? shots[0] : null;
+  const text = only?.diff_pct != null ? `<span class="strip-text${only.status === 'failed' ? ' is-failed' : ''}">${only.diff_pct.toFixed(2)}% different</span>` : '';
+  return `<div class="strip">${thumbs}${text}</div>`;
+}
+
+// What an opened case shows. Images are at the right side, checks take their place in a case without images.
+function openedCaseHTML(suite, k, shots, runKey, run, machine) {
+  const numbers = detailValuesHTML(suite, k) + passesHTML(suite, k);
+  const checks = checksHTML(k) + filesHTML(k);
+  const left = shots.length ? numbers + checks : numbers;
+  const right = caseShotsHTML(shots, runKey, run, machine) || checks;
+  return `<div class="case-open${left && right ? ' is-split' : ''}">${left ? `<div>${left}</div>` : ''}${right ? `<div>${right}</div>` : ''}</div>`;
+}
+
+function caseRowsHTML(suite, k, run, runKey, machine, hasChecks) {
+  const openKey = `${runKey}|${k.key}`;
+  const shots = suite.shots.filter((s) => s.case === k);
+  const hasMore = shots.length || k.checks?.length || k.files?.length || suite.details.some((info) => numberOf(k, info) != null)
+    || suite.columns.some((info) => passesOf(k, info).length > 1);
+  // A case with a failed check is opened, until it is opened or closed by hand.
+  const open = !!hasMore && (state.caseOpen[openKey] ?? !!k.checks?.some((check) => check.status !== 'passed'));
+  // Input of the case differs from its previous result, so a change in numbers may come from it, not from the application.
+  const previousInput = k.previous?.case.input_id;
+  const changed = previousInput && k.input_id && previousInput !== k.input_id
+    ? ` <span class="case-changed" title="Files of this case changed since ${short(k.previous.sha)}">changed</span>` : '';
+  const name = hasMore
+    ? `<button class="case-toggle" type="button" aria-expanded="${open}" data-case="${esc(openKey)}">${chevron}<span>${nameHTML(k.name)}</span></button>` : `<span class="case-plain">${nameHTML(k.name)}</span>`;
+  const values = suite.columns.map((info, i) => {
+    const v = numberOf(k, info);
+    return `<td${i ? '' : ' class="case-main"'}${passesTitle(k, info)}>${v != null ? esc(fmtCell(v, info)) : '–'}${changeHTML(k, k.previous?.case, k.previous?.sha, info)}</td>`;
+  }).join('');
+  const checks = k.checks || [];
+  const passedChecks = checks.filter((check) => check.status === 'passed').length;
+  const checksCell = hasChecks
+    ? `<td class="case-checks${passedChecks < checks.length ? ' is-failed' : ''}">${checks.length ? `${passedChecks} of ${checks.length}` : '–'}</td>` : '';
+  const columnCount = 2 + suite.columns.length + (hasChecks ? 1 : 0);
+
+  // Message of a passed case is a note, for example that frame time did not settle.
+  const message = k.message
+    ? `<tr class="case-under${open ? ' is-continued' : ''}"><td></td><td colspan="${columnCount}" class="case-message${k.status === 'passed' ? ' is-note' : ''}">${esc(k.message)}</td></tr>` : '';
+  const opened = open ? `<tr class="case-under"><td></td><td colspan="${columnCount}" class="case-more">${openedCaseHTML(suite, k, shots, runKey, run, machine)}</td></tr>` : '';
+  return `<tr class="case-row${message || opened ? ' is-continued' : ''}${open ? ' is-open' : ''}${hasMore ? ' has-more' : ''}">
+    <td class="case-icon">${statusIcon(k.status)}<span class="sr-only">${STATUS_LABEL[k.status]}</span></td>
+    <th scope="row">${name}${changed}</th>${values}${checksCell}<td class="case-strip">${stripHTML(shots, runKey, run, open)}</td></tr>${message}${opened}`;
+}
+
+function suiteHTML(suite, run, runKey, machine, shared) {
+  const passed = suite.cases.filter((k) => k.status === 'passed').length;
+  const failed = suite.cases.length - passed;
+  const count = suite.cases.length ? `${passed} of ${suite.cases.length} passed${failed ? `, ${failed} failed` : ''}` : 'did not run';
+  // Commits that every suite of the run has are written once above the suites.
+  const related = (suite.related_commits || []).filter((x) => !shared.some((y) => sameRelated(x, y)))
+    .map((x) => (x.name === suite.name ? `<span class="sha" title="${esc(x.repository)}">${short(x.commit)}</span>` : relatedHTML(x))).join(', ');
+  const heading = `<h3 class="suite-title">${esc(suite.name)}${related ? `<span class="suite-related">${related}</span>` : ''}<span class="count">${count}</span></h3>`;
+  if (!suite.cases.length) return `<section class="suite">${heading}</section>`;
+
+  const hasChecks = suite.cases.some((k) => k.checks?.length);
+  return `<section class="suite">${heading}
+    <div class="table-wrap"><table class="cases">
+      <colgroup><col class="col-icon"><col class="col-name">${'<col class="col-value">'.repeat(suite.columns.length + (hasChecks ? 1 : 0))}<col></colgroup>
+      <thead><tr><th><span class="sr-only">Status</span></th><th scope="col"><span class="sr-only">Case</span></th>
+        ${suite.columns.map((info) => `<th scope="col" title="${columnTitle(info)}">${esc(info.title)}</th>`).join('')}${hasChecks ? '<th scope="col">Checks</th>' : ''}<th scope="col" class="case-strip"><span class="sr-only">Images</span></th></tr></thead>
+      <tbody>${suite.cases.map((k) => caseRowsHTML(suite, k, run, runKey, machine, hasChecks)).join('')}</tbody>
+    </table></div></section>`;
+}
+
+// What changes of a run are compared with, and what its numbers are.
+function changesNote(run) {
+  const withValues = run.suites.filter((s) => s.columns.length || s.details.length);
+  if (!withValues.length) return '';
+
+  const previous = [...new Set(withValues.map((s) => s.previousSha))];
+  const passCount = Math.max(...withValues.flatMap((s) => s.cases.flatMap((k) => Object.values(k.values || {}).map((v) => (Array.isArray(v) ? v.length : 1)))));
+  const compared = previous.length > 1 ? 'Changes are compared with the previous result of each suite on this machine, hover a change to see it.'
+    : previous[0] ? `Changes are compared with the previous run on this machine, <span class="sha">${short(previous[0])}</span>.`
+      : 'These suites were not run on this machine before, there is nothing to compare with yet.';
+  const passes = passCount > 1 ? ` Open a case to see all ${passCount} passes.` : '';
+  const gray = passCount > 1 && previous.some(Boolean) ? ' A change smaller than the spread of the passes is <span class="is-noisy">not colored</span>.' : '';
+  return `<p class="table-note">${compared}${passes}${gray}</p>`;
+}
+
+// label is shown in place of the title of the image when it is given.
+function shotFigure(s, shotsKey, i, machine, label) {
+  const failed = s.status === 'failed';
+  const compared = s.status !== undefined ? ' title="Compared with the reference image"' : '';
+  const text = s.new_reference ? 'New reference' : s.diff_pct != null ? `${s.diff_pct.toFixed(2)}% different` : s.message || '';
+  return `<figure class="shot${failed ? ' is-failed' : ''}">
+    <button type="button" class="shot-btn" data-shots="${esc(shotsKey)}" data-i="${i}" aria-label="Open image ${esc(s.title)} from ${esc(machine.id)}">
+      <img src="${esc(s.file)}" alt="${esc(s.title)} on ${esc(machine.id)}" loading="lazy" width="960" height="540"></button>
+    <figcaption>${label ?? `<span>${esc(s.title)}</span>`}
+      <span class="diff${failed ? ' is-failed' : ''}"${compared}>${failed ? statusIcon('failed') : ''}${esc(text)}</span></figcaption>
+  </figure>`;
 }
 
 function machineHTML(c, m) {
   const run = c.runs[m.id];
-  const spec = `<p class="spec">${esc(m.os)}, ${esc(m.cpu)}, ${esc(m.gpu)}, ${m.ram_gb} GB RAM, driver ${esc(m.driver)}</p>`;
-  if (!run) return `${spec}<p class="notice">This commit was not run on ${esc(m.id)}.</p>`;
-  if (run.status === 'queued') {
-    return `${spec}<p class="notice">Waiting for ${esc(m.id)} to pick up this job.
-      <span class="sub">If it stays queued, check that the runner service is running on that machine.</span></p>`;
-  }
+  const spec = machineSpec(run?.machine || m, ['os', 'cpu', 'gpu', 'ram_gb', 'driver']);
+  const specHTML = spec ? `<p class="spec">${esc(spec)}</p>` : '';
+  if (!run) return `${specHTML}<p class="notice">This commit was not run on ${esc(m.id)}.</p>`;
+
   const link = run.run_url ? ` <a href="${esc(run.run_url)}" target="_blank" rel="noopener">Open run on GitHub</a>` : '';
-  const when = run.status === 'running'
-    ? `Started ${fmtDate(run.started)}, running for ${fmtDur((refNow() - new Date(run.started)) / 1000)}.`
-    : `Started ${fmtDate(run.started)}, took ${fmtDur(run.duration_sec)}.`;
-  const sources = run.project_sources || [];
-  const projects = sources.length
-    ? ` Suites: ${sources.map((s) => `${esc(repoName(s.repository))} at <span class="sha">${short(s.commit)}</span>`).join(', ')}.`
-    : '';
-  const engine = run.engine_commit ? ` Engine at <span class="sha">${short(run.engine_commit)}</span>.` : '';
+  const shared = (run.suites[0].related_commits || []).filter((x) => run.suites.every((s) => s.related_commits?.some((y) => sameRelated(x, y))));
   const key = `${c.sha}|${m.id}`;
-  const pendingShots = run.tests.filter((t) => t.status === 'pending' && t.name.startsWith('Screenshot')).length;
-  const gallery = galleryHTML(run, key, m) + testGalleryHTML(run, key, m)
-    + Array.from({ length: pendingShots }, () => '<div class="shot"><div class="shot-pending">Not captured yet</div></div>').join('');
-  return `<div class="machine-view">
-    <div>
-      ${spec}
-      <p class="run-line">${when}${projects}${engine}${link}</p>
-      ${buildHTML(run)}
-      ${projectsHTML(run)}
-      ${testsHTML(run, key)}
-    </div>
-    <div>
-      <h3>Screenshots <span class="count">${run.screenshots.length}${pendingShots ? ` of ${run.screenshots.length + pendingShots}` : ''}</span></h3>
-      <div class="gallery">${gallery || '<p class="notice">No screenshots in this run.</p>'}</div>
-    </div>
-  </div>`;
+  return `${specHTML}
+    <p class="run-line">Started ${fmtDate(run.started)}${run.duration_sec != null ? `, took ${fmtDur(run.duration_sec)}` : ''}.${shared.length ? ` With ${shared.map(relatedHTML).join(', ')}.` : ''}${link}</p>
+    ${stepsHTML(run.steps)}
+    ${changesNote(run)}
+    ${run.suites.map((s) => suiteHTML(s, run, key, m, shared)).join('')}`;
 }
 
+/* ============================================================================
+   Comparison of machines
+============================================================================ */
 function compareItems(c) {
-  const ms = visibleMachines().filter((m) => c.runs[m.id]?.screenshots?.length);
-  const scenes = [];
-  for (const m of ms) for (const s of c.runs[m.id].screenshots) if (!scenes.includes(s.scene)) scenes.push(s.scene);
-  const grid = scenes.map((scene) => ms.map((m) => {
-    const s = c.runs[m.id].screenshots.find((x) => x.scene === scene);
+  const ms = visibleMachines().filter((m) => c.runs[m.id]?.shots.length);
+  const titles = new Map(ms.flatMap((m) => c.runs[m.id].shots.map((s) => [s.key, s.title])));
+  const grid = [...titles.keys()].map((key) => ms.map((m) => {
+    const s = c.runs[m.id].shots.find((x) => x.key === key);
     return s ? { ...s, machine: m.id, sha: c.sha } : null;
   }));
-  return { ms, scenes, grid, flat: grid.flat().filter(Boolean) };
+  return { ms, titles: [...titles.values()], grid, flat: grid.flat().filter(Boolean) };
 }
 
-const COMPARE_MODES = [['screenshots', 'Screenshots'], ['metrics', 'Metrics']];
+const COMPARE_MODES = [['images', 'Images'], ['values', 'Values']];
 
 function compareHTML(c) {
-  const modes = COMPARE_MODES.map(([id, title]) => `<button type="button" aria-pressed="${state.compareMode === id}" data-compare-mode="${c.sha}|${id}">${title}</button>`).join('');
-  return `<div class="segmented compare-modes" role="group" aria-label="What to compare">${modes}</div>`
-    + (state.compareMode === 'metrics' ? compareMetricsHTML(c) : compareShotsHTML(c));
+  const hasImages = visibleRuns(c).some((r) => r.shots.length);
+  const mode = hasImages ? state.compareMode : 'values';
+  const modes = COMPARE_MODES.map(([id, title]) => `<button type="button" aria-pressed="${mode === id}" data-compare-mode="${c.sha}|${id}">${title}</button>`).join('');
+  return (hasImages ? `<div class="segmented compare-modes" role="group" aria-label="What to compare">${modes}</div>` : '')
+    + (mode === 'values' ? compareValuesHTML(c) : compareShotsHTML(c));
 }
 
 function compareShotsHTML(c) {
-  const { ms, scenes, grid, flat } = compareItems(c);
-  if (!ms.length) return '<p class="notice">No screenshots for this commit yet.</p>';
-
-  const key = `${c.sha}|compare`;
+  const { ms, titles, grid, flat } = compareItems(c);
   let html = '<div></div>' + ms.map((m) => `<div class="c-head">${machineMark(m.index)}${esc(m.id)} <small>${esc(m.gpu)}</small></div>`).join('');
-  scenes.forEach((scene, r) => {
-    html += `<div class="c-scene">${esc(scene).replace(/_/g, '_<wbr>')}</div>`;
+  titles.forEach((title, r) => {
+    html += `<div class="c-scene">${nameHTML(title)}</div>`;
     grid[r].forEach((s, k) => {
-      html += s ? shotFigure(s, key, flat.indexOf(s), ms[k], false) : '<div class="c-missing">Not captured</div>';
+      html += s ? shotFigure(s, `${c.sha}|compare`, flat.indexOf(s), ms[k], '') : '<div class="c-missing">Not captured</div>';
     });
   });
   return `<div class="compare-wrap"><div class="compare" style="--cols:${ms.length}">${html}</div></div>`;
 }
 
-// Values that Metrics mode of Compare machines shows, passKey is the name of the value in each run of a project.
-// kind says what a value is of: 'projects', 'scripted', or both when it has none.
-const COMPARE_METRICS = [
-  // Rows of this one are builds, not projects. Time of a failed build is shown too, with its message.
-  { title: 'Build time', hint: 'lower is better', higherIsBetter: false, ofBuild: true, get: (t) => t.ms, fmt: fmtMs, fmtFull: fmtMs },
-  { title: 'Average FPS', hint: 'higher is better', higherIsBetter: true, kind: 'projects', passKey: 'fps_avg', grayBelowPct: GRAY_BELOW_PCT.fps,
-    get: (t) => t.fps_avg, fmt: (v) => v.toFixed(1), fmtFull: (v) => `${v.toFixed(1)} fps` },
-  { title: 'p95 frame time', hint: 'lower is better', higherIsBetter: false, kind: 'projects', passKey: 'frame_ms_p95', grayBelowPct: GRAY_BELOW_PCT.frameP95,
-    get: (t) => t.frame_ms_p95, fmt: (v) => `${v.toFixed(2)} ms`, fmtFull: (v) => `${v.toFixed(2)} ms` },
-  { title: 'Load time', hint: 'lower is better', higherIsBetter: false, kind: 'projects', passKey: 'load_ms', grayBelowPct: GRAY_BELOW_PCT.load,
-    get: loadMsOf, fmt: fmtMs, fmtFull: fmtMs },
-  { title: 'Test time', hint: 'lower is better', higherIsBetter: false, kind: 'scripted', grayBelowPct: GRAY_BELOW_PCT.testTime,
-    get: (t) => (isScripted(t) ? t.ms : undefined), fmt: fmtMs, fmtFull: fmtMs },
-  { title: 'Memory', hint: 'lower is better', higherIsBetter: false, passKey: 'memory_mb', grayBelowPct: GRAY_BELOW_PCT.memory,
-    get: (t) => t.memory_mb ?? t.metrics?.memory_mb, fmt: fmtMemory, fmtFull: fmtMemory },
-];
+const failedIcon = (k) => (k?.status === 'failed'
+  ? `<span class="cm-failed" title="${esc(k.message || 'Failed')}">${statusIcon('failed')}<span class="sr-only">Failed</span></span>` : '');
 
-// One row for every project in each metric, one column for every machine, so a row compares the machines.
-function compareMetricsHTML(c) {
-  const ms = visibleMachines().filter((m) => hasProjectResults(c.runs[m.id]));
-  if (!ms.length) return '<p class="notice">No results of projects or tests for this commit yet.</p>';
+// One row for every case in each value, one column for every machine, so a row compares the machines.
+function compareValuesHTML(c) {
+  const ms = visibleMachines().filter((m) => c.runs[m.id]);
+  const runs = ms.map((m) => c.runs[m.id]);
 
-  // Projects follow the order of project repos, as in the projects table of a machine.
-  const sourceOrder = [...new Set(ms.flatMap((m) => (c.runs[m.id].project_sources || []).map((s) => s.repository)))];
-  const sourceOfProject = new Map();
-  for (const m of ms) {
-    for (const t of c.runs[m.id].tests) {
-      if (!isBuildTest(t) && !sourceOfProject.has(t.name)) sourceOfProject.set(t.name, t.source);
+  // Suites that describe a value the same way share its group.
+  const groups = new Map();
+  const steps = { title: 'Steps', better: 'lower', rows: new Map() };
+  for (const run of runs) {
+    for (const step of run.steps) {
+      if (step.ms != null) steps.rows.set(step.name, { name: step.name, info: { name: 'ms', unit: 'ms', better: 'lower', summary: 'last' }, find: (r) => { const s = r.steps.find((x) => x.name === step.name && x.ms != null); return s && { ...s, values: { ms: s.ms } }; } });
+    }
+    for (const suite of run.suites) {
+      for (const info of suite.columns) {
+        const id = JSON.stringify([info.name, info.title, info.unit, info.better]);
+        if (!groups.has(id)) groups.set(id, { ...info, rows: new Map() });
+        for (const k of suite.cases) if (numberOf(k, info) != null) groups.get(id).rows.set(k.key, { name: k.name, suite: suite.name, info, find: (r) => r.cases.get(k.key) });
+      }
     }
   }
-  const names = [...sourceOfProject.keys()].sort((a, b) => sourceOrder.indexOf(sourceOfProject.get(a)) - sourceOrder.indexOf(sourceOfProject.get(b)));
-  const buildNames = [...new Set(ms.flatMap((m) => c.runs[m.id].tests.filter(isBuildTest).map((t) => t.name)))];
 
-  const rowHTMLOf = (metric, name) => {
-    const tests = ms.map((m) => projectTest(c.runs[m.id], name));
-    const values = tests.map((t) => (t ? metric.get(t) ?? null : null));
+  const rowHTMLOf = (row, sameNames) => {
+    const cases = runs.map((r) => row.find(r));
+    const values = cases.map((k) => numberOf(k, row.info));
     const present = values.filter((v) => v != null);
-    const best = present.length > 1 ? (metric.higherIsBetter ? Math.max(...present) : Math.min(...present)) : null;
-    const cells = tests.map((t, k) => {
-      const v = values[k];
-      const failed = t?.status === 'failed'
-        ? `<span class="cm-failed" title="${esc(t.message || 'Failed')}">${statusIcon('failed')}<span class="sr-only">Failed</span></span>` : '';
-      if (v == null) return `<td>${failed}–<span class="cm-rel"></span></td>`;
+    const best = present.length > 1 && row.info.better !== 'none' ? (row.info.better === 'higher' ? Math.max(...present) : Math.min(...present)) : null;
+    const cells = cases.map((k, i) => {
+      const v = values[i];
+      if (v == null) return `<td>${failedIcon(k)}–<span class="cm-rel"></span></td>`;
 
       const isBest = best != null && v === best;
-      let relative = isBest ? 'best' : '';
-      if (best != null && !isBest && best > 0) {
-        const pct = ((v - best) / best) * 100;
-        relative = `${pct > 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%`;
-      }
-      return `<td${isBest ? ' class="is-best"' : ''}${rangeTitle(t, metric.passKey, metric.fmtFull)}>${failed}${metric.fmt(v)}<span class="cm-rel">${relative}</span></td>`;
+      const pct = best != null && !isBest && best > 0 ? ((v - best) / best) * 100 : null;
+      const relative = isBest ? 'best' : pct != null ? `${pct > 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%` : '';
+      return `<td${isBest ? ' class="is-best"' : ''}${passesTitle(k, row.info)}>${failedIcon(k)}${esc(fmtCell(v, row.info))}<span class="cm-rel">${relative}</span></td>`;
     }).join('');
-    return `<tr><th scope="row">${esc(name).replace(/_/g, '_<wbr>')}</th>${cells}</tr>`;
+    return `<tr><th scope="row">${sameNames.has(row.name) ? `${nameHTML(row.suite)}: ` : ''}${nameHTML(row.name)}</th>${cells}</tr>`;
   };
 
-  const head = ms.map((m) => `<th scope="col">${machineMark(m.index)}${esc(m.id)}<small>${esc(m.gpu)}</small></th>`).join('');
-  const body = COMPARE_METRICS.map((metric) => {
-    // A value that only projects or only scripted tests have gets rows only for them.
-    const rowNames = (metric.ofBuild ? buildNames : names).filter((name) => ms.some((m) => { const t = projectTest(c.runs[m.id], name); return t && metric.get(t) != null; }));
-    if (!rowNames.length) return '';
-
+  const head = ms.map((m) => `<th scope="col">${machineMark(m.index)}${esc(m.id)}<small>${esc(c.runs[m.id].machine.gpu)}</small></th>`).join('');
+  const body = [steps, ...sortValues([...groups.values()])].filter((group) => group.rows.size).map((group) => {
+    const rows = [...group.rows.values()].sort((a, b) => (a.suite || '').localeCompare(b.suite || ''));
+    const names = rows.map((row) => row.name);
+    const sameNames = new Set(names.filter((name, i) => names.indexOf(name) !== i));
     return `<tbody>
-    <tr class="cm-group"><th colspan="${ms.length + 1}" scope="rowgroup">${metric.title}<span class="count">${metric.hint}</span></th></tr>
-    ${rowNames.map((name) => rowHTMLOf(metric, name)).join('')}</tbody>`;
+    <tr class="cm-group"><th colspan="${ms.length + 1}" scope="rowgroup">${esc(group.title)}<span class="count">${BETTER_TITLE[group.better]?.toLowerCase() ?? ''}</span></th></tr>
+    ${rows.map((row) => rowHTMLOf(row, sameNames)).join('')}</tbody>`;
   }).join('');
+  if (!body) return '<p class="notice">Results of this commit have no values to compare.</p>';
+
   const note = ms.length > 1
     ? 'The best value of each row is green, the other machines show how far they are from it.'
     : 'Only one machine has results for this commit.';
-  return `<p class="projects-note">${note}</p>
+  return `<p class="table-note">${note}</p>
     <div class="compare-wrap"><table class="cmp-metrics">
-      <thead><tr><th scope="col">Project or test</th>${head}</tr></thead>
+      <thead><tr><th scope="col"><span class="sr-only">Case</span></th>${head}</tr></thead>
       ${body}
     </table></div>`;
 }
@@ -1210,85 +1168,53 @@ function compareMetricsHTML(c) {
    Opened commit c is compared with commit other, on the machine of the selected tab.
    Changes go from other to c, whichever of them is newer.
 ============================================================================ */
-// Screenshots of both commits on a machine, by project. In flat the two screenshots of a project follow each other,
-// so arrow keys of the screenshot viewer switch between the commits.
+// Images of both commits on a machine. In flat the two images of a pair follow each other,
+// so arrow keys of the image viewer switch between the commits.
 function againstItems(c, other, m) {
-  const shots = (commit) => (commit.runs[m.id]?.screenshots || []).map((s) => ({ ...s, machine: m.id, sha: commit.sha }));
+  const shots = (commit) => (commit.runs[m.id]?.shots || []).map((s) => ({ ...s, machine: m.id, sha: commit.sha }));
   const otherShots = shots(other), ownShots = shots(c);
-  const scenes = [...new Set([...ownShots, ...otherShots].map((s) => s.scene))];
-  const pairs = scenes.map((scene) => ({
-    scene,
-    other: otherShots.find((s) => s.scene === scene),
-    own: ownShots.find((s) => s.scene === scene),
+  const titles = new Map([...ownShots, ...otherShots].map((s) => [s.key, s.title]));
+  const pairs = [...titles].map(([key, title]) => ({
+    title,
+    other: otherShots.find((s) => s.key === key),
+    own: ownShots.find((s) => s.key === key),
   }));
   return { pairs, flat: pairs.flatMap((p) => [p.other, p.own]).filter(Boolean) };
 }
 
-// Projects and scripted tests have different values, so each kind has its own table.
-function againstMetricsHTML(c, other, m) {
-  return againstKindHTML(c, other, m, 'projects') + againstKindHTML(c, other, m, 'scripted');
-}
+function againstSuiteHTML(own, otherSuite, c, other) {
+  // Values and cases of the opened commit first, then those that only the other commit has.
+  const columns = sortValues([...own.columns, ...otherSuite.columns.filter((info) => !own.columns.some((x) => x.name === info.name))]);
+  const names = [...new Set([...own.cases, ...otherSuite.cases].map((k) => k.name))];
+  const items = names.map((name) => ({ name, own: own.cases.find((k) => k.name === name), other: otherSuite.cases.find((k) => k.name === name) }));
+  const hasChecks = items.some((it) => it.own?.checks?.length || it.other?.checks?.length);
 
-function againstKindHTML(c, other, m, kind) {
-  const run = c.runs[m.id], otherRun = other.runs[m.id];
-  const itemName = kind === 'scripted' ? 'Test' : 'Project';
-  const metrics = COMPARE_METRICS.filter((metric) => !metric.ofBuild && (!metric.kind || metric.kind === kind));
-  // Those of the opened commit first, then those that only the other commit has.
-  const names = [...new Set([...run.tests, ...otherRun.tests].filter((t) => !isBuildTest(t) && isScripted(t) === (kind === 'scripted')).map((t) => t.name))];
-  if (!names.length) return '';
-
-  const items = names.map((name) => ({ name, own: projectTest(run, name), other: projectTest(otherRun, name) }));
-
-  const valueCell = (t, metric, classes) => {
-    const v = t ? metric.get(t) ?? null : null;
-    const failed = t?.status === 'failed'
-      ? `<span class="cm-failed" title="${esc(t.message || 'Failed')}">${statusIcon('failed')}<span class="sr-only">Failed</span></span>` : '';
-    return `<td class="${classes}"${v != null ? rangeTitle(t, metric.passKey, metric.fmtFull) : ''}>${failed}${v != null ? metric.fmt(v) : '–'}</td>`;
+  const valueCell = (k, info, classes) => {
+    const v = numberOf(k, info);
+    return `<td class="${classes}"${passesTitle(k, info)}>${failedIcon(k)}${v != null ? esc(fmtCell(v, info)) : '–'}</td>`;
   };
-  const projectRow = (it) => {
-    // Files of the project differ between the two results, so a change in numbers may come from the project, not from the engine.
-    const changed = it.own?.tree && it.other?.tree && it.own.tree !== it.other.tree
-      ? ' <span class="p-changed" title="Files of this project differ between the two commits">changed</span>' : '';
-    const cells = metrics.map((metric) => {
-      const ownValue = it.own ? metric.get(it.own) ?? null : null;
-      const otherValue = it.other ? metric.get(it.other) ?? null : null;
-      const noisePct = Math.max(runSpreadPct(it.own, metric.passKey), runSpreadPct(it.other, metric.passKey));
-      const change = changeHTML(ownValue, otherValue, other.sha, metric.higherIsBetter, metric.grayBelowPct, noisePct, metric.fmtFull);
-      return `${valueCell(it.other, metric, 'cc-first')}${valueCell(it.own, metric, 'cc-own')}<td class="cc-change">${change || '–'}</td>`;
-    }).join('');
-    return `<tr><th scope="row" class="cc-name">${esc(it.name).replace(/_/g, '_<wbr>')}${changed}</th>${cells}</tr>`;
+  const checksCell = (k, classes) => {
+    const passed = k?.checks?.filter((check) => check.status === 'passed').length;
+    return `<td class="${classes}">${failedIcon(k)}${k?.checks?.length ? `${passed} of ${k.checks.length}` : '–'}</td>`;
   };
-
-  // Project repos of both runs, a repo that both used shows its two commits when they differ.
-  const sources = [...(run.project_sources || [])];
-  for (const s of otherRun.project_sources || []) if (!sources.some((x) => x.repository === s.repository)) sources.push(s);
-  const columnCount = 1 + metrics.length * 3;
-  const body = sourceGroups({ project_sources: sources }, items, (it) => (it.own || it.other).source).map((g) => {
-    let header = '';
-    if (g.source) {
-      const ownCommit = (run.project_sources || []).find((s) => s.repository === g.source.repository)?.commit;
-      const otherCommit = (otherRun.project_sources || []).find((s) => s.repository === g.source.repository)?.commit;
-      const commits = ownCommit && otherCommit && ownCommit !== otherCommit
-        ? `${short(otherCommit)} → ${short(ownCommit)}` : short(ownCommit || otherCommit);
-      header = `<tr class="p-group"><th colspan="${columnCount}" scope="rowgroup">${esc(repoName(g.source.repository))}<span class="sha">${commits}</span>`
-        + `<span class="count">${g.items.length} ${g.items.length === 1 ? 'project' : 'projects'}</span></th></tr>`;
-    }
-    return `<tbody>${header}${g.items.map(projectRow).join('')}</tbody>`;
+  const rows = items.map((it) => {
+    const changed = it.own?.input_id && it.other?.input_id && it.own.input_id !== it.other.input_id
+      ? ' <span class="case-changed" title="Files of this case differ between the two commits">changed</span>' : '';
+    const cells = columns.map((info) => `${valueCell(it.other, info, 'cc-first')}${valueCell(it.own, info, 'cc-own')}<td class="cc-change">${changeHTML(it.own, it.other, other.sha, info) || '–'}</td>`).join('');
+    const checks = hasChecks ? checksCell(it.other, 'cc-first') + checksCell(it.own, 'cc-own') : '';
+    return `<tr><th scope="row" class="cc-name">${nameHTML(it.name)}${changed}</th>${cells}${checks}</tr>`;
   }).join('');
 
-  const passCount = Math.max(0, ...items.flatMap((it) => [it.own, it.other]).map((t) => t?.passes?.length || 0));
-  const note = `Change is from <span class="sha">${short(other.sha)}</span> to <span class="sha">${short(c.sha)}</span> on ${esc(m.id)}.`
-    + (passCount > 1 ? ` Values are averages of ${passCount} runs, hover a value to see the range.`
-      + ' A change smaller than the spread of the runs is <span class="is-noisy">not colored</span>.' : '');
-  const groupHead = metrics.map((metric) => `<th colspan="3" scope="colgroup" class="cc-first">${metric.title}<span class="count">${metric.hint}</span></th>`).join('');
-  const columnHead = metrics.map(() => `<th scope="col" class="cc-first"><span class="sha">${short(other.sha)}</span></th>`
-    + `<th scope="col" class="cc-own"><span class="sha">${short(c.sha)}</span></th><th scope="col">Change</th>`).join('');
-  return `<h3 class="against-kind">${itemName}s <span class="count">${items.length}</span></h3>
-    <p class="projects-note">${note}</p>
-    <div class="projects-wrap"><table class="cmp-commits">
-      <thead><tr><th rowspan="2" scope="col" class="cc-name">${itemName}</th>${groupHead}</tr><tr>${columnHead}</tr></thead>
-      ${body}
-    </table></div>`;
+  const shas = `<th scope="col" class="cc-first"><span class="sha">${short(other.sha)}</span></th><th scope="col" class="cc-own"><span class="sha">${short(c.sha)}</span></th>`;
+  const groupHead = columns.map((info) => `<th colspan="3" scope="colgroup" class="cc-first">${esc(info.title)}<span class="count">${BETTER_TITLE[info.better]?.toLowerCase() ?? ''}</span></th>`).join('')
+    + (hasChecks ? '<th colspan="2" scope="colgroup" class="cc-first">Checks</th>' : '');
+  const columnHead = columns.map(() => `${shas}<th scope="col">Change</th>`).join('') + (hasChecks ? shas : '');
+  const status = columns.length || hasChecks ? '' : '<p class="notice">This suite has no values and checks to compare.</p>';
+  return `<section class="suite"><h3 class="suite-title">${esc(own.name)}<span class="count">${plural(items.length, 'case')}</span></h3>
+    ${status || `<div class="table-wrap"><table class="cmp-commits">
+      <thead><tr><th rowspan="2" scope="col" class="cc-name"><span class="sr-only">Case</span></th>${groupHead}</tr><tr>${columnHead}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`}</section>`;
 }
 
 function againstShotsHTML(c, other, m) {
@@ -1298,34 +1224,46 @@ function againstShotsHTML(c, other, m) {
   const key = `${c.sha}|${m.id}|${other.sha}`;
   const side = (s, sha) => {
     const label = `<span class="sha">${short(sha)}</span>`;
-    return s ? shotFigure(s, key, flat.indexOf(s), m, false, label)
-      : `<figure class="shot"><div class="shot-pending">Not captured</div><figcaption>${label}</figcaption></figure>`;
+    return s ? shotFigure(s, key, flat.indexOf(s), m, label)
+      : `<figure class="shot"><div class="shot-missing">Not captured</div><figcaption>${label}</figcaption></figure>`;
   };
-  return `<h3 class="against-shots">Screenshots <span class="count">${pairs.length}</span></h3>
-    <p class="projects-note">Open a screenshot and use the arrow keys to switch between the two commits.</p>
-    <div class="pairs">${pairs.map((p) => `<div class="pair"><h4>${esc(p.scene)}</h4>
+  return `<h3 class="against-shots">Images <span class="count">${pairs.length}</span></h3>
+    <p class="table-note">Open an image and use the arrow keys to switch between the two commits.</p>
+    <div class="pairs">${pairs.map((p) => `<div class="pair"><h4>${esc(p.title)}</h4>
       <div class="pair-shots">${side(p.other, other.sha)}${side(p.own, c.sha)}</div></div>`).join('')}</div>`;
+}
+
+// Other repos that the results depend on, only those that differ between the commits.
+function relatedChangesHTML(run, otherRun) {
+  const commitsOf = (r) => new Map(r.suites.flatMap((s) => (s.related_commits || []).map((x) => [x.name, x.commit])));
+  const own = commitsOf(run), previous = commitsOf(otherRun);
+  const changes = [...own].filter(([name, commit]) => previous.has(name) && previous.get(name) !== commit)
+    .map(([name, commit]) => `${esc(name)} <span class="sha">${short(previous.get(name))}</span> → <span class="sha">${short(commit)}</span>`);
+  return changes.length ? ` Also different: ${changes.join(', ')}.` : '';
 }
 
 function againstHTML(c, other, m) {
   const run = c.runs[m.id], otherRun = other.runs[m.id];
-  const engines = run?.engine_commit && otherRun?.engine_commit
-    ? ` Engine is at <span class="sha">${short(otherRun.engine_commit)}</span> in <span class="sha">${short(other.sha)}</span>`
-      + ` and at <span class="sha">${short(run.engine_commit)}</span> in <span class="sha">${short(c.sha)}</span>.`
-    : '';
   const intro = `<p class="against-line">Compared with ${shaLink(other.sha)} ${esc(other.message)}
-    <span class="against-when">${esc(other.author)}, ${ago(other.date)}.</span>${engines}</p>`;
-  if (!hasProjectResults(run) || !hasProjectResults(otherRun)) {
-    const missing = hasProjectResults(run) ? other : c;
-    const both = visibleMachines().filter((x) => hasProjectResults(c.runs[x.id]) && hasProjectResults(other.runs[x.id])).map((x) => x.id);
-    return `${intro}<p class="notice"><span class="sha">${short(missing.sha)}</span> has no results of projects or tests on ${esc(m.id)}.
+    <span class="against-when">${esc([other.author, ago(other.date)].filter(Boolean).join(', '))}.</span>${run && otherRun ? relatedChangesHTML(run, otherRun) : ''}</p>`;
+  if (!run || !otherRun) {
+    const both = visibleMachines().filter((x) => c.runs[x.id] && other.runs[x.id]).map((x) => x.id);
+    return `${intro}<p class="notice"><span class="sha">${short((run ? other : c).sha)}</span> has no results on ${esc(m.id)}.
       <span class="sub">${both.length ? `Both commits have results on ${esc(joinList(both))}.` : 'No machine has results for both commits.'}</span></p>`;
   }
-  return intro + againstMetricsHTML(c, other, m) + againstShotsHTML(c, other, m);
+
+  const inBoth = run.suites.filter((s) => otherRun.suites.some((x) => x.name === s.name));
+  const onlyIn = (a, b, sha) => {
+    const names = a.suites.filter((s) => !b.suites.some((x) => x.name === s.name)).map((s) => s.name);
+    return names.length ? ` Only <span class="sha">${short(sha)}</span> has ${esc(joinList(names))}.` : '';
+  };
+  const note = `<p class="table-note">Change is from <span class="sha">${short(other.sha)}</span> to <span class="sha">${short(c.sha)}</span> on ${esc(m.id)}, hover a value to see its passes.
+    A change smaller than the spread of the passes is <span class="is-noisy">not colored</span>.${onlyIn(run, otherRun, c.sha)}${onlyIn(otherRun, run, other.sha)}</p>`;
+  return intro + note + inBoth.map((s) => againstSuiteHTML(s, otherRun.suites.find((x) => x.name === s.name), c, other)).join('') + againstShotsHTML(c, other, m);
 }
 
 /* ============================================================================
-   Lightbox
+   Image viewer
 ============================================================================ */
 const lb = { items: [], i: 0 };
 function itemsFor(key) {
@@ -1333,26 +1271,24 @@ function itemsFor(key) {
   const c = DATA.commits.find((x) => x.sha === sha);
   if (otherSha) return againstItems(c, DATA.commits.find((x) => x.sha === otherSha), DATA.machines.find((m) => m.id === mid)).flat;
   if (mid === 'compare') return compareItems(c).flat;
-  return c.runs[mid].screenshots.map((s) => ({ ...s, machine: mid, sha }));
+  return c.runs[mid].shots.map((s) => ({ ...s, machine: mid, sha }));
 }
 function showLightboxItem() {
   const it = lb.items[lb.i];
   const img = $('#lb-img');
   img.src = it.file;
-  img.alt = `${it.scene} on ${it.machine}`;
-  $('#lb-caption').textContent = `${it.scene}, ${it.machine}`;
+  img.alt = `${it.title} on ${it.machine}`;
+  $('#lb-caption').textContent = `${it.title}, ${it.machine}`;
   $('#lb-count').textContent = `${lb.i + 1} of ${lb.items.length}`;
   const failed = it.status === 'failed';
-  const reference = it.diff_against ? `commit <span class="sha">${short(it.diff_against)}</span>` : 'the reference image';
-  $('#lb-detail').innerHTML = `Commit <span class="sha">${short(it.sha)}</span>. `
-    + (it.diff_pct != null ? `<span class="${failed ? 'bad' : ''}">${it.diff_pct.toFixed(2)}% of pixels different from ${reference}${failed ? ', failed' : ''}.</span>` : '')
-    + (it.size ? `<span class="bad">Screenshot is ${esc(it.size)}, the reference image is ${esc(it.reference_size)}, they were not compared, failed.</span>` : '')
-    + (it.reference_created ? 'This screenshot became the reference image of the project.' : '')
+  $('#lb-detail').innerHTML = `${esc(it.case.suite)}, commit <span class="sha">${short(it.sha)}</span>. `
+    + (it.diff_pct != null ? `<span class="${failed ? 'bad' : ''}">${it.diff_pct.toFixed(2)}% of pixels different from the reference image${it.max_diff_pct != null ? `, the limit is ${it.max_diff_pct}%` : ''}${failed ? ', failed' : ''}.</span>` : '')
+    + (it.message ? ` <span class="${failed ? 'bad' : ''}">${esc(it.message)}</span>` : '')
+    + (it.new_reference ? ' This image became the reference image.' : '')
     + (it.difference ? ` <a href="${esc(it.difference)}" target="_blank" rel="noopener">Show changed pixels</a>.` : '')
     + (it.reference ? ` <a href="${esc(it.reference)}" target="_blank" rel="noopener">Open reference</a>.` : '')
-    + ' Use the arrow keys to move between screenshots.';
-  const multi = lb.items.length > 1;
-  document.querySelectorAll('.lb-nav').forEach((b) => { b.disabled = !multi; });
+    + (lb.items.length > 1 ? ' Use the arrow keys to move between images.' : '');
+  document.querySelectorAll('.lb-nav').forEach((b) => { b.disabled = lb.items.length < 2; });
 }
 function openLightbox(key, i) {
   lb.items = itemsFor(key);
@@ -1382,14 +1318,20 @@ function openCommit(sha) {
 }
 
 function bindEvents() {
-  // Rows are rendered again after most clicks, so what was opened by hand is kept. A toggle event does not bubble, it is caught on its way down.
+  // A toggle event does not bubble, it is caught on its way down.
   $('#rows').addEventListener('toggle', (e) => {
-    if (e.target.dataset?.test) state.testOpen[e.target.dataset.test] = e.target.open;
+    if (e.target.dataset?.file) openFile(e.target);
   }, true);
 
   $('#rows').addEventListener('click', (e) => {
     const shot = e.target.closest('[data-shots]');
     if (shot) { openLightbox(shot.dataset.shots, +shot.dataset.i); return; }
+    // A click anywhere in the row of a case opens it.
+    const toggle = e.target.closest('tr.case-row')?.querySelector('[data-case]');
+    if (toggle) {
+      state.caseOpen[toggle.dataset.case] = toggle.getAttribute('aria-expanded') !== 'true';
+      renderRows(`[data-case="${CSS.escape(toggle.dataset.case)}"]`); return;
+    }
     const tab = e.target.closest('[data-tab]');
     if (tab) {
       const [sha, mid] = tab.dataset.tab.split('|');
@@ -1433,7 +1375,7 @@ function bindEvents() {
       // Selected machine may have no results for one of the commits, then the first machine that has both is selected.
       const c = DATA.commits.find((x) => x.sha === sha);
       const other = DATA.commits.find((x) => x.sha === pick.value);
-      const hasBoth = (m) => hasProjectResults(c.runs[m.id]) && hasProjectResults(other.runs[m.id]);
+      const hasBoth = (m) => c.runs[m.id] && other.runs[m.id];
       const active = DATA.machines.find((m) => m.id === activeTab(c));
       if (!hasBoth(active)) state.tab[sha] = (visibleMachines().find(hasBoth) || active).id;
     } else {
@@ -1449,13 +1391,13 @@ function bindEvents() {
     renderFilters(); renderRows();
   });
   $('#search').addEventListener('input', (e) => { state.query = e.target.value; renderRows(); });
-  $('#metric-switch').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-metric]');
+  $('#value-switch').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-value]');
     if (!b) return;
-    state.metric = b.dataset.metric;
-    renderMetricSwitch(); renderChart();
+    state.chartValue = b.dataset.value;
+    renderChartControls(); renderChart();
   });
-  $('#project-select').addEventListener('change', (e) => { state.project = e.target.value; renderMetricSwitch(); renderChart(); });
+  $('#case-select').addEventListener('change', (e) => { state.chartCase = e.target.value; renderChartControls(); renderChart(); });
   $('#legend').addEventListener('click', (e) => {
     const b = e.target.closest('[data-machine]');
     if (!b || b.disabled) return;
@@ -1514,23 +1456,25 @@ function bindEvents() {
    Start
 ============================================================================ */
 (async function start() {
-  renderViewSwitch();
+  // Page address ?app=<folder in results/> opens that application, any other address opens the first one.
+  const requested = new URLSearchParams(window.location.search).get('app');
   try {
-    DATA = prepare(await loadData());
+    const { applications } = await fetchJson('results/index.json');
+    const application = applications.find((a) => a.folder === requested) || applications[0];
+    if (!application) { $('#summary').textContent = 'There are no results yet.'; return; }
+
+    renderApplicationSwitch(applications, application);
+    DATA = { ...prepare(await loadData(application.folder)), folder: application.folder };
   } catch (err) {
     $('#summary').textContent = `Results could not be loaded. ${err.message}`;
     return;
   }
-  if (CONFIG.source === 'sample' && DATA.generated_at) {
-    const t = new Date(DATA.generated_at);
-    refNow = () => t; // keep the sample's "2 hours ago" text stable whenever you open it
-  }
-  state.project = DATA.projects[0] ?? null;
-  const firstFinished = DATA.commits.find((c) => visibleRuns(c).some(isFinished));
-  if (firstFinished) state.open.add(firstFinished.sha);
+  selectDefaultChart();
+  const newest = DATA.commits.find((c) => visibleRuns(c).length);
+  if (newest) state.open.add(newest.sha);
 
   renderHeader();
-  renderMetricSwitch();
+  renderChartControls();
   renderLegend();
   renderMatrixHead();
   renderFilters();
