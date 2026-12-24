@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T20:41:14Z",
+ "generated_at": "2026-12-24T21:04:49Z",
  "application": {
   "name": "HabiCAT3D",
   "repository": "Azzinoth/HabiCAT3D"
@@ -54,7 +54,8 @@
     {
      "name": "HabiCAT3D_Tests",
      "repository": "Azzinoth/HabiCAT3D_Tests",
-     "commit": "c097df1e5f77dee4b548a928d75d0905ef320178"
+     "commit": "c097df1e5f77dee4b548a928d75d0905ef320178",
+     "of_suite": true
     },
     {
      "name": "FocalEngine",
@@ -2195,7 +2196,8 @@
     {
      "name": "HabiCAT3D_Tests",
      "repository": "Azzinoth/HabiCAT3D_Tests",
-     "commit": "c097df1e5f77dee4b548a928d75d0905ef320178"
+     "commit": "c097df1e5f77dee4b548a928d75d0905ef320178",
+     "of_suite": true
     },
     {
      "name": "FocalEngine",

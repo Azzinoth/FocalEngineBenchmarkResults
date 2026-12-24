@@ -25,7 +25,8 @@
   {
    "name": "HabiCAT3D_Tests",
    "repository": "Azzinoth/HabiCAT3D_Tests",
-   "commit": "c097df1e5f77dee4b548a928d75d0905ef320178"
+   "commit": "c097df1e5f77dee4b548a928d75d0905ef320178",
+   "of_suite": true
   },
   {
    "name": "FocalEngine",

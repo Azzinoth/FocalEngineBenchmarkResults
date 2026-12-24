@@ -871,6 +871,7 @@ const columnTitle = (info) => esc([info.about || info.title, BETTER_TITLE[info.b
 
 const relatedHTML = (related) => `${esc(related.name)} at <span class="sha"${related.repository ? ` title="${esc(related.repository)}"` : ''}>${short(related.commit)}</span>`;
 const sameRelated = (a, b) => a.name === b.name && a.commit === b.commit;
+const isOfSuite = (suite, related) => related.of_suite || related.name === suite.name;
 
 function checksHTML(k) {
   if (!k.checks?.length) return '';
@@ -1006,7 +1007,7 @@ function suiteHTML(suite, run, runKey, machine, shared) {
   const passed = suite.cases.filter((k) => k.status === 'passed').length;
   const failed = suite.cases.length - passed;
   const count = suite.cases.length ? `${passed} of ${suite.cases.length} passed${failed ? `, ${failed} failed` : ''}` : 'did not run';
-  // Commits that every suite of the run has are written once above the suites.
+  // Commits that every suite of the run has are written once above the suites, except the one that cases of the suite come from.
   const related = (suite.related_commits || []).filter((x) => !shared.some((y) => sameRelated(x, y)))
     .map((x) => (x.name === suite.name ? `<span class="sha" title="${esc(x.repository)}">${short(x.commit)}</span>` : relatedHTML(x))).join(', ');
   const heading = `<h3 class="suite-title">${esc(suite.name)}${related ? `<span class="suite-related">${related}</span>` : ''}<span class="count">${count}</span></h3>`;
@@ -1057,7 +1058,7 @@ function machineHTML(c, m) {
   if (!run) return `${specHTML}<p class="notice">This commit was not run on ${esc(m.id)}.</p>`;
 
   const link = run.run_url ? ` <a href="${esc(run.run_url)}" target="_blank" rel="noopener">Open run on GitHub</a>` : '';
-  const shared = (run.suites[0].related_commits || []).filter((x) => run.suites.every((s) => s.related_commits?.some((y) => sameRelated(x, y))));
+  const shared = (run.suites[0].related_commits || []).filter((x) => run.suites.every((s) => !isOfSuite(s, x) && s.related_commits?.some((y) => sameRelated(x, y))));
   const key = `${c.sha}|${m.id}`;
   return `${specHTML}
     <p class="run-line">Started ${fmtDate(run.started)}${run.duration_sec != null ? `, took ${fmtDur(run.duration_sec)}` : ''}.${shared.length ? ` With ${shared.map(relatedHTML).join(', ')}.` : ''}${link}</p>
