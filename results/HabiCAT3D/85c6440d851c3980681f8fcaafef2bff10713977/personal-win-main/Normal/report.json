@@ -1,0 +1,2141 @@
+{
+ "format": 1,
+ "application": {
+  "name": "HabiCAT3D",
+  "repository": "Azzinoth/HabiCAT3D"
+ },
+ "commit": "85c6440d851c3980681f8fcaafef2bff10713977",
+ "machine": {
+  "name": "personal-win-main",
+  "os": "Windows 11 Home 10.0.26200",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "ram_gb": 63
+ },
+ "suite": "Normal",
+ "started": "2026-12-25T00:18:05Z",
+ "finished": "2026-12-25T00:22:50Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 67834
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "HabiCAT3D_Tests",
+   "repository": "Azzinoth/HabiCAT3D_Tests",
+   "commit": "4400a9f83e49290d129b060711c34737106122eb",
+   "of_suite": true
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "aaa849c686907a56a00d53c093ef48ec73469b20"
+  }
+ ],
+ "value_info": {
+  "time_ms": {
+   "noise_pct": 15
+  },
+  "load_ms": {
+   "noise_pct": 10
+  },
+  "memory_peak_mb": {
+   "place": "table"
+  },
+  "rug_file_mb": {
+   "title": "RUG file",
+   "unit": "mb",
+   "better": "lower"
+  },
+  "layer_height_ms": {
+   "title": "Height",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_triangle_edge_ms": {
+   "title": "Triangle edge",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_triangle_edge_min_length_ms": {
+   "title": "Triangle edge, min length",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_triangle_edge_mean_length_ms": {
+   "title": "Triangle edge, mean length",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_triangle_count_ms": {
+   "title": "Triangle count",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_average_jitter_quality_1_ms": {
+   "title": "Rugosity, average, jitter quality 1",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_average_jitter_quality_25_ms": {
+   "title": "Rugosity, average, jitter quality 25",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_average_ms": {
+   "title": "Rugosity, average",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_quality_1_ms": {
+   "title": "Rugosity, min, quality 1",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_quality_33_ms": {
+   "title": "Rugosity, min, quality 33",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_ms": {
+   "title": "Rugosity, min",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_least_squares_ms": {
+   "title": "Rugosity, least squares",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_1_ms": {
+   "title": "Vector dispersion, relative resolution 0.1",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_ms": {
+   "title": "Vector dispersion",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_8_ms": {
+   "title": "Vector dispersion, relative resolution 0.8",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_relative_resolution_0_65_ms": {
+   "title": "Fractal dimension, relative resolution 0.65",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_whole_model_ms": {
+   "title": "Fractal dimension, whole model",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_average_jitter_quality_7_ms": {
+   "title": "Rugosity, average, jitter quality 7",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_average_jitter_quality_37_ms": {
+   "title": "Rugosity, average, jitter quality 37",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_quality_9_ms": {
+   "title": "Rugosity, min, quality 9",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_quality_51_ms": {
+   "title": "Rugosity, min, quality 51",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_15_ms": {
+   "title": "Vector dispersion, relative resolution 0.15",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_7_ms": {
+   "title": "Vector dispersion, relative resolution 0.7",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_relative_resolution_0_75_ms": {
+   "title": "Fractal dimension, relative resolution 0.75",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_average_jitter_quality_13_ms": {
+   "title": "Rugosity, average, jitter quality 13",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_average_jitter_quality_73_ms": {
+   "title": "Rugosity, average, jitter quality 73",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_quality_19_ms": {
+   "title": "Rugosity, min, quality 19",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_quality_73_ms": {
+   "title": "Rugosity, min, quality 73",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_2_ms": {
+   "title": "Vector dispersion, relative resolution 0.2",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_6_ms": {
+   "title": "Vector dispersion, relative resolution 0.6",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_relative_resolution_0_55_ms": {
+   "title": "Fractal dimension, relative resolution 0.55",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_rugosity_min_quality_129_ms": {
+   "title": "Rugosity, min, quality 129",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_0_ms": {
+   "title": "Vector dispersion, relative resolution 0.0",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_1_0_ms": {
+   "title": "Vector dispersion, relative resolution 1.0",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_relative_resolution_0_80_ms": {
+   "title": "Fractal dimension, relative resolution 0.80",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_05_ms": {
+   "title": "Vector dispersion, relative resolution 0.05",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_vector_dispersion_relative_resolution_0_95_ms": {
+   "title": "Vector dispersion, relative resolution 0.95",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_relative_resolution_0_82_ms": {
+   "title": "Fractal dimension, relative resolution 0.82",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  }
+ },
+ "cases": [
+  {
+   "name": "staghornOriginal",
+   "status": "passed",
+   "note": "Load time is under 200 ms, too short to measure.",
+   "values": {
+    "time_ms": 12519,
+    "cpu_load_before_pct": 1.9,
+    "memory_peak_mb": 101.2,
+    "rug_file_mb": 8.041,
+    "layer_triangle_count_ms": 1251,
+    "layer_rugosity_average_jitter_quality_25_ms": 536,
+    "layer_rugosity_average_ms": 1123,
+    "layer_rugosity_min_quality_1_ms": 1125,
+    "layer_rugosity_min_quality_33_ms": 1204,
+    "layer_rugosity_min_ms": 1436,
+    "layer_rugosity_least_squares_ms": 1090,
+    "layer_vector_dispersion_relative_resolution_0_1_ms": 693,
+    "layer_vector_dispersion_ms": 1091,
+    "layer_vector_dispersion_relative_resolution_0_8_ms": 378,
+    "layer_fractal_dimension_relative_resolution_0_65_ms": 1074
+   },
+   "checks": [
+    {
+     "name": "Height: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Height: mean",
+     "status": "passed",
+     "expected": "2.611966 ± 0.001",
+     "actual": 2.611966
+    },
+    {
+     "name": "Height: max",
+     "status": "passed",
+     "expected": "4.009814 ± 0.001",
+     "actual": 4.009814
+    },
+    {
+     "name": "Area: min",
+     "status": "passed",
+     "expected": "0.000004 ± 0.001",
+     "actual": 4e-06
+    },
+    {
+     "name": "Area: mean",
+     "status": "passed",
+     "expected": "0.003049 ± 0.0001",
+     "actual": 0.003049
+    },
+    {
+     "name": "Area: max",
+     "status": "passed",
+     "expected": "0.142628 ± 0.001",
+     "actual": 0.142628
+    },
+    {
+     "name": "Triangle edge: min",
+     "status": "passed",
+     "expected": "0.011738 ± 0.0001",
+     "actual": 0.011738
+    },
+    {
+     "name": "Triangle edge: mean",
+     "status": "passed",
+     "expected": "0.098214 ± 0.0001",
+     "actual": 0.098214
+    },
+    {
+     "name": "Triangle edge: max",
+     "status": "passed",
+     "expected": "0.881651 ± 0.001",
+     "actual": 0.881651
+    },
+    {
+     "name": "Triangle edge, min length: min",
+     "status": "passed",
+     "expected": "0.000332 ± 0.001",
+     "actual": 0.000332
+    },
+    {
+     "name": "Triangle edge, min length: mean",
+     "status": "passed",
+     "expected": "0.058015 ± 0.0001",
+     "actual": 0.058015
+    },
+    {
+     "name": "Triangle edge, min length: max",
+     "status": "passed",
+     "expected": "0.539827 ± 0.001",
+     "actual": 0.539827
+    },
+    {
+     "name": "Triangle edge, mean length: min",
+     "status": "passed",
+     "expected": "0.009831 ± 0.001",
+     "actual": 0.009831
+    },
+    {
+     "name": "Triangle edge, mean length: mean",
+     "status": "passed",
+     "expected": "0.078864 ± 0.0001",
+     "actual": 0.078864
+    },
+    {
+     "name": "Triangle edge, mean length: max",
+     "status": "passed",
+     "expected": "0.674815 ± 0.001",
+     "actual": 0.674815
+    },
+    {
+     "name": "Triangle count: min",
+     "status": "passed",
+     "expected": "1.939161 ± 0.001",
+     "actual": 1.939161
+    },
+    {
+     "name": "Triangle count: mean",
+     "status": "passed",
+     "expected": "20.660265 ± 0.0001",
+     "actual": 20.660265
+    },
+    {
+     "name": "Triangle count: max",
+     "status": "passed",
+     "expected": "74.104546 ± 0.001",
+     "actual": 74.104546
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: min",
+     "status": "passed",
+     "expected": "1.004808 ± 0.001",
+     "actual": 1.004808
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: mean",
+     "status": "passed",
+     "expected": "1.832935 ± 0.001",
+     "actual": 1.832935
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: max",
+     "status": "passed",
+     "expected": "8.467854 ± 0.001",
+     "actual": 8.467854
+    },
+    {
+     "name": "Rugosity, average, jitter quality 25: min",
+     "status": "passed",
+     "expected": "1.004997 ± 0.001",
+     "actual": 1.004997
+    },
+    {
+     "name": "Rugosity, average, jitter quality 25: mean",
+     "status": "passed",
+     "expected": "1.849341 ± 0.001",
+     "actual": 1.849341
+    },
+    {
+     "name": "Rugosity, average, jitter quality 25: max",
+     "status": "passed",
+     "expected": "6.04386 ± 0.001",
+     "actual": 6.04386
+    },
+    {
+     "name": "Rugosity, average: min",
+     "status": "passed",
+     "expected": "1.005039 ± 0.001",
+     "actual": 1.005039
+    },
+    {
+     "name": "Rugosity, average: mean",
+     "status": "passed",
+     "expected": "1.852503 ± 0.001",
+     "actual": 1.852503
+    },
+    {
+     "name": "Rugosity, average: max",
+     "status": "passed",
+     "expected": "5.602652 ± 0.001",
+     "actual": 5.602652
+    },
+    {
+     "name": "Rugosity, min, quality 1: min",
+     "status": "passed",
+     "expected": "1.005039 ± 0.001",
+     "actual": 1.005039
+    },
+    {
+     "name": "Rugosity, min, quality 1: mean",
+     "status": "passed",
+     "expected": "1.852503 ± 0.001",
+     "actual": 1.852503
+    },
+    {
+     "name": "Rugosity, min, quality 1: max",
+     "status": "passed",
+     "expected": "5.602652 ± 0.001",
+     "actual": 5.602652
+    },
+    {
+     "name": "Rugosity, min, quality 33: min",
+     "status": "passed",
+     "expected": "1.004858 ± 0.001",
+     "actual": 1.004858
+    },
+    {
+     "name": "Rugosity, min, quality 33: mean",
+     "status": "passed",
+     "expected": "1.317109 ± 0.001",
+     "actual": 1.317109
+    },
+    {
+     "name": "Rugosity, min, quality 33: max",
+     "status": "passed",
+     "expected": "2.475098 ± 0.001",
+     "actual": 2.475098
+    },
+    {
+     "name": "Rugosity, min: min",
+     "status": "passed",
+     "expected": "1.005039 ± 0.001",
+     "actual": 1.005039
+    },
+    {
+     "name": "Rugosity, min: mean",
+     "status": "passed",
+     "expected": "1.296082 ± 0.001",
+     "actual": 1.296082
+    },
+    {
+     "name": "Rugosity, min: max",
+     "status": "passed",
+     "expected": "2.356764 ± 0.001",
+     "actual": 2.356764
+    },
+    {
+     "name": "Rugosity, least squares: min",
+     "status": "passed",
+     "expected": "1.004348 ± 0.001",
+     "actual": 1.004348
+    },
+    {
+     "name": "Rugosity, least squares: mean",
+     "status": "passed",
+     "expected": "1.819655 ± 0.001",
+     "actual": 1.819655
+    },
+    {
+     "name": "Rugosity, least squares: max",
+     "status": "passed",
+     "expected": "9.439896 ± 0.001",
+     "actual": 9.439896
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: min",
+     "status": "passed",
+     "expected": "0.00039 ± 0.001",
+     "actual": 0.00039
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: mean",
+     "status": "passed",
+     "expected": "0.661041 ± 0.001",
+     "actual": 0.661041
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: max",
+     "status": "passed",
+     "expected": "9.7976 ± 0.001",
+     "actual": 9.7976
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.1: min",
+     "status": "passed",
+     "expected": "0.116681 ± 0.001",
+     "actual": 0.116681
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.1: mean",
+     "status": "passed",
+     "expected": "0.654501 ± 0.001",
+     "actual": 0.654501
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.1: max",
+     "status": "passed",
+     "expected": "0.986809 ± 0.001",
+     "actual": 0.986809
+    },
+    {
+     "name": "Vector dispersion: min",
+     "status": "passed",
+     "expected": "0.045076 ± 0.001",
+     "actual": 0.045076
+    },
+    {
+     "name": "Vector dispersion: mean",
+     "status": "passed",
+     "expected": "0.467446 ± 0.001",
+     "actual": 0.467446
+    },
+    {
+     "name": "Vector dispersion: max",
+     "status": "passed",
+     "expected": "0.975791 ± 0.001",
+     "actual": 0.975791
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.8: min",
+     "status": "passed",
+     "expected": "0.436894 ± 0.001",
+     "actual": 0.436894
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.8: mean",
+     "status": "passed",
+     "expected": "0.826789 ± 0.001",
+     "actual": 0.826789
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.8: max",
+     "status": "passed",
+     "expected": "0.979082 ± 0.001",
+     "actual": 0.979082
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.65: min",
+     "status": "passed",
+     "expected": "2.002888 ± 0.001",
+     "actual": 2.002888
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.65: mean",
+     "status": "passed",
+     "expected": "2.149151 ± 0.001",
+     "actual": 2.149151
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.65: max",
+     "status": "passed",
+     "expected": "2.26632 ± 0.001",
+     "actual": 2.26632
+    },
+    {
+     "name": "Fractal dimension, whole model: mean",
+     "status": "passed",
+     "expected": "2.190481 ± 0.001",
+     "actual": 2.190481
+    },
+    {
+     "name": "Compare, layers 6 and 7: mean",
+     "status": "passed",
+     "expected": "-0.115072 ± 0.001",
+     "actual": -0.115072
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "staghornOriginal.log"
+    }
+   ],
+   "input_id": "85b54ed6ec8bedd7294f9c61ae7ce0e3369cf2f9"
+  },
+  {
+   "name": "intertidal",
+   "status": "passed",
+   "note": "Load time is under 200 ms, too short to measure.",
+   "values": {
+    "time_ms": 12770,
+    "cpu_load_before_pct": 2.4,
+    "memory_peak_mb": 240.7,
+    "rug_file_mb": 39.05,
+    "layer_triangle_count_ms": 999,
+    "layer_rugosity_average_jitter_quality_7_ms": 205,
+    "layer_rugosity_average_jitter_quality_37_ms": 727,
+    "layer_rugosity_average_ms": 1044,
+    "layer_rugosity_min_quality_9_ms": 995,
+    "layer_rugosity_min_quality_51_ms": 1120,
+    "layer_rugosity_min_ms": 1314,
+    "layer_rugosity_least_squares_ms": 1184,
+    "layer_vector_dispersion_relative_resolution_0_15_ms": 770,
+    "layer_vector_dispersion_ms": 963,
+    "layer_vector_dispersion_relative_resolution_0_7_ms": 713,
+    "layer_fractal_dimension_relative_resolution_0_75_ms": 1218
+   },
+   "checks": [
+    {
+     "name": "Height: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Height: mean",
+     "status": "passed",
+     "expected": "0.692691 ± 0.001",
+     "actual": 0.692691
+    },
+    {
+     "name": "Height: max",
+     "status": "passed",
+     "expected": "2.158291 ± 0.001",
+     "actual": 2.158291
+    },
+    {
+     "name": "Area: min",
+     "status": "passed",
+     "expected": "0.000139 ± 0.001",
+     "actual": 0.000139
+    },
+    {
+     "name": "Area: mean",
+     "status": "passed",
+     "expected": "0.00426 ± 0.0001",
+     "actual": 0.00426
+    },
+    {
+     "name": "Area: max",
+     "status": "passed",
+     "expected": "0.611939 ± 0.001",
+     "actual": 0.611939
+    },
+    {
+     "name": "Triangle edge: min",
+     "status": "passed",
+     "expected": "0.023617 ± 0.001",
+     "actual": 0.023617
+    },
+    {
+     "name": "Triangle edge: mean",
+     "status": "passed",
+     "expected": "0.130589 ± 0.001",
+     "actual": 0.130589
+    },
+    {
+     "name": "Triangle edge: max",
+     "status": "passed",
+     "expected": "1.471182 ± 0.001",
+     "actual": 1.471182
+    },
+    {
+     "name": "Triangle edge, min length: min",
+     "status": "passed",
+     "expected": "0.016695 ± 0.001",
+     "actual": 0.016695
+    },
+    {
+     "name": "Triangle edge, min length: mean",
+     "status": "passed",
+     "expected": "0.070409 ± 0.001",
+     "actual": 0.070409
+    },
+    {
+     "name": "Triangle edge, min length: max",
+     "status": "passed",
+     "expected": "1.048603 ± 0.001",
+     "actual": 1.048603
+    },
+    {
+     "name": "Triangle edge, mean length: min",
+     "status": "passed",
+     "expected": "0.019005 ± 0.001",
+     "actual": 0.019005
+    },
+    {
+     "name": "Triangle edge, mean length: mean",
+     "status": "passed",
+     "expected": "0.103878 ± 0.001",
+     "actual": 0.103878
+    },
+    {
+     "name": "Triangle edge, mean length: max",
+     "status": "passed",
+     "expected": "1.210626 ± 0.001",
+     "actual": 1.210626
+    },
+    {
+     "name": "Triangle count: min",
+     "status": "passed",
+     "expected": "4.924242 ± 0.001",
+     "actual": 4.924242
+    },
+    {
+     "name": "Triangle count: mean",
+     "status": "passed",
+     "expected": "116.490067 ± 0.001",
+     "actual": 116.490067
+    },
+    {
+     "name": "Triangle count: max",
+     "status": "passed",
+     "expected": "315.227264 ± 0.01",
+     "actual": 315.227264
+    },
+    {
+     "name": "Rugosity, average, jitter quality 7: min",
+     "status": "passed",
+     "expected": "1.000001 ± 0.001",
+     "actual": 1.000001
+    },
+    {
+     "name": "Rugosity, average, jitter quality 7: mean",
+     "status": "passed",
+     "expected": "1.521081 ± 0.001",
+     "actual": 1.521081
+    },
+    {
+     "name": "Rugosity, average, jitter quality 7: max",
+     "status": "passed",
+     "expected": "4.226049 ± 0.001",
+     "actual": 4.226049
+    },
+    {
+     "name": "Rugosity, average, jitter quality 37: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, average, jitter quality 37: mean",
+     "status": "passed",
+     "expected": "1.523741 ± 0.001",
+     "actual": 1.523741
+    },
+    {
+     "name": "Rugosity, average, jitter quality 37: max",
+     "status": "passed",
+     "expected": "4.047504 ± 0.001",
+     "actual": 4.047504
+    },
+    {
+     "name": "Rugosity, average: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, average: mean",
+     "status": "passed",
+     "expected": "1.52414 ± 0.001",
+     "actual": 1.52414
+    },
+    {
+     "name": "Rugosity, average: max",
+     "status": "passed",
+     "expected": "3.98671 ± 0.001",
+     "actual": 3.98671
+    },
+    {
+     "name": "Rugosity, min, quality 9: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, min, quality 9: mean",
+     "status": "passed",
+     "expected": "1.388334 ± 0.001",
+     "actual": 1.388334
+    },
+    {
+     "name": "Rugosity, min, quality 9: max",
+     "status": "passed",
+     "expected": "3.420547 ± 0.001",
+     "actual": 3.420547
+    },
+    {
+     "name": "Rugosity, min, quality 51: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, min, quality 51: mean",
+     "status": "passed",
+     "expected": "1.349936 ± 0.001",
+     "actual": 1.349936
+    },
+    {
+     "name": "Rugosity, min, quality 51: max",
+     "status": "passed",
+     "expected": "2.779124 ± 0.001",
+     "actual": 2.779124
+    },
+    {
+     "name": "Rugosity, min: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, min: mean",
+     "status": "passed",
+     "expected": "1.341053 ± 0.001",
+     "actual": 1.341053
+    },
+    {
+     "name": "Rugosity, min: max",
+     "status": "passed",
+     "expected": "2.66444 ± 0.001",
+     "actual": 2.66444
+    },
+    {
+     "name": "Rugosity, least squares: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, least squares: mean",
+     "status": "passed",
+     "expected": "1.643323 ± 0.001",
+     "actual": 1.643323
+    },
+    {
+     "name": "Rugosity, least squares: max",
+     "status": "passed",
+     "expected": "9.901024 ± 0.001",
+     "actual": 9.901024
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: mean",
+     "status": "passed",
+     "expected": "0.419523 ± 0.001",
+     "actual": 0.419523
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: max",
+     "status": "passed",
+     "expected": "10.467085 ± 0.001",
+     "actual": 10.467085
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.15: min",
+     "status": "passed",
+     "expected": "0.002773 ± 0.001",
+     "actual": 0.002773
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.15: mean",
+     "status": "passed",
+     "expected": "0.50913 ± 0.001",
+     "actual": 0.50913
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.15: max",
+     "status": "passed",
+     "expected": "0.859915 ± 0.001",
+     "actual": 0.859915
+    },
+    {
+     "name": "Vector dispersion: min",
+     "status": "passed",
+     "expected": "0.000637 ± 0.001",
+     "actual": 0.000637
+    },
+    {
+     "name": "Vector dispersion: mean",
+     "status": "passed",
+     "expected": "0.446415 ± 0.001",
+     "actual": 0.446415
+    },
+    {
+     "name": "Vector dispersion: max",
+     "status": "passed",
+     "expected": "0.936235 ± 0.001",
+     "actual": 0.936235
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.7: min",
+     "status": "passed",
+     "expected": "0.202975 ± 0.001",
+     "actual": 0.202975
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.7: mean",
+     "status": "passed",
+     "expected": "0.532208 ± 0.001",
+     "actual": 0.532208
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.7: max",
+     "status": "passed",
+     "expected": "0.723678 ± 0.001",
+     "actual": 0.723678
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.75: min",
+     "status": "passed",
+     "expected": "2.006414 ± 0.001",
+     "actual": 2.006414
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.75: mean",
+     "status": "passed",
+     "expected": "2.137572 ± 0.001",
+     "actual": 2.137572
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.75: max",
+     "status": "passed",
+     "expected": "2.204967 ± 0.001",
+     "actual": 2.204967
+    },
+    {
+     "name": "Fractal dimension, whole model: mean",
+     "status": "passed",
+     "expected": "2 ± 0.01",
+     "actual": 2
+    },
+    {
+     "name": "Compare, layers 6 and 7: mean",
+     "status": "passed",
+     "expected": "-0.037075 ± 0.001",
+     "actual": -0.037075
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "intertidal.log"
+    }
+   ],
+   "input_id": "9414a4a2d5ccdd52a9e81c7bc26e22423c44ca40"
+  },
+  {
+   "name": "S4",
+   "status": "passed",
+   "values": {
+    "time_ms": 51272,
+    "load_ms": 1350,
+    "cpu_load_before_pct": 3.1,
+    "memory_peak_mb": 1326.4,
+    "rug_file_mb": 293.114,
+    "layer_triangle_count_ms": 3069,
+    "layer_rugosity_average_jitter_quality_13_ms": 1092,
+    "layer_rugosity_average_jitter_quality_73_ms": 5080,
+    "layer_rugosity_average_ms": 3938,
+    "layer_rugosity_min_quality_19_ms": 3882,
+    "layer_rugosity_min_quality_73_ms": 4526,
+    "layer_rugosity_min_ms": 4839,
+    "layer_rugosity_least_squares_ms": 4641,
+    "layer_vector_dispersion_relative_resolution_0_2_ms": 3641,
+    "layer_vector_dispersion_ms": 3463,
+    "layer_vector_dispersion_relative_resolution_0_6_ms": 3210,
+    "layer_fractal_dimension_relative_resolution_0_55_ms": 6075,
+    "layer_fractal_dimension_whole_model_ms": 900
+   },
+   "checks": [
+    {
+     "name": "Height: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Height: mean",
+     "status": "passed",
+     "expected": "3.037587 ± 0.001",
+     "actual": 3.037587
+    },
+    {
+     "name": "Height: max",
+     "status": "passed",
+     "expected": "5.119294 ± 0.001",
+     "actual": 5.119294
+    },
+    {
+     "name": "Area: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Area: mean",
+     "status": "passed",
+     "expected": "0.000228 ± 0.00001",
+     "actual": 0.000228
+    },
+    {
+     "name": "Area: max",
+     "status": "passed",
+     "expected": "0.072045 ± 0.001",
+     "actual": 0.072045
+    },
+    {
+     "name": "Triangle edge: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Triangle edge: mean",
+     "status": "passed",
+     "expected": "0.025808 ± 0.001",
+     "actual": 0.025808
+    },
+    {
+     "name": "Triangle edge: max",
+     "status": "passed",
+     "expected": "0.842642 ± 0.001",
+     "actual": 0.842642
+    },
+    {
+     "name": "Triangle edge, min length: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Triangle edge, min length: mean",
+     "status": "passed",
+     "expected": "0.015204 ± 0.001",
+     "actual": 0.015204
+    },
+    {
+     "name": "Triangle edge, min length: max",
+     "status": "passed",
+     "expected": "0.34563 ± 0.001",
+     "actual": 0.34563
+    },
+    {
+     "name": "Triangle edge, mean length: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Triangle edge, mean length: mean",
+     "status": "passed",
+     "expected": "0.020711 ± 0.001",
+     "actual": 0.020711
+    },
+    {
+     "name": "Triangle edge, mean length: max",
+     "status": "passed",
+     "expected": "0.568792 ± 0.001",
+     "actual": 0.568792
+    },
+    {
+     "name": "Triangle count: min",
+     "status": "passed",
+     "expected": "1.745455 ± 0.001",
+     "actual": 1.745455
+    },
+    {
+     "name": "Triangle count: mean",
+     "status": "passed",
+     "expected": "843.175781 ± 0.001",
+     "actual": 843.175781
+    },
+    {
+     "name": "Triangle count: max",
+     "status": "passed",
+     "expected": "4591.427246 ± 0.01",
+     "actual": 4591.427246
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: mean",
+     "status": "passed",
+     "expected": "3.471846 ± 0.001",
+     "actual": 3.471846
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: max",
+     "status": "passed",
+     "expected": "6.101245 ± 0.001",
+     "actual": 6.101245
+    },
+    {
+     "name": "Rugosity, average, jitter quality 73: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, average, jitter quality 73: mean",
+     "status": "passed",
+     "expected": "3.475926 ± 0.001",
+     "actual": 3.475926
+    },
+    {
+     "name": "Rugosity, average, jitter quality 73: max",
+     "status": "passed",
+     "expected": "5.776639 ± 0.001",
+     "actual": 5.776639
+    },
+    {
+     "name": "Rugosity, average: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, average: mean",
+     "status": "passed",
+     "expected": "3.476987 ± 0.001",
+     "actual": 3.476987
+    },
+    {
+     "name": "Rugosity, average: max",
+     "status": "passed",
+     "expected": "5.83567 ± 0.001",
+     "actual": 5.83567
+    },
+    {
+     "name": "Rugosity, min, quality 19: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, min, quality 19: mean",
+     "status": "passed",
+     "expected": "2.348407 ± 0.001",
+     "actual": 2.348407
+    },
+    {
+     "name": "Rugosity, min, quality 19: max",
+     "status": "passed",
+     "expected": "4.392571 ± 0.001",
+     "actual": 4.392571
+    },
+    {
+     "name": "Rugosity, min, quality 73: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, min, quality 73: mean",
+     "status": "passed",
+     "expected": "2.197826 ± 0.001",
+     "actual": 2.197826
+    },
+    {
+     "name": "Rugosity, min, quality 73: max",
+     "status": "passed",
+     "expected": "4.157383 ± 0.001",
+     "actual": 4.157383
+    },
+    {
+     "name": "Rugosity, min: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, min: mean",
+     "status": "passed",
+     "expected": "2.189709 ± 0.001",
+     "actual": 2.189709
+    },
+    {
+     "name": "Rugosity, min: max",
+     "status": "passed",
+     "expected": "4.142077 ± 0.001",
+     "actual": 4.142077
+    },
+    {
+     "name": "Rugosity, least squares: min",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity, least squares: mean",
+     "status": "passed",
+     "expected": "3.082802 ± 0.001",
+     "actual": 3.082802
+    },
+    {
+     "name": "Rugosity, least squares: max",
+     "status": "passed",
+     "expected": "15.957994 ± 0.001",
+     "actual": 15.957994
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: mean",
+     "status": "passed",
+     "expected": "1.132939 ± 0.001",
+     "actual": 1.132939
+    },
+    {
+     "name": "Rugosity, least squares, standard deviation: max",
+     "status": "passed",
+     "expected": "14.004359 ± 0.001",
+     "actual": 14.004359
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.2: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.2: mean",
+     "status": "passed",
+     "expected": "0.872078 ± 0.001",
+     "actual": 0.872078
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.2: max",
+     "status": "passed",
+     "expected": "0.998491 ± 0.001",
+     "actual": 0.998491
+    },
+    {
+     "name": "Vector dispersion: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Vector dispersion: mean",
+     "status": "passed",
+     "expected": "0.845782 ± 0.001",
+     "actual": 0.845782
+    },
+    {
+     "name": "Vector dispersion: max",
+     "status": "passed",
+     "expected": "1 ± 0.001",
+     "actual": 1
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.6: min",
+     "status": "passed",
+     "expected": "0.292451 ± 0.001",
+     "actual": 0.292451
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.6: mean",
+     "status": "passed",
+     "expected": "0.87666 ± 0.001",
+     "actual": 0.87666
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.6: max",
+     "status": "passed",
+     "expected": "0.97949 ± 0.001",
+     "actual": 0.97949
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.55: min",
+     "status": "passed",
+     "expected": "2 ± 0.001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.55: mean",
+     "status": "passed",
+     "expected": "2.341549 ± 0.001",
+     "actual": 2.341549
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.55: max",
+     "status": "passed",
+     "expected": "2.46747 ± 0.001",
+     "actual": 2.46747
+    },
+    {
+     "name": "Fractal dimension, whole model: mean",
+     "status": "passed",
+     "expected": "2 ± 0.001",
+     "actual": 2
+    },
+    {
+     "name": "Compare, layers 6 and 7: mean",
+     "status": "passed",
+     "expected": "-0.066679 ± 0.001",
+     "actual": -0.066679
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "S4.log"
+    }
+   ],
+   "input_id": "ba458691fdc48ed3f8bbd5f605467093f19e545c"
+  },
+  {
+   "name": "beforeAlgae2021",
+   "status": "passed",
+   "values": {
+    "time_ms": 83992,
+    "load_ms": 1589,
+    "cpu_load_before_pct": 2,
+    "memory_peak_mb": 2102.1,
+    "rug_file_mb": 619.234,
+    "layer_height_ms": 253,
+    "layer_triangle_edge_ms": 207,
+    "layer_triangle_edge_min_length_ms": 220,
+    "layer_triangle_edge_mean_length_ms": 206,
+    "layer_triangle_count_ms": 5430,
+    "layer_rugosity_average_jitter_quality_1_ms": 365,
+    "layer_rugosity_average_jitter_quality_13_ms": 2090,
+    "layer_rugosity_average_ms": 7597,
+    "layer_rugosity_min_quality_19_ms": 7461,
+    "layer_rugosity_min_quality_129_ms": 10308,
+    "layer_rugosity_min_ms": 9173,
+    "layer_vector_dispersion_relative_resolution_0_0_ms": 6966,
+    "layer_vector_dispersion_ms": 7085,
+    "layer_vector_dispersion_relative_resolution_1_0_ms": 7555,
+    "layer_fractal_dimension_relative_resolution_0_80_ms": 14080,
+    "layer_fractal_dimension_whole_model_ms": 2072
+   },
+   "checks": [
+    {
+     "name": "Height: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Height: mean",
+     "status": "passed",
+     "expected": "3.389293 ± 0.001",
+     "actual": 3.389293
+    },
+    {
+     "name": "Height: max",
+     "status": "passed",
+     "expected": "9.791819 ± 0.001",
+     "actual": 9.791819
+    },
+    {
+     "name": "Area: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Area: mean",
+     "status": "passed",
+     "expected": "0.000738 ± 0.00001",
+     "actual": 0.000738
+    },
+    {
+     "name": "Area: max",
+     "status": "passed",
+     "expected": "0.035612 ± 0.001",
+     "actual": 0.035612
+    },
+    {
+     "name": "Triangle edge: min",
+     "status": "passed",
+     "expected": "0.007831 ± 0.001",
+     "actual": 0.007831
+    },
+    {
+     "name": "Triangle edge: mean",
+     "status": "passed",
+     "expected": "0.052472 ± 0.001",
+     "actual": 0.052472
+    },
+    {
+     "name": "Triangle edge: max",
+     "status": "passed",
+     "expected": "0.407126 ± 0.001",
+     "actual": 0.407126
+    },
+    {
+     "name": "Triangle edge, min length: min",
+     "status": "passed",
+     "expected": "0.000125 ± 0.001",
+     "actual": 0.000125
+    },
+    {
+     "name": "Triangle edge, min length: mean",
+     "status": "passed",
+     "expected": "0.031847 ± 0.001",
+     "actual": 0.031847
+    },
+    {
+     "name": "Triangle edge, min length: max",
+     "status": "passed",
+     "expected": "0.268768 ± 0.001",
+     "actual": 0.268768
+    },
+    {
+     "name": "Triangle edge, mean length: min",
+     "status": "passed",
+     "expected": "0.006322 ± 0.001",
+     "actual": 0.006322
+    },
+    {
+     "name": "Triangle edge, mean length: mean",
+     "status": "passed",
+     "expected": "0.042577 ± 0.001",
+     "actual": 0.042577
+    },
+    {
+     "name": "Triangle edge, mean length: max",
+     "status": "passed",
+     "expected": "0.313679 ± 0.001",
+     "actual": 0.313679
+    },
+    {
+     "name": "Triangle count: min",
+     "status": "passed",
+     "expected": "3.866667 ± 0.001",
+     "actual": 3.866667
+    },
+    {
+     "name": "Triangle count: mean",
+     "status": "passed",
+     "expected": "891.109253 ± 0.01",
+     "actual": 891.109253
+    },
+    {
+     "name": "Triangle count: max",
+     "status": "passed",
+     "expected": "3542.388184 ± 0.1",
+     "actual": 3542.388184
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: min",
+     "status": "passed",
+     "expected": "1.00003 ± 0.001",
+     "actual": 1.00003
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: mean",
+     "status": "passed",
+     "expected": "2.073616 ± 0.001",
+     "actual": 2.073616
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: max",
+     "status": "passed",
+     "expected": "6.177454 ± 0.01",
+     "actual": 6.177454
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: min",
+     "status": "passed",
+     "expected": "1.000065 ± 0.001",
+     "actual": 1.000065
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: mean",
+     "status": "passed",
+     "expected": "2.079872 ± 0.001",
+     "actual": 2.079872
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: max",
+     "status": "passed",
+     "expected": "5.490016 ± 0.001",
+     "actual": 5.490016
+    },
+    {
+     "name": "Rugosity, average: min",
+     "status": "passed",
+     "expected": "1.000085 ± 0.001",
+     "actual": 1.000085
+    },
+    {
+     "name": "Rugosity, average: mean",
+     "status": "passed",
+     "expected": "2.083169 ± 0.001",
+     "actual": 2.083169
+    },
+    {
+     "name": "Rugosity, average: max",
+     "status": "passed",
+     "expected": "5.416117 ± 0.001",
+     "actual": 5.416117
+    },
+    {
+     "name": "Rugosity, min, quality 19: min",
+     "status": "passed",
+     "expected": "1.000085 ± 0.001",
+     "actual": 1.000085
+    },
+    {
+     "name": "Rugosity, min, quality 19: mean",
+     "status": "passed",
+     "expected": "1.878434 ± 0.001",
+     "actual": 1.878434
+    },
+    {
+     "name": "Rugosity, min, quality 19: max",
+     "status": "passed",
+     "expected": "4.54926 ± 0.001",
+     "actual": 4.54926
+    },
+    {
+     "name": "Rugosity, min, quality 129: min",
+     "status": "passed",
+     "expected": "1.000085 ± 0.001",
+     "actual": 1.000085
+    },
+    {
+     "name": "Rugosity, min, quality 129: mean",
+     "status": "passed",
+     "expected": "1.7844 ± 0.001",
+     "actual": 1.7844
+    },
+    {
+     "name": "Rugosity, min, quality 129: max",
+     "status": "passed",
+     "expected": "4.295834 ± 0.001",
+     "actual": 4.295834
+    },
+    {
+     "name": "Rugosity, min: min",
+     "status": "passed",
+     "expected": "1.000085 ± 0.001",
+     "actual": 1.000085
+    },
+    {
+     "name": "Rugosity, min: mean",
+     "status": "passed",
+     "expected": "1.805162 ± 0.001",
+     "actual": 1.805162
+    },
+    {
+     "name": "Rugosity, min: max",
+     "status": "passed",
+     "expected": "4.368803 ± 0.001",
+     "actual": 4.368803
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.0: min",
+     "status": "passed",
+     "expected": "0.021942 ± 0.001",
+     "actual": 0.021942
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.0: mean",
+     "status": "passed",
+     "expected": "0.581586 ± 0.001",
+     "actual": 0.581586
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.0: max",
+     "status": "passed",
+     "expected": "0.999719 ± 0.001",
+     "actual": 0.999719
+    },
+    {
+     "name": "Vector dispersion: min",
+     "status": "passed",
+     "expected": "0.021942 ± 0.001",
+     "actual": 0.021942
+    },
+    {
+     "name": "Vector dispersion: mean",
+     "status": "passed",
+     "expected": "0.581586 ± 0.001",
+     "actual": 0.581586
+    },
+    {
+     "name": "Vector dispersion: max",
+     "status": "passed",
+     "expected": "0.999719 ± 0.001",
+     "actual": 0.999719
+    },
+    {
+     "name": "Vector dispersion, relative resolution 1.0: min",
+     "status": "passed",
+     "expected": "0.354429 ± 0.001",
+     "actual": 0.354429
+    },
+    {
+     "name": "Vector dispersion, relative resolution 1.0: mean",
+     "status": "passed",
+     "expected": "0.78693 ± 0.001",
+     "actual": 0.78693
+    },
+    {
+     "name": "Vector dispersion, relative resolution 1.0: max",
+     "status": "passed",
+     "expected": "0.956182 ± 0.001",
+     "actual": 0.956182
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.80: min",
+     "status": "passed",
+     "expected": "2.021818 ± 0.001",
+     "actual": 2.021818
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.80: mean",
+     "status": "passed",
+     "expected": "2.120147 ± 0.001",
+     "actual": 2.120147
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.80: max",
+     "status": "passed",
+     "expected": "2.272739 ± 0.001",
+     "actual": 2.272739
+    },
+    {
+     "name": "Fractal dimension, whole model: mean",
+     "status": "passed",
+     "expected": "2.098672 ± 0.001",
+     "actual": 2.098672
+    },
+    {
+     "name": "Compare, layers 6 and 7: mean",
+     "status": "passed",
+     "expected": "-0.049724 ± 0.001",
+     "actual": -0.049724
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "beforeAlgae2021.log"
+    }
+   ],
+   "input_id": "3c64aab4e12d3993e068cfdb60c0d97ac403a453"
+  },
+  {
+   "name": "Coral head",
+   "status": "passed",
+   "values": {
+    "time_ms": 50066,
+    "load_ms": 854,
+    "cpu_load_before_pct": 3.8,
+    "memory_peak_mb": 1136.7,
+    "rug_file_mb": 331.392,
+    "layer_triangle_count_ms": 3795,
+    "layer_rugosity_average_jitter_quality_1_ms": 222,
+    "layer_rugosity_average_jitter_quality_13_ms": 1279,
+    "layer_rugosity_average_ms": 4674,
+    "layer_rugosity_min_quality_19_ms": 4584,
+    "layer_rugosity_min_quality_129_ms": 6288,
+    "layer_rugosity_min_ms": 5712,
+    "layer_vector_dispersion_relative_resolution_0_05_ms": 3899,
+    "layer_vector_dispersion_ms": 4189,
+    "layer_vector_dispersion_relative_resolution_0_95_ms": 3845,
+    "layer_fractal_dimension_relative_resolution_0_82_ms": 8071,
+    "layer_fractal_dimension_whole_model_ms": 1077
+   },
+   "checks": [
+    {
+     "name": "Height: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Height: mean",
+     "status": "passed",
+     "expected": "5.583898 ± 0.001",
+     "actual": 5.583898
+    },
+    {
+     "name": "Height: max",
+     "status": "passed",
+     "expected": "11.487745 ± 0.001",
+     "actual": 11.487745
+    },
+    {
+     "name": "Area: min",
+     "status": "passed",
+     "expected": "0 ± 0.001",
+     "actual": 0
+    },
+    {
+     "name": "Area: mean",
+     "status": "passed",
+     "expected": "0.000447 ± 0.00001",
+     "actual": 0.000447
+    },
+    {
+     "name": "Area: max",
+     "status": "passed",
+     "expected": "0.285546 ± 0.001",
+     "actual": 0.285546
+    },
+    {
+     "name": "Triangle edge: min",
+     "status": "passed",
+     "expected": "0.00135 ± 0.001",
+     "actual": 0.00135
+    },
+    {
+     "name": "Triangle edge: mean",
+     "status": "passed",
+     "expected": "0.037289 ± 0.001",
+     "actual": 0.037289
+    },
+    {
+     "name": "Triangle edge: max",
+     "status": "passed",
+     "expected": "1.373424 ± 0.001",
+     "actual": 1.373424
+    },
+    {
+     "name": "Triangle edge, min length: min",
+     "status": "passed",
+     "expected": "0.000009 ± 0.001",
+     "actual": 9e-06
+    },
+    {
+     "name": "Triangle edge, min length: mean",
+     "status": "passed",
+     "expected": "0.021705 ± 0.001",
+     "actual": 0.021705
+    },
+    {
+     "name": "Triangle edge, min length: max",
+     "status": "passed",
+     "expected": "0.514409 ± 0.001",
+     "actual": 0.514409
+    },
+    {
+     "name": "Triangle edge, mean length: min",
+     "status": "passed",
+     "expected": "0.001073 ± 0.001",
+     "actual": 0.001073
+    },
+    {
+     "name": "Triangle edge, mean length: mean",
+     "status": "passed",
+     "expected": "0.029822 ± 0.001",
+     "actual": 0.029822
+    },
+    {
+     "name": "Triangle edge, mean length: max",
+     "status": "passed",
+     "expected": "1.012111 ± 0.001",
+     "actual": 1.012111
+    },
+    {
+     "name": "Triangle count: min",
+     "status": "passed",
+     "expected": "3.672121 ± 0.001",
+     "actual": 3.672121
+    },
+    {
+     "name": "Triangle count: mean",
+     "status": "passed",
+     "expected": "486.044342 ± 0.01",
+     "actual": 486.044342
+    },
+    {
+     "name": "Triangle count: max",
+     "status": "passed",
+     "expected": "2241.845459 ± 0.01",
+     "actual": 2241.845459
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: min",
+     "status": "passed",
+     "expected": "1.0014 ± 0.001",
+     "actual": 1.0014
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: mean",
+     "status": "passed",
+     "expected": "1.766471 ± 0.001",
+     "actual": 1.766471
+    },
+    {
+     "name": "Rugosity, average, jitter quality 1: max",
+     "status": "passed",
+     "expected": "7.60803 ± 0.001",
+     "actual": 7.60803
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: min",
+     "status": "passed",
+     "expected": "1.001762 ± 0.001",
+     "actual": 1.001762
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: mean",
+     "status": "passed",
+     "expected": "1.770662 ± 0.001",
+     "actual": 1.770662
+    },
+    {
+     "name": "Rugosity, average, jitter quality 13: max",
+     "status": "passed",
+     "expected": "5.670184 ± 0.001",
+     "actual": 5.670184
+    },
+    {
+     "name": "Rugosity, average: min",
+     "status": "passed",
+     "expected": "1.001759 ± 0.001",
+     "actual": 1.001759
+    },
+    {
+     "name": "Rugosity, average: mean",
+     "status": "passed",
+     "expected": "1.773819 ± 0.001",
+     "actual": 1.773819
+    },
+    {
+     "name": "Rugosity, average: max",
+     "status": "passed",
+     "expected": "5.410569 ± 0.001",
+     "actual": 5.410569
+    },
+    {
+     "name": "Rugosity, min, quality 19: min",
+     "status": "passed",
+     "expected": "1.001759 ± 0.001",
+     "actual": 1.001759
+    },
+    {
+     "name": "Rugosity, min, quality 19: mean",
+     "status": "passed",
+     "expected": "1.458862 ± 0.001",
+     "actual": 1.458862
+    },
+    {
+     "name": "Rugosity, min, quality 19: max",
+     "status": "passed",
+     "expected": "3.841306 ± 0.001",
+     "actual": 3.841306
+    },
+    {
+     "name": "Rugosity, min, quality 129: min",
+     "status": "passed",
+     "expected": "1.001759 ± 0.001",
+     "actual": 1.001759
+    },
+    {
+     "name": "Rugosity, min, quality 129: mean",
+     "status": "passed",
+     "expected": "1.397906 ± 0.001",
+     "actual": 1.397906
+    },
+    {
+     "name": "Rugosity, min, quality 129: max",
+     "status": "passed",
+     "expected": "3.438393 ± 0.001",
+     "actual": 3.438393
+    },
+    {
+     "name": "Rugosity, min: min",
+     "status": "passed",
+     "expected": "1.001759 ± 0.001",
+     "actual": 1.001759
+    },
+    {
+     "name": "Rugosity, min: mean",
+     "status": "passed",
+     "expected": "1.407828 ± 0.001",
+     "actual": 1.407828
+    },
+    {
+     "name": "Rugosity, min: max",
+     "status": "passed",
+     "expected": "3.390003 ± 0.001",
+     "actual": 3.390003
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.05: min",
+     "status": "passed",
+     "expected": "0.049186 ± 0.001",
+     "actual": 0.049186
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.05: mean",
+     "status": "passed",
+     "expected": "0.603605 ± 0.001",
+     "actual": 0.603605
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.05: max",
+     "status": "passed",
+     "expected": "0.998314 ± 0.001",
+     "actual": 0.998314
+    },
+    {
+     "name": "Vector dispersion: min",
+     "status": "passed",
+     "expected": "0.032294 ± 0.001",
+     "actual": 0.032294
+    },
+    {
+     "name": "Vector dispersion: mean",
+     "status": "passed",
+     "expected": "0.530404 ± 0.001",
+     "actual": 0.530404
+    },
+    {
+     "name": "Vector dispersion: max",
+     "status": "passed",
+     "expected": "0.998395 ± 0.001",
+     "actual": 0.998395
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.95: min",
+     "status": "passed",
+     "expected": "0.191733 ± 0.001",
+     "actual": 0.191733
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.95: mean",
+     "status": "passed",
+     "expected": "0.77899 ± 0.001",
+     "actual": 0.77899
+    },
+    {
+     "name": "Vector dispersion, relative resolution 0.95: max",
+     "status": "passed",
+     "expected": "0.977035 ± 0.001",
+     "actual": 0.977035
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.82: min",
+     "status": "passed",
+     "expected": "2.019687 ± 0.001",
+     "actual": 2.019687
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.82: mean",
+     "status": "passed",
+     "expected": "2.131878 ± 0.001",
+     "actual": 2.131878
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.82: max",
+     "status": "passed",
+     "expected": "2.266212 ± 0.001",
+     "actual": 2.266212
+    },
+    {
+     "name": "Fractal dimension, whole model: mean",
+     "status": "passed",
+     "expected": "2.243654 ± 0.001",
+     "actual": 2.243654
+    },
+    {
+     "name": "Compare, layers 6 and 7: mean",
+     "status": "passed",
+     "expected": "-0.092054 ± 0.001",
+     "actual": -0.092054
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Coral_head.log"
+    }
+   ],
+   "input_id": "06653db5c3740f8ad0c645d18553cd986ef2d8f4"
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/51691684985",
+  "benchmark_commit": "4b348ebef3d62cd018b429ecc76da1beb62a48f9",
+  "commit": {
+   "message": "Added GUI test mode, it runs script files with a real 1920x1080 window without a border and closes after the last job; GUI test mode ignores imgui.ini, mouse and keyboard input and does not check for updates, so images do not depend on the user's layout or cursor;  ConsoleJobManager::Update now asks for a new command only if there is a console window; RUG files from any version starting with 0.9.1 and up to the current version are now loaded with LoadRUGFile_V0_9_1, previously files saved in versions after 0.9.1 were not loaded; Added precompiled headers to improve build speed.",
+   "author": "Azzinoth",
+   "date": "2026-12-24T23:10:20Z",
+   "url": "https://github.com/Azzinoth/HabiCAT3D/commit/85c6440d851c3980681f8fcaafef2bff10713977"
+  }
+ }
+}
