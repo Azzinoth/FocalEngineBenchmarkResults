@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Florida reef, 20 m (photogrammetry).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 6.000000 Tolerance: 0.000100 Actual: 6.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1608.422363 Tolerance: 0.100000 Actual: 1608.422363
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 3528.418213 Tolerance: 0.100000 Actual: 3528.418213
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.014213 Tolerance: 0.000010 Actual: 0.014213
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.050544 Tolerance: 0.000010 Actual: 0.050544
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.497315 Tolerance: 0.000100 Actual: 1.497315
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.063825 Tolerance: 0.000100 Actual: 2.063825
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.244756 Tolerance: 0.000100 Actual: 2.244756
+Screenshot saved: Fractal dimension.png (1920x1080)

@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Lake Superior bed (sonar).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 338.654541 Tolerance: 0.010000 Actual: 338.654541
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 3209.023926 Tolerance: 0.100000 Actual: 3209.023926
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 6785.472656 Tolerance: 0.100000 Actual: 6785.472656
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.007024 Tolerance: 0.000001 Actual: 0.007024
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.033589 Tolerance: 0.000010 Actual: 0.033589
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1.241242 Tolerance: 0.000100 Actual: 1.241242
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.321766 Tolerance: 0.000100 Actual: 1.321766
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.960104 Tolerance: 0.000100 Actual: 1.960104
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.017835 Tolerance: 0.000100 Actual: 2.017835
+Screenshot saved: Fractal dimension.png (1920x1080)

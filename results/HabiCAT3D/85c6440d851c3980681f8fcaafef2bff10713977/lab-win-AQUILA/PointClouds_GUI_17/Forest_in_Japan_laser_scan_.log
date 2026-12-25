@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Forest in Japan (laser scan).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 117.523994 Tolerance: 0.010000 Actual: 117.523994
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 587.854553 Tolerance: 0.010000 Actual: 587.854553
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.056176 Tolerance: 0.000010 Actual: 0.056176
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.123895 Tolerance: 0.000010 Actual: 0.123895
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.177032 Tolerance: 0.000010 Actual: 0.177032
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.939262 Tolerance: 0.000100 Actual: 1.939262
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.289721 Tolerance: 0.000100 Actual: 2.289721
+Screenshot saved: Fractal dimension.png (1920x1080)

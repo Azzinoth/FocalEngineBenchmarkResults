@@ -1,0 +1,1956 @@
+{
+ "format": 1,
+ "application": {
+  "name": "HabiCAT3D",
+  "repository": "Azzinoth/HabiCAT3D"
+ },
+ "commit": "85c6440d851c3980681f8fcaafef2bff10713977",
+ "machine": {
+  "name": "lab-win-AQUILA",
+  "os": "Windows 11 Enterprise 10.0.26200",
+  "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+  "ram_gb": 64,
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "driver": "32.0.15.6094"
+ },
+ "suite": "PointClouds_GUI_17",
+ "started": "2026-12-25T02:06:51Z",
+ "finished": "2026-12-25T02:28:56Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 106513
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "HabiCAT3D_Tests",
+   "repository": "Azzinoth/HabiCAT3D_Tests",
+   "commit": "488cd4cccc96a511e13e74c7a419a1f5868c094b",
+   "of_suite": true
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "aaa849c686907a56a00d53c093ef48ec73469b20"
+  }
+ ],
+ "value_info": {
+  "time_ms": {
+   "noise_pct": 15
+  },
+  "load_ms": {
+   "noise_pct": 10
+  },
+  "memory_peak_mb": {
+   "place": "table"
+  },
+  "layer_point_density_ms": {
+   "title": "Point density",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_structural_roughness_ms": {
+   "title": "Structural roughness",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_relative_resolution_0_5_ms": {
+   "title": "Fractal dimension, relative resolution 0.5",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  }
+ },
+ "cases": [
+  {
+   "name": "Coral colony (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 11965,
+    "load_ms": 262,
+    "cpu_load_before_pct": 2.3,
+    "memory_peak_mb": 585.9,
+    "layer_point_density_ms": 2734,
+    "layer_structural_roughness_ms": 2790,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1892
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "110.488075 ± 0.01",
+     "actual": 110.488075
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "231.327271 ± 0.01",
+     "actual": 231.327271
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.000312 ± 0.000001",
+     "actual": 0.000312
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.001392 ± 0.000001",
+     "actual": 0.001392
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0.996744 ± 0.00001",
+     "actual": 0.996744
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "1.964983 ± 0.0001",
+     "actual": 1.964983
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.128877 ± 0.0001",
+     "actual": 2.128877
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Coral_colony_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Coral_colony_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Coral_colony_photogrammetry_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Coral_colony_photogrammetry_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Coral_colony_photogrammetry_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Coral_colony_photogrammetry_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Coral_colony_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Coral_colony_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Coral_colony_photogrammetry_.log"
+    }
+   ],
+   "input_id": "ff74f332596f6586971d7d6eca56573007fd49b3"
+  },
+  {
+   "name": "Florida reef, 20 m (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 39027,
+    "load_ms": 1024,
+    "cpu_load_before_pct": 2.8,
+    "memory_peak_mb": 1545.5,
+    "layer_point_density_ms": 8007,
+    "layer_structural_roughness_ms": 17168,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 9863
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "6 ± 0.0001",
+     "actual": 6
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "1608.422363 ± 0.1",
+     "actual": 1608.422363
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "3528.418213 ± 0.1",
+     "actual": 3528.418213
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.014213 ± 0.00001",
+     "actual": 0.014213
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.050544 ± 0.00001",
+     "actual": 0.050544
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.497315 ± 0.0001",
+     "actual": 1.497315
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.063825 ± 0.0001",
+     "actual": 2.063825
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.244756 ± 0.0001",
+     "actual": 2.244756
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Florida_reef_20_m_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_20_m_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Florida_reef_20_m_photogrammetry_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_20_m_photogrammetry_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Florida_reef_20_m_photogrammetry_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_20_m_photogrammetry_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Florida_reef_20_m_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_20_m_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Florida_reef_20_m_photogrammetry_.log"
+    }
+   ],
+   "input_id": "11e41bca59a2541ee7f83e42b214607c4b82d55c"
+  },
+  {
+   "name": "Looe Key reef (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 309734,
+    "load_ms": 4825,
+    "cpu_load_before_pct": 0.6,
+    "memory_peak_mb": 10043.9,
+    "layer_point_density_ms": 65582,
+    "layer_structural_roughness_ms": 156495,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 79820
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "77.090912 ± 0.001",
+     "actual": 77.090912
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "68983.320312 ± 1",
+     "actual": 68983.320312
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "143487.203125 ± 10",
+     "actual": 143487.203125
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0.006475 ± 0.000001",
+     "actual": 0.006475
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.095552 ± 0.00001",
+     "actual": 0.095552
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.202673 ± 0.00001",
+     "actual": 0.202673
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.198889 ± 0.0001",
+     "actual": 1.198889
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.148589 ± 0.0001",
+     "actual": 2.148589
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.237917 ± 0.0001",
+     "actual": 2.237917
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Looe_Key_reef_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Looe_Key_reef_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Looe_Key_reef_photogrammetry_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Looe_Key_reef_photogrammetry_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Looe_Key_reef_photogrammetry_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Looe_Key_reef_photogrammetry_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Looe_Key_reef_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Looe_Key_reef_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Looe_Key_reef_photogrammetry_.log"
+    }
+   ],
+   "input_id": "92de9f6a48337d0834826cf884185f2c89641fac"
+  },
+  {
+   "name": "Eastern Dry Rocks reef (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 438435,
+    "load_ms": 6638,
+    "cpu_load_before_pct": 4.7,
+    "memory_peak_mb": 13582.4,
+    "layer_point_density_ms": 90272,
+    "layer_structural_roughness_ms": 222259,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 116218
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "17.781818 ± 0.001",
+     "actual": 17.781818
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "70721.679688 ± 1",
+     "actual": 70721.679688
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "140216.78125 ± 10",
+     "actual": 140216.78125
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0.000002 ± 0.000001",
+     "actual": 2e-06
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.059461 ± 0.00001",
+     "actual": 0.059461
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.192572 ± 0.00001",
+     "actual": 0.192572
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.304511 ± 0.0001",
+     "actual": 1.304511
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.033586 ± 0.0001",
+     "actual": 2.033586
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.118238 ± 0.0001",
+     "actual": 2.118238
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Eastern_Dry_Rocks_reef_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Eastern_Dry_Rocks_reef_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Eastern_Dry_Rocks_reef_photogrammetry_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Eastern_Dry_Rocks_reef_photogrammetry_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Eastern_Dry_Rocks_reef_photogrammetry_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Eastern_Dry_Rocks_reef_photogrammetry_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Eastern_Dry_Rocks_reef_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Eastern_Dry_Rocks_reef_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Eastern_Dry_Rocks_reef_photogrammetry_.log"
+    }
+   ],
+   "input_id": "0f4aa01f279c486bc5a3a7852411c6052b2818d8"
+  },
+  {
+   "name": "Chicago river bed (sonar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 6235,
+    "load_ms": 247,
+    "cpu_load_before_pct": 8.6,
+    "memory_peak_mb": 387.6,
+    "layer_point_density_ms": 1042,
+    "layer_structural_roughness_ms": 1279,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1081
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "3.272727 ± 0.0001",
+     "actual": 3.272727
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "42.394985 ± 0.001",
+     "actual": 42.394985
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "63.927273 ± 0.001",
+     "actual": 63.927273
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0.002797 ± 0.000001",
+     "actual": 0.002797
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.041636 ± 0.00001",
+     "actual": 0.041636
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.60135 ± 0.00001",
+     "actual": 0.60135
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.367653 ± 0.0001",
+     "actual": 1.367653
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "1.939747 ± 0.0001",
+     "actual": 1.939747
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.026875 ± 0.0001",
+     "actual": 2.026875
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Chicago_river_bed_sonar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Chicago_river_bed_sonar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Chicago_river_bed_sonar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Chicago_river_bed_sonar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Chicago_river_bed_sonar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Chicago_river_bed_sonar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Chicago_river_bed_sonar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Chicago_river_bed_sonar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Chicago_river_bed_sonar_.log"
+    }
+   ],
+   "input_id": "8c1afb8383580c46b2b645996bf5e34478a5e959"
+  },
+  {
+   "name": "Rocky slope, Lachea island (sonar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 12716,
+    "load_ms": 489,
+    "cpu_load_before_pct": 1.3,
+    "memory_peak_mb": 600.2,
+    "layer_point_density_ms": 3141,
+    "layer_structural_roughness_ms": 3606,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2714
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "372.350006 ± 0.01",
+     "actual": 372.350006
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "1868.509033 ± 0.1",
+     "actual": 1868.509033
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.117906 ± 0.00001",
+     "actual": 0.117906
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.344993 ± 0.00001",
+     "actual": 0.344993
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.372938 ± 0.0001",
+     "actual": 1.372938
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.080414 ± 0.0001",
+     "actual": 2.080414
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.262245 ± 0.0001",
+     "actual": 2.262245
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Rocky_slope_Lachea_island_sonar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Rocky_slope_Lachea_island_sonar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Rocky_slope_Lachea_island_sonar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Rocky_slope_Lachea_island_sonar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Rocky_slope_Lachea_island_sonar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Rocky_slope_Lachea_island_sonar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Rocky_slope_Lachea_island_sonar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Rocky_slope_Lachea_island_sonar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Rocky_slope_Lachea_island_sonar_.log"
+    }
+   ],
+   "input_id": "46bf5b8df3564a37a7ef9194ba75a5e8e9ac1378"
+  },
+  {
+   "name": "Lake Superior bed (sonar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 27784,
+    "load_ms": 607,
+    "cpu_load_before_pct": 2.1,
+    "memory_peak_mb": 1088.1,
+    "layer_point_density_ms": 6242,
+    "layer_structural_roughness_ms": 11078,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 7223
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "338.654541 ± 0.01",
+     "actual": 338.654541
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "3209.023926 ± 0.1",
+     "actual": 3209.023926
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "6785.472656 ± 0.1",
+     "actual": 6785.472656
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0.007024 ± 0.000001",
+     "actual": 0.007024
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.033589 ± 0.00001",
+     "actual": 0.033589
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "1.241242 ± 0.0001",
+     "actual": 1.241242
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.321766 ± 0.0001",
+     "actual": 1.321766
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "1.960104 ± 0.0001",
+     "actual": 1.960104
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.017835 ± 0.0001",
+     "actual": 2.017835
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Lake_Superior_bed_sonar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Lake_Superior_bed_sonar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Lake_Superior_bed_sonar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Lake_Superior_bed_sonar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Lake_Superior_bed_sonar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Lake_Superior_bed_sonar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Lake_Superior_bed_sonar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Lake_Superior_bed_sonar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Lake_Superior_bed_sonar_.log"
+    }
+   ],
+   "input_id": "567a6328d5dd75f15ee6ba33eec2d3fb5a3534fb"
+  },
+  {
+   "name": "Thunder Bay, Lake Huron (water lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 14631,
+    "load_ms": 713,
+    "cpu_load_before_pct": 1.3,
+    "memory_peak_mb": 659.4,
+    "layer_point_density_ms": 3218,
+    "layer_structural_roughness_ms": 4588,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 3512
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "1169.903198 ± 0.1",
+     "actual": 1169.903198
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "3528.836426 ± 0.1",
+     "actual": 3528.836426
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.286776 ± 0.00001",
+     "actual": 0.286776
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.493364 ± 0.00001",
+     "actual": 0.493364
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.026168 ± 0.0001",
+     "actual": 1.026168
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.068099 ± 0.0001",
+     "actual": 2.068099
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.161779 ± 0.0001",
+     "actual": 2.161779
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Thunder_Bay_Lake_Huron_water_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Thunder_Bay_Lake_Huron_water_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Thunder_Bay_Lake_Huron_water_lidar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Thunder_Bay_Lake_Huron_water_lidar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Thunder_Bay_Lake_Huron_water_lidar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Thunder_Bay_Lake_Huron_water_lidar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Thunder_Bay_Lake_Huron_water_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Thunder_Bay_Lake_Huron_water_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Thunder_Bay_Lake_Huron_water_lidar_.log"
+    }
+   ],
+   "input_id": "145e0996bfb822c1b1b8d9fc148d158e5a0d0703"
+  },
+  {
+   "name": "Florida reef with stray points (water lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 30133,
+    "load_ms": 805,
+    "cpu_load_before_pct": 2,
+    "memory_peak_mb": 1030.5,
+    "layer_point_density_ms": 6273,
+    "layer_structural_roughness_ms": 13901,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 6465
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "1221.113281 ± 0.1",
+     "actual": 1221.113281
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "4428.63623 ± 0.1",
+     "actual": 4428.63623
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.793633 ± 0.00001",
+     "actual": 0.793633
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "1.182649 ± 0.0001",
+     "actual": 1.182649
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.270708 ± 0.0001",
+     "actual": 2.270708
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.350486 ± 0.0001",
+     "actual": 2.350486
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Florida_reef_with_stray_points_water_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_with_stray_points_water_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Florida_reef_with_stray_points_water_lidar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_with_stray_points_water_lidar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Florida_reef_with_stray_points_water_lidar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_with_stray_points_water_lidar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Florida_reef_with_stray_points_water_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Florida_reef_with_stray_points_water_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Florida_reef_with_stray_points_water_lidar_.log"
+    }
+   ],
+   "input_id": "8e45e0ea2ff224c1bdf08914e5a39b730f2959aa"
+  },
+  {
+   "name": "Puerto Rico coast (water lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 64936,
+    "load_ms": 1201,
+    "cpu_load_before_pct": 2.1,
+    "memory_peak_mb": 1787.9,
+    "layer_point_density_ms": 10900,
+    "layer_structural_roughness_ms": 37400,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 12796
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "2460.299805 ± 0.1",
+     "actual": 2460.299805
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "10918.745117 ± 1",
+     "actual": 10918.745117
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.464541 ± 0.00001",
+     "actual": 0.464541
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "2.109881 ± 0.0001",
+     "actual": 2.109881
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.077073 ± 0.0001",
+     "actual": 2.077073
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.38273 ± 0.0001",
+     "actual": 2.38273
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Puerto_Rico_coast_water_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Puerto_Rico_coast_water_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Puerto_Rico_coast_water_lidar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Puerto_Rico_coast_water_lidar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Puerto_Rico_coast_water_lidar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Puerto_Rico_coast_water_lidar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Puerto_Rico_coast_water_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Puerto_Rico_coast_water_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Puerto_Rico_coast_water_lidar_.log"
+    }
+   ],
+   "input_id": "8c4670c3cde0a19764a9235d80a069d418081e2f"
+  },
+  {
+   "name": "Hawaii valley (aerial lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 24756,
+    "load_ms": 772,
+    "cpu_load_before_pct": 1.3,
+    "memory_peak_mb": 1031.6,
+    "layer_point_density_ms": 5974,
+    "layer_structural_roughness_ms": 8980,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 6251
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "45.618183 ± 0.001",
+     "actual": 45.618183
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "779.509766 ± 0.01",
+     "actual": 779.509766
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "2530.236328 ± 0.1",
+     "actual": 2530.236328
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0.026794 ± 0.00001",
+     "actual": 0.026794
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.186774 ± 0.00001",
+     "actual": 0.186774
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "1.371094 ± 0.0001",
+     "actual": 1.371094
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.501165 ± 0.0001",
+     "actual": 1.501165
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "1.995208 ± 0.0001",
+     "actual": 1.995208
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.134351 ± 0.0001",
+     "actual": 2.134351
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Hawaii_valley_aerial_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Hawaii_valley_aerial_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Hawaii_valley_aerial_lidar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Hawaii_valley_aerial_lidar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Hawaii_valley_aerial_lidar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Hawaii_valley_aerial_lidar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Hawaii_valley_aerial_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Hawaii_valley_aerial_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Hawaii_valley_aerial_lidar_.log"
+    }
+   ],
+   "input_id": "052047a69981ded1d76730a75e99ca781434314b"
+  },
+  {
+   "name": "Mountain forest, Gifford Pinchot (aerial lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 42130,
+    "load_ms": 1088,
+    "cpu_load_before_pct": 1.6,
+    "memory_peak_mb": 1629,
+    "layer_point_density_ms": 8935,
+    "layer_structural_roughness_ms": 18024,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 11373
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "3913.837646 ± 0.1",
+     "actual": 3913.837646
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "14113.563477 ± 1",
+     "actual": 14113.563477
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "2.069754 ± 0.0001",
+     "actual": 2.069754
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "4.733267 ± 0.0001",
+     "actual": 4.733267
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.269546 ± 0.0001",
+     "actual": 2.269546
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.548489 ± 0.0001",
+     "actual": 2.548489
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Mountain_forest_Gifford_Pinchot_aerial_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Mountain_forest_Gifford_Pinchot_aerial_lidar_.log"
+    }
+   ],
+   "input_id": "76efc060f9efd271aee924966a63c3ea95080459"
+  },
+  {
+   "name": "Autzen stadium (aerial lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 45722,
+    "load_ms": 1226,
+    "cpu_load_before_pct": 2.1,
+    "memory_peak_mb": 1703.9,
+    "layer_point_density_ms": 10096,
+    "layer_structural_roughness_ms": 19852,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 11713
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "2212.264893 ± 0.1",
+     "actual": 2212.264893
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "7495.236328 ± 0.1",
+     "actual": 7495.236328
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "4.399441 ± 0.0001",
+     "actual": 4.399441
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "15.331729 ± 0.001",
+     "actual": 15.331729
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "1.519907 ± 0.0001",
+     "actual": 1.519907
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.171326 ± 0.0001",
+     "actual": 2.171326
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.507338 ± 0.0001",
+     "actual": 2.507338
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Autzen_stadium_aerial_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Autzen_stadium_aerial_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Autzen_stadium_aerial_lidar_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Autzen_stadium_aerial_lidar_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Autzen_stadium_aerial_lidar_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Autzen_stadium_aerial_lidar_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Autzen_stadium_aerial_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Autzen_stadium_aerial_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Autzen_stadium_aerial_lidar_.log"
+    }
+   ],
+   "input_id": "48449f7bb52a6d605fc1bcfb6394c6dd222ff702"
+  },
+  {
+   "name": "Laurel tree (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 10795,
+    "load_ms": 377,
+    "cpu_load_before_pct": 5.5,
+    "memory_peak_mb": 572.5,
+    "layer_point_density_ms": 2815,
+    "layer_structural_roughness_ms": 2857,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1834
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "89.201607 ± 0.001",
+     "actual": 89.201607
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "332.200012 ± 0.01",
+     "actual": 332.200012
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.005001 ± 0.000001",
+     "actual": 0.005001
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.012958 ± 0.00001",
+     "actual": 0.012958
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0.910102 ± 0.00001",
+     "actual": 0.910102
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "1.611108 ± 0.0001",
+     "actual": 1.611108
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.019396 ± 0.0001",
+     "actual": 2.019396
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Laurel_tree_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Laurel_tree_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Laurel_tree_laser_scan_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Laurel_tree_laser_scan_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Laurel_tree_laser_scan_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Laurel_tree_laser_scan_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Laurel_tree_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Laurel_tree_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Laurel_tree_laser_scan_.log"
+    }
+   ],
+   "input_id": "3576cedf5812f09b1c739e4c56af81f9a12b17d0"
+  },
+  {
+   "name": "Forest in Japan (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 16817,
+    "load_ms": 532,
+    "cpu_load_before_pct": 1.1,
+    "memory_peak_mb": 655.9,
+    "layer_point_density_ms": 4594,
+    "layer_structural_roughness_ms": 5377,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 3630
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "117.523994 ± 0.01",
+     "actual": 117.523994
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "587.854553 ± 0.01",
+     "actual": 587.854553
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.056176 ± 0.00001",
+     "actual": 0.056176
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.123895 ± 0.00001",
+     "actual": 0.123895
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0.177032 ± 0.00001",
+     "actual": 0.177032
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "1.939262 ± 0.0001",
+     "actual": 1.939262
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.289721 ± 0.0001",
+     "actual": 2.289721
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Forest_in_Japan_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Forest_in_Japan_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Forest_in_Japan_laser_scan_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Forest_in_Japan_laser_scan_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Forest_in_Japan_laser_scan_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Forest_in_Japan_laser_scan_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Forest_in_Japan_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Forest_in_Japan_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Forest_in_Japan_laser_scan_.log"
+    }
+   ],
+   "input_id": "1249843235fe619f4810b77d838364d60bdf5228"
+  },
+  {
+   "name": "Pine trees (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 31655,
+    "load_ms": 691,
+    "cpu_load_before_pct": 0.7,
+    "memory_peak_mb": 1285.1,
+    "layer_point_density_ms": 7831,
+    "layer_structural_roughness_ms": 11349,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 8910
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "649.484619 ± 0.01",
+     "actual": 649.484619
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "4559.327148 ± 0.1",
+     "actual": 4559.327148
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.053926 ± 0.00001",
+     "actual": 0.053926
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.107995 ± 0.00001",
+     "actual": 0.107995
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0.94273 ± 0.00001",
+     "actual": 0.94273
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.180212 ± 0.0001",
+     "actual": 2.180212
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.424044 ± 0.0001",
+     "actual": 2.424044
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Pine_trees_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Pine_trees_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Pine_trees_laser_scan_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Pine_trees_laser_scan_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Pine_trees_laser_scan_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Pine_trees_laser_scan_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Pine_trees_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Pine_trees_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Pine_trees_laser_scan_.log"
+    }
+   ],
+   "input_id": "c95d3d4a3a478122a2f2674f8a2c8e2d835aa7d9"
+  },
+  {
+   "name": "Building with a dome (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 67013,
+    "load_ms": 1176,
+    "cpu_load_before_pct": 1.1,
+    "memory_peak_mb": 2258.6,
+    "layer_point_density_ms": 15277,
+    "layer_structural_roughness_ms": 28506,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 19262
+   },
+   "checks": [
+    {
+     "name": "Point density: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Point density: mean",
+     "status": "passed",
+     "expected": "1576.804321 ± 0.1",
+     "actual": 1576.804321
+    },
+    {
+     "name": "Point density: max",
+     "status": "passed",
+     "expected": "7107.727051 ± 0.1",
+     "actual": 7107.727051
+    },
+    {
+     "name": "Structural roughness: min",
+     "status": "passed",
+     "expected": "0 ± 0.00001",
+     "actual": 0
+    },
+    {
+     "name": "Structural roughness: mean",
+     "status": "passed",
+     "expected": "0.024672 ± 0.00001",
+     "actual": 0.024672
+    },
+    {
+     "name": "Structural roughness: max",
+     "status": "passed",
+     "expected": "0.089843 ± 0.00001",
+     "actual": 0.089843
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "0.194581 ± 0.00001",
+     "actual": 0.194581
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.013552 ± 0.0001",
+     "actual": 2.013552
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.250221 ± 0.0001",
+     "actual": 2.250221
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Building_with_a_dome_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Building_with_a_dome_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Point density",
+     "file": "Building_with_a_dome_laser_scan_-_Point_density.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Building_with_a_dome_laser_scan_-_Point_density.jpg"
+    },
+    {
+     "name": "Structural roughness",
+     "file": "Building_with_a_dome_laser_scan_-_Structural_roughness.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Building_with_a_dome_laser_scan_-_Structural_roughness.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Building_with_a_dome_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Building_with_a_dome_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Building_with_a_dome_laser_scan_.log"
+    }
+   ],
+   "input_id": "408940675baf3648adc3e5298b58645138803927"
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/51706559486",
+  "benchmark_commit": "515a9e23109ecd420a9dfa30ecd252831bea2a53",
+  "commit": {
+   "message": "Added GUI test mode, it runs script files with a real 1920x1080 window without a border and closes after the last job; GUI test mode ignores imgui.ini, mouse and keyboard input and does not check for updates, so images do not depend on the user's layout or cursor;  ConsoleJobManager::Update now asks for a new command only if there is a console window; RUG files from any version starting with 0.9.1 and up to the current version are now loaded with LoadRUGFile_V0_9_1, previously files saved in versions after 0.9.1 were not loaded; Added precompiled headers to improve build speed.",
+   "author": "Azzinoth",
+   "date": "2026-12-24T23:10:20Z",
+   "url": "https://github.com/Azzinoth/HabiCAT3D/commit/85c6440d851c3980681f8fcaafef2bff10713977"
+  }
+ }
+}

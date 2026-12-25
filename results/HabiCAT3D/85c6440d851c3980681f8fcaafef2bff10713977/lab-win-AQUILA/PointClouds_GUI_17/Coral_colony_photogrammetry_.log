@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Coral colony (photogrammetry).las
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 110.488075 Tolerance: 0.010000 Actual: 110.488075
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 231.327271 Tolerance: 0.010000 Actual: 231.327271
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.000312 Tolerance: 0.000001 Actual: 0.000312
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.001392 Tolerance: 0.000001 Actual: 0.001392
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.996744 Tolerance: 0.000010 Actual: 0.996744
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.964983 Tolerance: 0.000100 Actual: 1.964983
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.128877 Tolerance: 0.000100 Actual: 2.128877
+Screenshot saved: Fractal dimension.png (1920x1080)
