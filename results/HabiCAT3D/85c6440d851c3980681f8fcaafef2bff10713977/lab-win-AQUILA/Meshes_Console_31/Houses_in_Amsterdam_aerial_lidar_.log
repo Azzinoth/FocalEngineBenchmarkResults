@@ -1,0 +1,36 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Houses in Amsterdam (aerial lidar).obj
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 155.079224 Tolerance: 0.010000 Actual: 155.079224
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 313.951599 Tolerance: 0.010000 Actual: 313.951599
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000012 Tolerance: 0.000001 Actual: 0.000012
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 8.226875 Tolerance: 0.000100 Actual: 8.226875
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 452.024963 Tolerance: 0.010000 Actual: 452.024963
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.008366 Tolerance: 0.000001 Actual: 0.008366
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 6.744460 Tolerance: 0.000100 Actual: 6.744460
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 47.047306 Tolerance: 0.001000 Actual: 47.047306
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 3.004444 Tolerance: 0.000100 Actual: 3.004444
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 41.977661 Tolerance: 0.001000 Actual: 41.977661
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 171.318176 Tolerance: 0.010000 Actual: 171.318176
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.114669 Tolerance: 0.000100 Actual: 1.114669
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 4.618635 Tolerance: 0.000100 Actual: 4.618635
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 12.688934 Tolerance: 0.001000 Actual: 12.688934
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.098857 Tolerance: 0.000100 Actual: 1.098857
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1.671082 Tolerance: 0.000100 Actual: 1.671082
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.115796 Tolerance: 0.000100 Actual: 1.115796
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 6.480140 Tolerance: 0.000100 Actual: 6.480140
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 58.723866 Tolerance: 0.001000 Actual: 58.723866
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.021641 Tolerance: 0.000010 Actual: 0.021641
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 3.619350 Tolerance: 0.000100 Actual: 3.619350
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 28.329308 Tolerance: 0.001000 Actual: 28.329308
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.880070 Tolerance: 0.000010 Actual: 0.880070
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.972717 Tolerance: 0.000010 Actual: 0.972717
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.991443 Tolerance: 0.000010 Actual: 0.991443
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.085963 Tolerance: 0.000100 Actual: 2.085963
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.272668 Tolerance: 0.000100 Actual: 2.272668
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.404947 Tolerance: 0.000100 Actual: 2.404947
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: -0.329644 Tolerance: 0.000010 Actual: -0.329644
+File saved successfully.

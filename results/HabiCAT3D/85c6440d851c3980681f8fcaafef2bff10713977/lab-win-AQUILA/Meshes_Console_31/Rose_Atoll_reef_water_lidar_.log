@@ -1,0 +1,36 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Rose Atoll reef (water lidar).obj
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 33.560154 Tolerance: 0.001000 Actual: 33.560154
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 48.005943 Tolerance: 0.001000 Actual: 48.005943
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.500000 Tolerance: 0.000010 Actual: 0.500000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.528141 Tolerance: 0.000010 Actual: 0.528141
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 6.451678 Tolerance: 0.000100 Actual: 6.451678
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.138071 Tolerance: 0.000100 Actual: 1.138071
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.169664 Tolerance: 0.000100 Actual: 1.169664
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 6.596791 Tolerance: 0.000100 Actual: 6.596791
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 26.527273 Tolerance: 0.001000 Actual: 26.527273
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 349.895264 Tolerance: 0.010000 Actual: 349.895264
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 377.781830 Tolerance: 0.010000 Actual: 377.781830
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000082 Tolerance: 0.000100 Actual: 1.000082
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.076476 Tolerance: 0.000100 Actual: 1.076476
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.533718 Tolerance: 0.000100 Actual: 2.533718
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000088 Tolerance: 0.000100 Actual: 1.000088
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.066335 Tolerance: 0.000100 Actual: 1.066335
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.848674 Tolerance: 0.000100 Actual: 2.848674
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000072 Tolerance: 0.000100 Actual: 1.000072
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.093258 Tolerance: 0.000100 Actual: 1.093258
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 7.314074 Tolerance: 0.000100 Actual: 7.314074
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000003 Tolerance: 0.000001 Actual: 0.000003
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.042544 Tolerance: 0.000010 Actual: 0.042544
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 5.691173 Tolerance: 0.000100 Actual: 5.691173
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.021128 Tolerance: 0.000010 Actual: 0.021128
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.143905 Tolerance: 0.000010 Actual: 0.143905
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.576167 Tolerance: 0.000010 Actual: 0.576167
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.040097 Tolerance: 0.000100 Actual: 2.040097
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.152610 Tolerance: 0.000100 Actual: 2.152610
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.105748 Tolerance: 0.000010 Actual: 0.105748
+File saved successfully.

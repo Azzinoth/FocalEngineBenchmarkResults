@@ -1,0 +1,36 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+HMAS Canberra shipwreck (sonar).obj
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.456377 Tolerance: 0.000100 Actual: 2.456377
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 18.269884 Tolerance: 0.001000 Actual: 18.269884
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.125000 Tolerance: 0.000010 Actual: 0.125000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.136873 Tolerance: 0.000010 Actual: 0.136873
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 4.998683 Tolerance: 0.000100 Actual: 4.998683
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.569036 Tolerance: 0.000010 Actual: 0.569036
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.595336 Tolerance: 0.000010 Actual: 0.595336
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 10.316471 Tolerance: 0.001000 Actual: 10.316471
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 34.772728 Tolerance: 0.001000 Actual: 34.772728
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 163.406036 Tolerance: 0.010000 Actual: 163.406036
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 176.399994 Tolerance: 0.010000 Actual: 176.399994
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000008 Tolerance: 0.000100 Actual: 1.000008
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.071742 Tolerance: 0.000100 Actual: 1.071742
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 3.200429 Tolerance: 0.000100 Actual: 3.200429
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000008 Tolerance: 0.000100 Actual: 1.000008
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.024742 Tolerance: 0.000100 Actual: 1.024742
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1.848622 Tolerance: 0.000100 Actual: 1.848622
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000007 Tolerance: 0.000100 Actual: 1.000007
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.100027 Tolerance: 0.000100 Actual: 1.100027
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 9.382934 Tolerance: 0.000100 Actual: 9.382934
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.076886 Tolerance: 0.000010 Actual: 0.076886
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 22.876631 Tolerance: 0.001000 Actual: 22.876631
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.003104 Tolerance: 0.000001 Actual: 0.003104
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.052942 Tolerance: 0.000010 Actual: 0.052942
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.847177 Tolerance: 0.000010 Actual: 0.847177
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.025107 Tolerance: 0.000100 Actual: 2.025107
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.099796 Tolerance: 0.000100 Actual: 2.099796
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: -0.620117 Tolerance: 0.000010 Actual: -0.620117
+File saved successfully.
