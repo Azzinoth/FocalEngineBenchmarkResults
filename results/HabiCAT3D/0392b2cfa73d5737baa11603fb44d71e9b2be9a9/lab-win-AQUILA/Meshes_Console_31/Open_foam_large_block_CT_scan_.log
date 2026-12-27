@@ -1,0 +1,36 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Open foam, large block (CT scan).obj
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.319883 Tolerance: 0.000100 Actual: 2.319883
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 4.609634 Tolerance: 0.000100 Actual: 4.609634
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.000198 Tolerance: 0.000001 Actual: 0.000198
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.000517 Tolerance: 0.000001 Actual: 0.000517
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000348 Tolerance: 0.000001 Actual: 0.000348
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.023215 Tolerance: 0.000010 Actual: 0.023215
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.034574 Tolerance: 0.000010 Actual: 0.034574
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 5.731170 Tolerance: 0.000100 Actual: 5.731170
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 22.749662 Tolerance: 0.001000 Actual: 22.749662
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 65.990906 Tolerance: 0.001000 Actual: 65.990906
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.413343 Tolerance: 0.000100 Actual: 1.413343
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 6.481734 Tolerance: 0.000100 Actual: 6.481734
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.131804 Tolerance: 0.000100 Actual: 1.131804
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.355462 Tolerance: 0.000100 Actual: 2.355462
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.431533 Tolerance: 0.000100 Actual: 1.431533
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 19.603752 Tolerance: 0.001000 Actual: 19.603752
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.380460 Tolerance: 0.000010 Actual: 0.380460
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 20.185932 Tolerance: 0.001000 Actual: 20.185932
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.850189 Tolerance: 0.000010 Actual: 0.850189
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.981389 Tolerance: 0.000010 Actual: 0.981389
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.998036 Tolerance: 0.000010 Actual: 0.998036
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.108152 Tolerance: 0.000100 Actual: 2.108152
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.185996 Tolerance: 0.000100 Actual: 2.185996
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.779090 Tolerance: 0.000100 Actual: 2.779090
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: -0.547230 Tolerance: 0.000010 Actual: -0.547230
+File saved successfully.
