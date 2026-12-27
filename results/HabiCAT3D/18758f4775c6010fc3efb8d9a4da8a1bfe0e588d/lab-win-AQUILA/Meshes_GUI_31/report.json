@@ -1,0 +1,2651 @@
+{
+ "format": 1,
+ "application": {
+  "name": "HabiCAT3D",
+  "repository": "Azzinoth/HabiCAT3D"
+ },
+ "commit": "18758f4775c6010fc3efb8d9a4da8a1bfe0e588d",
+ "machine": {
+  "name": "lab-win-AQUILA",
+  "os": "Windows 11 Enterprise 10.0.26200",
+  "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+  "ram_gb": 64,
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "driver": "32.0.15.6094"
+ },
+ "suite": "Meshes_GUI_31",
+ "started": "2026-12-27T23:17:42Z",
+ "finished": "2026-12-27T23:27:58Z",
+ "steps": [
+  {
+   "name": "Build (Release)",
+   "status": "passed",
+   "ms": 92403
+  }
+ ],
+ "related_commits": [
+  {
+   "name": "HabiCAT3D_Tests",
+   "repository": "Azzinoth/HabiCAT3D_Tests",
+   "commit": "b521158bbf3a17f98e20c4998d34f530ee8d734d",
+   "of_suite": true
+  },
+  {
+   "name": "FocalEngine",
+   "repository": "Azzinoth/FocalEngine",
+   "commit": "3da541283750edd44ac39750a9dbe4c3ba8fcf80"
+  }
+ ],
+ "value_info": {
+  "time_ms": {
+   "noise_pct": 15
+  },
+  "load_ms": {
+   "noise_pct": 10
+  },
+  "memory_peak_mb": {
+   "place": "table"
+  },
+  "layer_rugosity_ms": {
+   "title": "Rugosity",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  },
+  "layer_fractal_dimension_relative_resolution_0_5_ms": {
+   "title": "Fractal dimension, relative resolution 0.5",
+   "unit": "ms",
+   "better": "lower",
+   "summary": "median",
+   "noise_pct": 25,
+   "place": "details"
+  }
+ },
+ "cases": [
+  {
+   "name": "Deep-sea vent chimney (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 7873,
+    "load_ms": 511,
+    "cpu_load_before_pct": 0.6,
+    "memory_peak_mb": 499.2,
+    "layer_rugosity_ms": 2697,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1775
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000276 ± 0.0001",
+     "actual": 1.000276
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.375199 ± 0.0001",
+     "actual": 1.375199
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "3.238723 ± 0.0001",
+     "actual": 3.238723
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.067617 ± 0.0001",
+     "actual": 2.067617
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.132199 ± 0.0001",
+     "actual": 2.132199
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Deep-sea_vent_chimney_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Deep-sea_vent_chimney_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Deep-sea_vent_chimney_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Deep-sea_vent_chimney_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Deep-sea_vent_chimney_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Deep-sea_vent_chimney_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Deep-sea_vent_chimney_photogrammetry_.log"
+    }
+   ],
+   "input_id": "6f70608794f16c5a0ff7be32393ff859883f387e"
+  },
+  {
+   "name": "Artificial reef (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 11462,
+    "load_ms": 1070,
+    "cpu_load_before_pct": 1.7,
+    "memory_peak_mb": 664.9,
+    "layer_rugosity_ms": 5242,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2805
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000503 ± 0.0001",
+     "actual": 1.000503
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.259326 ± 0.0001",
+     "actual": 1.259326
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.612448 ± 0.0001",
+     "actual": 2.612448
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.058073 ± 0.0001",
+     "actual": 2.058073
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.203491 ± 0.0001",
+     "actual": 2.203491
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Artificial_reef_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Artificial_reef_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Artificial_reef_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Artificial_reef_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Artificial_reef_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Artificial_reef_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Artificial_reef_photogrammetry_.log"
+    }
+   ],
+   "input_id": "f5c34ce7c273a38f66fba7bd98058092ec76a39b"
+  },
+  {
+   "name": "Wooden boat wreck (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 9549,
+    "load_ms": 558,
+    "cpu_load_before_pct": 10.6,
+    "memory_peak_mb": 599.7,
+    "layer_rugosity_ms": 4174,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2520
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.001103 ± 0.0001",
+     "actual": 1.001103
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.444991 ± 0.0001",
+     "actual": 1.444991
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.895733 ± 0.0001",
+     "actual": 2.895733
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.116048 ± 0.0001",
+     "actual": 2.116048
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.249295 ± 0.0001",
+     "actual": 2.249295
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Wooden_boat_wreck_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Wooden_boat_wreck_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Wooden_boat_wreck_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Wooden_boat_wreck_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Wooden_boat_wreck_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Wooden_boat_wreck_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Wooden_boat_wreck_photogrammetry_.log"
+    }
+   ],
+   "input_id": "cce095fd8f41e558f86d07565c1fd5e417366bec"
+  },
+  {
+   "name": "Stern of the Liban shipwreck (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 22519,
+    "load_ms": 1501,
+    "cpu_load_before_pct": 2.5,
+    "memory_peak_mb": 1486.8,
+    "layer_rugosity_ms": 12876,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 5769
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.002384 ± 0.0001",
+     "actual": 1.002384
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.82514 ± 0.0001",
+     "actual": 1.82514
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "4.387587 ± 0.0001",
+     "actual": 4.387587
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.140703 ± 0.0001",
+     "actual": 2.140703
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.362333 ± 0.0001",
+     "actual": 2.362333
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Stern_of_the_Liban_shipwreck_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Stern_of_the_Liban_shipwreck_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Stern_of_the_Liban_shipwreck_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Stern_of_the_Liban_shipwreck_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Stern_of_the_Liban_shipwreck_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Stern_of_the_Liban_shipwreck_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Stern_of_the_Liban_shipwreck_photogrammetry_.log"
+    }
+   ],
+   "input_id": "8a82601a4737f8a20a0e38839b5b677704dbedfe"
+  },
+  {
+   "name": "Underside of sea ice (sonar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 5987,
+    "load_ms": 287,
+    "cpu_load_before_pct": 2,
+    "memory_peak_mb": 360.8,
+    "layer_rugosity_ms": 1939,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1452
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.010491 ± 0.0001",
+     "actual": 1.010491
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.223465 ± 0.0001",
+     "actual": 1.223465
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "3.050115 ± 0.0001",
+     "actual": 3.050115
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.018407 ± 0.0001",
+     "actual": 2.018407
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.109038 ± 0.0001",
+     "actual": 2.109038
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.174317 ± 0.0001",
+     "actual": 2.174317
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Underside_of_sea_ice_sonar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Underside_of_sea_ice_sonar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Underside_of_sea_ice_sonar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Underside_of_sea_ice_sonar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Underside_of_sea_ice_sonar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Underside_of_sea_ice_sonar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Underside_of_sea_ice_sonar_.log"
+    }
+   ],
+   "input_id": "7d5336765be5a75de204309569d4b12a22f53567"
+  },
+  {
+   "name": "HMAS Canberra shipwreck (sonar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 5717,
+    "load_ms": 285,
+    "cpu_load_before_pct": 1.4,
+    "memory_peak_mb": 361.8,
+    "layer_rugosity_ms": 1827,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1328
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000008 ± 0.0001",
+     "actual": 1.000008
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.024878 ± 0.0001",
+     "actual": 1.024878
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "1.879963 ± 0.0001",
+     "actual": 1.879963
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.024391 ± 0.0001",
+     "actual": 2.024391
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.09211 ± 0.0001",
+     "actual": 2.09211
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "HMAS_Canberra_shipwreck_sonar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/HMAS_Canberra_shipwreck_sonar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "HMAS_Canberra_shipwreck_sonar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/HMAS_Canberra_shipwreck_sonar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "HMAS_Canberra_shipwreck_sonar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/HMAS_Canberra_shipwreck_sonar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "HMAS_Canberra_shipwreck_sonar_.log"
+    }
+   ],
+   "input_id": "19176d843028607b3c8aad35de790d2d58391e8f"
+  },
+  {
+   "name": "Neversink Reservoir (sonar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 8184,
+    "load_ms": 587,
+    "cpu_load_before_pct": 2.1,
+    "memory_peak_mb": 581,
+    "layer_rugosity_ms": 2879,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2454
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.00012 ± 0.0001",
+     "actual": 1.00012
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.021827 ± 0.0001",
+     "actual": 1.021827
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.133208 ± 0.0001",
+     "actual": 2.133208
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.02695 ± 0.0001",
+     "actual": 2.02695
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.074325 ± 0.0001",
+     "actual": 2.074325
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Neversink_Reservoir_sonar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Neversink_Reservoir_sonar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Neversink_Reservoir_sonar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Neversink_Reservoir_sonar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Neversink_Reservoir_sonar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Neversink_Reservoir_sonar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Neversink_Reservoir_sonar_.log"
+    }
+   ],
+   "input_id": "a1ccb939491cccf7a9853bdccdf832df0fb64529"
+  },
+  {
+   "name": "Monterey Canyon (sonar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 31938,
+    "load_ms": 2980,
+    "cpu_load_before_pct": 1.2,
+    "memory_peak_mb": 2951,
+    "layer_rugosity_ms": 16145,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 10262
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.00002 ± 0.0001",
+     "actual": 1.00002
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.043451 ± 0.0001",
+     "actual": 1.043451
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.195627 ± 0.0001",
+     "actual": 2.195627
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.047467 ± 0.0001",
+     "actual": 2.047467
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.107454 ± 0.0001",
+     "actual": 2.107454
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Monterey_Canyon_sonar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monterey_Canyon_sonar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Monterey_Canyon_sonar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monterey_Canyon_sonar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Monterey_Canyon_sonar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monterey_Canyon_sonar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Monterey_Canyon_sonar_.log"
+    }
+   ],
+   "input_id": "1d30150f46d16e8abbfbea923a7f676026f57167"
+  },
+  {
+   "name": "Rose Atoll reef (water lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 7330,
+    "load_ms": 479,
+    "cpu_load_before_pct": 2.1,
+    "memory_peak_mb": 535.1,
+    "layer_rugosity_ms": 2655,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1828
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000088 ± 0.0001",
+     "actual": 1.000088
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.065514 ± 0.0001",
+     "actual": 1.065514
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.706013 ± 0.0001",
+     "actual": 2.706013
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.040097 ± 0.0001",
+     "actual": 2.040097
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.15261 ± 0.0001",
+     "actual": 2.15261
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Rose_Atoll_reef_water_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Rose_Atoll_reef_water_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Rose_Atoll_reef_water_lidar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Rose_Atoll_reef_water_lidar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Rose_Atoll_reef_water_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Rose_Atoll_reef_water_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Rose_Atoll_reef_water_lidar_.log"
+    }
+   ],
+   "input_id": "7e2b87476b8c4e65060ac262dbd951935822ce79"
+  },
+  {
+   "name": "Houses in Amsterdam (aerial lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 6206,
+    "load_ms": 301,
+    "cpu_load_before_pct": 2.2,
+    "memory_peak_mb": 433.2,
+    "layer_rugosity_ms": 1846,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1763
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.098457 ± 0.0001",
+     "actual": 1.098457
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "1.680661 ± 0.0001",
+     "actual": 1.680661
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.054298 ± 0.0001",
+     "actual": 2.054298
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.254272 ± 0.0001",
+     "actual": 2.254272
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.40369 ± 0.0001",
+     "actual": 2.40369
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Houses_in_Amsterdam_aerial_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Houses_in_Amsterdam_aerial_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Houses_in_Amsterdam_aerial_lidar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Houses_in_Amsterdam_aerial_lidar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Houses_in_Amsterdam_aerial_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Houses_in_Amsterdam_aerial_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Houses_in_Amsterdam_aerial_lidar_.log"
+    }
+   ],
+   "input_id": "dee327278d41870b9f7a813689f05af3714e9e82"
+  },
+  {
+   "name": "Yakima River canyon (aerial lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 7427,
+    "load_ms": 338,
+    "cpu_load_before_pct": 1.9,
+    "memory_peak_mb": 408,
+    "layer_rugosity_ms": 2904,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1859
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.10944 ± 0.0001",
+     "actual": 1.10944
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "1.989557 ± 0.0001",
+     "actual": 1.989557
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.050546 ± 0.0001",
+     "actual": 2.050546
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.095826 ± 0.0001",
+     "actual": 2.095826
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Yakima_River_canyon_aerial_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Yakima_River_canyon_aerial_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Yakima_River_canyon_aerial_lidar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Yakima_River_canyon_aerial_lidar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Yakima_River_canyon_aerial_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Yakima_River_canyon_aerial_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Yakima_River_canyon_aerial_lidar_.log"
+    }
+   ],
+   "input_id": "bc9aceba83f6f42e5870ed82c0a9482988b42d14"
+  },
+  {
+   "name": "Bryce Canyon (aerial lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 8457,
+    "load_ms": 390,
+    "cpu_load_before_pct": 0.8,
+    "memory_peak_mb": 506.9,
+    "layer_rugosity_ms": 3412,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2288
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000178 ± 0.0001",
+     "actual": 1.000178
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.261971 ± 0.0001",
+     "actual": 1.261971
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.600279 ± 0.0001",
+     "actual": 2.600279
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.000545 ± 0.0001",
+     "actual": 2.000545
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.118601 ± 0.0001",
+     "actual": 2.118601
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.311582 ± 0.0001",
+     "actual": 2.311582
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Bryce_Canyon_aerial_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Bryce_Canyon_aerial_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Bryce_Canyon_aerial_lidar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Bryce_Canyon_aerial_lidar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Bryce_Canyon_aerial_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Bryce_Canyon_aerial_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Bryce_Canyon_aerial_lidar_.log"
+    }
+   ],
+   "input_id": "6a3b2fe890626d9e6eaf239a67873924e34b9f1f"
+  },
+  {
+   "name": "Asteroid Toutatis (radar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 6033,
+    "load_ms": 242,
+    "cpu_load_before_pct": 1.7,
+    "memory_peak_mb": 326.3,
+    "layer_rugosity_ms": 1991,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1533
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000597 ± 0.0001",
+     "actual": 1.000597
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.005757 ± 0.0001",
+     "actual": 1.005757
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "1.085827 ± 0.0001",
+     "actual": 1.085827
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.011711 ± 0.0001",
+     "actual": 2.011711
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.026145 ± 0.0001",
+     "actual": 2.026145
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.068764 ± 0.0001",
+     "actual": 2.068764
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Asteroid_Toutatis_radar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Asteroid_Toutatis_radar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Asteroid_Toutatis_radar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Asteroid_Toutatis_radar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Asteroid_Toutatis_radar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Asteroid_Toutatis_radar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Asteroid_Toutatis_radar_.log"
+    }
+   ],
+   "input_id": "9b2cbba3838335891e7263ec475b572e2948deec"
+  },
+  {
+   "name": "Asteroid Bennu, large (spacecraft lidar)",
+   "status": "passed",
+   "values": {
+    "time_ms": 43455,
+    "load_ms": 3765,
+    "cpu_load_before_pct": 1,
+    "memory_peak_mb": 2477.5,
+    "layer_rugosity_ms": 25434,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 11759
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.000007 ± 0.0001",
+     "actual": 1.000007
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "1.044291 ± 0.0001",
+     "actual": 1.044291
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.015591 ± 0.0001",
+     "actual": 2.015591
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.054986 ± 0.0001",
+     "actual": 2.054986
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.13642 ± 0.0001",
+     "actual": 2.13642
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Asteroid_Bennu_large_spacecraft_lidar_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Asteroid_Bennu_large_spacecraft_lidar_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Asteroid_Bennu_large_spacecraft_lidar_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Asteroid_Bennu_large_spacecraft_lidar_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Asteroid_Bennu_large_spacecraft_lidar_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Asteroid_Bennu_large_spacecraft_lidar_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Asteroid_Bennu_large_spacecraft_lidar_.log"
+    }
+   ],
+   "input_id": "71dc63c6bc727d352c3eaeedbec2c32e175d457c"
+  },
+  {
+   "name": "Glacier front, Svalbard (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 6242,
+    "load_ms": 315,
+    "cpu_load_before_pct": 2.3,
+    "memory_peak_mb": 397,
+    "layer_rugosity_ms": 1963,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1661
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000065 ± 0.0001",
+     "actual": 1.000065
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.493734 ± 0.0001",
+     "actual": 1.493734
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "3.253363 ± 0.0001",
+     "actual": 3.253363
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.11389 ± 0.0001",
+     "actual": 2.11389
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.224951 ± 0.0001",
+     "actual": 2.224951
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Glacier_front_Svalbard_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Glacier_front_Svalbard_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Glacier_front_Svalbard_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Glacier_front_Svalbard_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Glacier_front_Svalbard_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Glacier_front_Svalbard_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Glacier_front_Svalbard_photogrammetry_.log"
+    }
+   ],
+   "input_id": "1019d8f33d2d5a49985f13c1de99f28ee65b7e32"
+  },
+  {
+   "name": "Iceberg in Greenland (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 7927,
+    "load_ms": 550,
+    "cpu_load_before_pct": 2.3,
+    "memory_peak_mb": 535.4,
+    "layer_rugosity_ms": 3270,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1794
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000154 ± 0.0001",
+     "actual": 1.000154
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.113377 ± 0.0001",
+     "actual": 1.113377
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.738447 ± 0.0001",
+     "actual": 2.738447
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.046054 ± 0.0001",
+     "actual": 2.046054
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.103465 ± 0.0001",
+     "actual": 2.103465
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Iceberg_in_Greenland_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Iceberg_in_Greenland_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Iceberg_in_Greenland_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Iceberg_in_Greenland_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Iceberg_in_Greenland_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Iceberg_in_Greenland_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Iceberg_in_Greenland_photogrammetry_.log"
+    }
+   ],
+   "input_id": "733322acc290bb4879a666ae0fc1d69c13ec3186"
+  },
+  {
+   "name": "Tower on a cliff, Kruja (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 12774,
+    "load_ms": 684,
+    "cpu_load_before_pct": 3.5,
+    "memory_peak_mb": 605.9,
+    "layer_rugosity_ms": 6702,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 3143
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.712813 ± 0.0001",
+     "actual": 1.712813
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "3.674515 ± 0.0001",
+     "actual": 3.674515
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.004235 ± 0.0001",
+     "actual": 2.004235
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.10042 ± 0.0001",
+     "actual": 2.10042
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.292576 ± 0.0001",
+     "actual": 2.292576
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Tower_on_a_cliff_Kruja_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Tower_on_a_cliff_Kruja_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Tower_on_a_cliff_Kruja_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Tower_on_a_cliff_Kruja_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Tower_on_a_cliff_Kruja_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Tower_on_a_cliff_Kruja_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Tower_on_a_cliff_Kruja_photogrammetry_.log"
+    }
+   ],
+   "input_id": "eee54ba37083a9f7f3663d23cf9145d3ac2695c6"
+  },
+  {
+   "name": "Monastery church, 3 million (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 12773,
+    "load_ms": 1043,
+    "cpu_load_before_pct": 1.2,
+    "memory_peak_mb": 741.1,
+    "layer_rugosity_ms": 6228,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 3168
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.643034 ± 0.0001",
+     "actual": 1.643034
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "4.03932 ± 0.0001",
+     "actual": 4.03932
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.01585 ± 0.0001",
+     "actual": 2.01585
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.149345 ± 0.0001",
+     "actual": 2.149345
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.35328 ± 0.0001",
+     "actual": 2.35328
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Monastery_church_3_million_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monastery_church_3_million_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Monastery_church_3_million_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monastery_church_3_million_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Monastery_church_3_million_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monastery_church_3_million_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Monastery_church_3_million_photogrammetry_.log"
+    }
+   ],
+   "input_id": "df230bdfd5f201b77212e283392391564619c1f7"
+  },
+  {
+   "name": "Quarry wall, Brazil (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 21860,
+    "load_ms": 2862,
+    "cpu_load_before_pct": 1.8,
+    "memory_peak_mb": 1470.2,
+    "layer_rugosity_ms": 10744,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 5849
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.002554 ± 0.0001",
+     "actual": 1.002554
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.642517 ± 0.0001",
+     "actual": 1.642517
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "4.557936 ± 0.0001",
+     "actual": 4.557936
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.005859 ± 0.0001",
+     "actual": 2.005859
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.058212 ± 0.0001",
+     "actual": 2.058212
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.147868 ± 0.0001",
+     "actual": 2.147868
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Quarry_wall_Brazil_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Quarry_wall_Brazil_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Quarry_wall_Brazil_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Quarry_wall_Brazil_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Quarry_wall_Brazil_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Quarry_wall_Brazil_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Quarry_wall_Brazil_photogrammetry_.log"
+    }
+   ],
+   "input_id": "88dcb7d459936cec34b54329d55303fe54dc2bbe"
+  },
+  {
+   "name": "Monastery church, 20 million (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 40864,
+    "load_ms": 5567,
+    "cpu_load_before_pct": 1.2,
+    "memory_peak_mb": 3011,
+    "layer_rugosity_ms": 22340,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 10563
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.484735 ± 0.0001",
+     "actual": 1.484735
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "3.742213 ± 0.0001",
+     "actual": 3.742213
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.144938 ± 0.0001",
+     "actual": 2.144938
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.355008 ± 0.0001",
+     "actual": 2.355008
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Monastery_church_20_million_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monastery_church_20_million_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Monastery_church_20_million_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monastery_church_20_million_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Monastery_church_20_million_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Monastery_church_20_million_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Monastery_church_20_million_photogrammetry_.log"
+    }
+   ],
+   "input_id": "f572f9464c2e90f5dc22d0ddffd49d1c53dfeab8"
+  },
+  {
+   "name": "Lone Star Geyser, small (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 5880,
+    "load_ms": 251,
+    "cpu_load_before_pct": 1.5,
+    "memory_peak_mb": 355.8,
+    "layer_rugosity_ms": 1818,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1494
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000165 ± 0.0001",
+     "actual": 1.000165
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.178115 ± 0.0001",
+     "actual": 1.178115
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "3.038369 ± 0.0001",
+     "actual": 3.038369
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.048002 ± 0.0001",
+     "actual": 2.048002
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.095606 ± 0.0001",
+     "actual": 2.095606
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Lone_Star_Geyser_small_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Lone_Star_Geyser_small_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Lone_Star_Geyser_small_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Lone_Star_Geyser_small_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Lone_Star_Geyser_small_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Lone_Star_Geyser_small_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Lone_Star_Geyser_small_photogrammetry_.log"
+    }
+   ],
+   "input_id": "747ec52808f32a2e3a09b31641b20266b0df5382"
+  },
+  {
+   "name": "Moon rock (photogrammetry)",
+   "status": "passed",
+   "values": {
+    "time_ms": 7885,
+    "load_ms": 284,
+    "cpu_load_before_pct": 1,
+    "memory_peak_mb": 398.9,
+    "layer_rugosity_ms": 2761,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2465
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.000002 ± 0.0001",
+     "actual": 1.000002
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "1.005663 ± 0.0001",
+     "actual": 1.005663
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.025662 ± 0.0001",
+     "actual": 2.025662
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.062557 ± 0.0001",
+     "actual": 2.062557
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.138666 ± 0.0001",
+     "actual": 2.138666
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Moon_rock_photogrammetry_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Moon_rock_photogrammetry_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Moon_rock_photogrammetry_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Moon_rock_photogrammetry_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Moon_rock_photogrammetry_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Moon_rock_photogrammetry_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Moon_rock_photogrammetry_.log"
+    }
+   ],
+   "input_id": "1fa60f188b4894edae8172ed2f7a0e412dcf9114"
+  },
+  {
+   "name": "Leafless tree (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 13398,
+    "load_ms": 420,
+    "cpu_load_before_pct": 1.1,
+    "memory_peak_mb": 536.2,
+    "layer_rugosity_ms": 6397,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 4329
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "2.773234 ± 0.0001",
+     "actual": 2.773234
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "3.881614 ± 0.0001",
+     "actual": 3.881614
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.00192 ± 0.0001",
+     "actual": 2.00192
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.230018 ± 0.0001",
+     "actual": 2.230018
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Leafless_tree_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Leafless_tree_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Leafless_tree_laser_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Leafless_tree_laser_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Leafless_tree_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Leafless_tree_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Leafless_tree_laser_scan_.log"
+    }
+   ],
+   "input_id": "d36ddfce1638c1ce15de5dd85b421547679fa8a3"
+  },
+  {
+   "name": "Diabo cave, Brazil (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 18662,
+    "load_ms": 1108,
+    "cpu_load_before_pct": 1.7,
+    "memory_peak_mb": 1160.2,
+    "layer_rugosity_ms": 10416,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 4737
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.001425 ± 0.0001",
+     "actual": 1.001425
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "2.120801 ± 0.0001",
+     "actual": 2.120801
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "4.033573 ± 0.0001",
+     "actual": 4.033573
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.077549 ± 0.0001",
+     "actual": 2.077549
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.209847 ± 0.0001",
+     "actual": 2.209847
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.402083 ± 0.0001",
+     "actual": 2.402083
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Diabo_cave_Brazil_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Diabo_cave_Brazil_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Diabo_cave_Brazil_laser_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Diabo_cave_Brazil_laser_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Diabo_cave_Brazil_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Diabo_cave_Brazil_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Diabo_cave_Brazil_laser_scan_.log"
+    }
+   ],
+   "input_id": "1ccc238b3855926faeafc8f668a2a2d136421101"
+  },
+  {
+   "name": "Etruscan burial mound (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 49014,
+    "load_ms": 3772,
+    "cpu_load_before_pct": 4.3,
+    "memory_peak_mb": 2341.1,
+    "layer_rugosity_ms": 28921,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 13578
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.013939 ± 0.0001",
+     "actual": 1.013939
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "2.849806 ± 0.0001",
+     "actual": 2.849806
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "4.995633 ± 0.0001",
+     "actual": 4.995633
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.126041 ± 0.0001",
+     "actual": 2.126041
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.315836 ± 0.0001",
+     "actual": 2.315836
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Etruscan_burial_mound_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Etruscan_burial_mound_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Etruscan_burial_mound_laser_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Etruscan_burial_mound_laser_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Etruscan_burial_mound_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Etruscan_burial_mound_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Etruscan_burial_mound_laser_scan_.log"
+    }
+   ],
+   "input_id": "882f313c766943fd4dde17cdd78f133a42487bd9"
+  },
+  {
+   "name": "Buddha statue (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 6265,
+    "load_ms": 274,
+    "cpu_load_before_pct": 1.9,
+    "memory_peak_mb": 356.1,
+    "layer_rugosity_ms": 2026,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 1689
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000134 ± 0.0001",
+     "actual": 1.000134
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.062835 ± 0.0001",
+     "actual": 1.062835
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "1.788541 ± 0.0001",
+     "actual": 1.788541
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.015852 ± 0.0001",
+     "actual": 2.015852
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.052002 ± 0.0001",
+     "actual": 2.052002
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.117166 ± 0.0001",
+     "actual": 2.117166
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Buddha_statue_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Buddha_statue_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Buddha_statue_laser_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Buddha_statue_laser_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Buddha_statue_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Buddha_statue_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Buddha_statue_laser_scan_.log"
+    }
+   ],
+   "input_id": "8ed6e74ea7c033bbcc5c06e92586ba18fccb83b0"
+  },
+  {
+   "name": "Fossil coral (laser scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 9350,
+    "load_ms": 441,
+    "cpu_load_before_pct": 1.1,
+    "memory_peak_mb": 515.8,
+    "layer_rugosity_ms": 3929,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2670
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.003939 ± 0.0001",
+     "actual": 1.003939
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.13177 ± 0.0001",
+     "actual": 1.13177
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.596045 ± 0.0001",
+     "actual": 2.596045
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.017397 ± 0.0001",
+     "actual": 2.017397
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.061771 ± 0.0001",
+     "actual": 2.061771
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.141705 ± 0.0001",
+     "actual": 2.141705
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Fossil_coral_laser_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Fossil_coral_laser_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Fossil_coral_laser_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Fossil_coral_laser_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Fossil_coral_laser_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Fossil_coral_laser_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Fossil_coral_laser_scan_.log"
+    }
+   ],
+   "input_id": "fa77bb1d02cb390da7fc5ea8855fb7f4a3927247"
+  },
+  {
+   "name": "Sea urchin jaw (CT scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 11226,
+    "load_ms": 284,
+    "cpu_load_before_pct": 0.6,
+    "memory_peak_mb": 424.6,
+    "layer_rugosity_ms": 4302,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 4345
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000124 ± 0.0001",
+     "actual": 1.000124
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.211188 ± 0.0001",
+     "actual": 1.211188
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.458447 ± 0.0001",
+     "actual": 2.458447
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.010774 ± 0.0001",
+     "actual": 2.010774
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.076252 ± 0.0001",
+     "actual": 2.076252
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.234743 ± 0.0001",
+     "actual": 2.234743
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Sea_urchin_jaw_CT_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Sea_urchin_jaw_CT_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Sea_urchin_jaw_CT_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Sea_urchin_jaw_CT_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Sea_urchin_jaw_CT_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Sea_urchin_jaw_CT_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Sea_urchin_jaw_CT_scan_.log"
+    }
+   ],
+   "input_id": "9e6314151f208e1d98e61076d275b6d00bb8ae6b"
+  },
+  {
+   "name": "Branching cold-water coral (CT scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 9420,
+    "load_ms": 345,
+    "cpu_load_before_pct": 1.7,
+    "memory_peak_mb": 468.6,
+    "layer_rugosity_ms": 4045,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 2679
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.000096 ± 0.0001",
+     "actual": 1.000096
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.21913 ± 0.0001",
+     "actual": 1.21913
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.674667 ± 0.0001",
+     "actual": 2.674667
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.232316 ± 0.0001",
+     "actual": 2.232316
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.344967 ± 0.0001",
+     "actual": 2.344967
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Branching_cold-water_coral_CT_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Branching_cold-water_coral_CT_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Branching_cold-water_coral_CT_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Branching_cold-water_coral_CT_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Branching_cold-water_coral_CT_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Branching_cold-water_coral_CT_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Branching_cold-water_coral_CT_scan_.log"
+    }
+   ],
+   "input_id": "98bbac310282c27175610c11a4c3e9fbcac1e55c"
+  },
+  {
+   "name": "Open foam, large block (CT scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 19692,
+    "load_ms": 415,
+    "cpu_load_before_pct": 2.8,
+    "memory_peak_mb": 545.4,
+    "layer_rugosity_ms": 8189,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 8693
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1 ± 0.0001",
+     "actual": 1
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "1.129377 ± 0.0001",
+     "actual": 1.129377
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "2.2077 ± 0.0001",
+     "actual": 2.2077
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2 ± 0.0001",
+     "actual": 2
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.084309 ± 0.0001",
+     "actual": 2.084309
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.162181 ± 0.0001",
+     "actual": 2.162181
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Open_foam_large_block_CT_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Open_foam_large_block_CT_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Open_foam_large_block_CT_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Open_foam_large_block_CT_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Open_foam_large_block_CT_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Open_foam_large_block_CT_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Open_foam_large_block_CT_scan_.log"
+    }
+   ],
+   "input_id": "da86bc8a49e749bbe7207024ec5506d691e652d4"
+  },
+  {
+   "name": "Oyster cluster (CT scan)",
+   "status": "passed",
+   "values": {
+    "time_ms": 45766,
+    "load_ms": 2708,
+    "cpu_load_before_pct": 1,
+    "memory_peak_mb": 1155.3,
+    "layer_rugosity_ms": 23966,
+    "layer_fractal_dimension_relative_resolution_0_5_ms": 16140
+   },
+   "checks": [
+    {
+     "name": "Rugosity: min",
+     "status": "passed",
+     "expected": "1.001272 ± 0.0001",
+     "actual": 1.001272
+    },
+    {
+     "name": "Rugosity: mean",
+     "status": "passed",
+     "expected": "2.181741 ± 0.0001",
+     "actual": 2.181741
+    },
+    {
+     "name": "Rugosity: max",
+     "status": "passed",
+     "expected": "4.670527 ± 0.0001",
+     "actual": 4.670527
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: min",
+     "status": "passed",
+     "expected": "2.125808 ± 0.0001",
+     "actual": 2.125808
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: mean",
+     "status": "passed",
+     "expected": "2.582687 ± 0.0001",
+     "actual": 2.582687
+    },
+    {
+     "name": "Fractal dimension, relative resolution 0.5: max",
+     "status": "passed",
+     "expected": "2.788236 ± 0.0001",
+     "actual": 2.788236
+    }
+   ],
+   "images": [
+    {
+     "name": "Loaded",
+     "file": "Oyster_cluster_CT_scan_-_Loaded.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Oyster_cluster_CT_scan_-_Loaded.jpg"
+    },
+    {
+     "name": "Rugosity",
+     "file": "Oyster_cluster_CT_scan_-_Rugosity.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Oyster_cluster_CT_scan_-_Rugosity.jpg"
+    },
+    {
+     "name": "Fractal dimension",
+     "file": "Oyster_cluster_CT_scan_-_Fractal_dimension.jpg",
+     "status": "passed",
+     "max_diff_pct": 0.5,
+     "diff_pct": 0,
+     "thumb": "thumbs/Oyster_cluster_CT_scan_-_Fractal_dimension.jpg"
+    }
+   ],
+   "files": [
+    {
+     "name": "Console log",
+     "file": "Oyster_cluster_CT_scan_.log"
+    }
+   ],
+   "input_id": "c9c28d7c4c83ac14fba47a889f3993c29296a813"
+  }
+ ],
+ "published": {
+  "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/52186745911",
+  "benchmark_commit": "10918a1e812b75798abcae3029760ebb3c5d60fe",
+  "commit": {
+   "message": "GridNode now keeps ranges of points, previously it kept index of each point; FractalDimensionLayerProducer::RunOnAllInternalNodesWithData now counts boxes of all sizes in one pass over triangles, previously it was going through all triangles for each box size.",
+   "author": "Azzinoth",
+   "date": "2026-12-27T23:11:37Z",
+   "url": "https://github.com/Azzinoth/HabiCAT3D/commit/18758f4775c6010fc3efb8d9a4da8a1bfe0e588d"
+  }
+ }
+}
