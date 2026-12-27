@@ -1,0 +1,13 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Laurel tree (laser scan).laz
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 89.201607 Tolerance: 0.001000 Actual: 89.201607
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 332.200012 Tolerance: 0.010000 Actual: 332.200012
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.005001 Tolerance: 0.000001 Actual: 0.005001
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.012958 Tolerance: 0.000010 Actual: 0.012958
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.910102 Tolerance: 0.000010 Actual: 0.910102
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.611108 Tolerance: 0.000100 Actual: 1.611108
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.019396 Tolerance: 0.000100 Actual: 2.019396
+File saved successfully.

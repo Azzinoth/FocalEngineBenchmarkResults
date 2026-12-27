@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:55:17Z",
+ "generated_at": "2026-12-27T23:06:08Z",
  "application": {
   "name": "HabiCAT3D",
   "repository": "Azzinoth/HabiCAT3D"
@@ -156,6 +156,12 @@
    "author": "Azzinoth",
    "date": "2026-12-27T22:35:56Z",
    "url": "https://github.com/Azzinoth/HabiCAT3D/commit/0392b2cfa73d5737baa11603fb44d71e9b2be9a9"
+  },
+  "3495b402a5d70ced1a7a5a536276e480174e6fe0": {
+   "message": "StructuralRoughnessLayerProducer::GetNormalOfBestFitPlane now finds the plane directly in the memory of its thread, previously Eigen::BDCSVD was making several copies of the points matrix for each cell; Added CellFunctionMemory, structural roughness and rugosity now reuse vectors from cell to cell.",
+   "author": "Azzinoth",
+   "date": "2026-12-27T22:52:51Z",
+   "url": "https://github.com/Azzinoth/HabiCAT3D/commit/3495b402a5d70ced1a7a5a536276e480174e6fe0"
   }
  },
  "reports": [
@@ -15861,6 +15867,1405 @@
     }
    },
    "folder": "results/HabiCAT3D/31a7dbac126cb35a98b1f8101d521339bab9032c/lab-win-AQUILA/Normal/"
+  },
+  {
+   "format": 1,
+   "application": {
+    "name": "HabiCAT3D",
+    "repository": "Azzinoth/HabiCAT3D"
+   },
+   "commit": "3495b402a5d70ced1a7a5a536276e480174e6fe0",
+   "machine": {
+    "name": "lab-win-AQUILA",
+    "os": "Windows 11 Enterprise 10.0.26200",
+    "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+    "ram_gb": 64
+   },
+   "suite": "PointClouds_Console_17",
+   "started": "2026-12-27T22:56:56Z",
+   "finished": "2026-12-27T23:05:17Z",
+   "steps": [
+    {
+     "name": "Build (Release)",
+     "status": "passed",
+     "ms": 95520
+    }
+   ],
+   "related_commits": [
+    {
+     "name": "HabiCAT3D_Tests",
+     "repository": "Azzinoth/HabiCAT3D_Tests",
+     "commit": "b521158bbf3a17f98e20c4998d34f530ee8d734d",
+     "of_suite": true
+    },
+    {
+     "name": "FocalEngine",
+     "repository": "Azzinoth/FocalEngine",
+     "commit": "3da541283750edd44ac39750a9dbe4c3ba8fcf80"
+    }
+   ],
+   "value_info": {
+    "time_ms": {
+     "noise_pct": 15
+    },
+    "load_ms": {
+     "noise_pct": 10
+    },
+    "memory_peak_mb": {
+     "place": "table"
+    },
+    "rug_file_mb": {
+     "title": "RUG file",
+     "unit": "mb",
+     "better": "lower"
+    },
+    "layer_point_density_ms": {
+     "title": "Point density",
+     "unit": "ms",
+     "better": "lower",
+     "summary": "median",
+     "noise_pct": 25,
+     "place": "details"
+    },
+    "layer_structural_roughness_ms": {
+     "title": "Structural roughness",
+     "unit": "ms",
+     "better": "lower",
+     "summary": "median",
+     "noise_pct": 25,
+     "place": "details"
+    },
+    "layer_fractal_dimension_relative_resolution_0_5_ms": {
+     "title": "Fractal dimension, relative resolution 0.5",
+     "unit": "ms",
+     "better": "lower",
+     "summary": "median",
+     "noise_pct": 25,
+     "place": "details"
+    }
+   },
+   "cases": [
+    {
+     "name": "Coral colony (photogrammetry)",
+     "status": "passed",
+     "note": "Load time is under 200 ms, too short to measure.",
+     "values": {
+      "time_ms": 6229,
+      "cpu_load_before_pct": 1.6,
+      "memory_peak_mb": 116.4,
+      "rug_file_mb": 22.216,
+      "layer_point_density_ms": 1661,
+      "layer_structural_roughness_ms": 2000,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 1004
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "110.488075 ± 0.01",
+       "actual": 110.488075
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "231.327271 ± 0.01",
+       "actual": 231.327271
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.000312 ± 0.000001",
+       "actual": 0.000312
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.001392 ± 0.000001",
+       "actual": 0.001392
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0.996744 ± 0.00001",
+       "actual": 0.996744
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "1.964983 ± 0.0001",
+       "actual": 1.964983
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.128877 ± 0.0001",
+       "actual": 2.128877
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Coral_colony_photogrammetry_.log"
+      }
+     ],
+     "input_id": "7a9fddada312f2ec9cb99f6e3027a39fa40693f4"
+    },
+    {
+     "name": "Florida reef, 20 m (photogrammetry)",
+     "status": "passed",
+     "values": {
+      "time_ms": 14338,
+      "load_ms": 923,
+      "cpu_load_before_pct": 3.5,
+      "memory_peak_mb": 479.7,
+      "rug_file_mb": 247.996,
+      "layer_point_density_ms": 2539,
+      "layer_structural_roughness_ms": 5582,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 3780
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "6 ± 0.0001",
+       "actual": 6
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "1608.422363 ± 0.1",
+       "actual": 1608.422363
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "3528.418213 ± 0.1",
+       "actual": 3528.418213
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.014213 ± 0.00001",
+       "actual": 0.014213
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.050544 ± 0.00001",
+       "actual": 0.050544
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.497315 ± 0.0001",
+       "actual": 1.497315
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.063825 ± 0.0001",
+       "actual": 2.063825
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.244756 ± 0.0001",
+       "actual": 2.244756
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Florida_reef_20_m_photogrammetry_.log"
+      }
+     ],
+     "input_id": "1e479165b0df03b79f47f5418438fc9f5faeea98"
+    },
+    {
+     "name": "Looe Key reef (photogrammetry)",
+     "status": "passed",
+     "values": {
+      "time_ms": 92466,
+      "load_ms": 2847,
+      "cpu_load_before_pct": 2.3,
+      "memory_peak_mb": 3344.9,
+      "rug_file_mb": 2022.75,
+      "layer_point_density_ms": 13411,
+      "layer_structural_roughness_ms": 46708,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 25963
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "77.090912 ± 0.001",
+       "actual": 77.090912
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "68983.320312 ± 1",
+       "actual": 68983.320312
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "143487.203125 ± 10",
+       "actual": 143487.203125
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0.006475 ± 0.000001",
+       "actual": 0.006475
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.095552 ± 0.00001",
+       "actual": 0.095552
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.202673 ± 0.00001",
+       "actual": 0.202673
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.198889 ± 0.0001",
+       "actual": 1.198889
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.148589 ± 0.0001",
+       "actual": 2.148589
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.237917 ± 0.0001",
+       "actual": 2.237917
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Looe_Key_reef_photogrammetry_.log"
+      }
+     ],
+     "input_id": "1b66d14ede4586dfb4b21ae4b8d722db7f7f585f"
+    },
+    {
+     "name": "Eastern Dry Rocks reef (photogrammetry)",
+     "status": "passed",
+     "values": {
+      "time_ms": 129185,
+      "load_ms": 4172,
+      "cpu_load_before_pct": 2.5,
+      "memory_peak_mb": 4665.2,
+      "rug_file_mb": 2780.375,
+      "layer_point_density_ms": 18136,
+      "layer_structural_roughness_ms": 66428,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 36877
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "17.781818 ± 0.001",
+       "actual": 17.781818
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "70721.679688 ± 1",
+       "actual": 70721.679688
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "140216.78125 ± 10",
+       "actual": 140216.78125
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0.000002 ± 0.000001",
+       "actual": 2e-06
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.059461 ± 0.00001",
+       "actual": 0.059461
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.192572 ± 0.00001",
+       "actual": 0.192572
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.304511 ± 0.0001",
+       "actual": 1.304511
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.033586 ± 0.0001",
+       "actual": 2.033586
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.118238 ± 0.0001",
+       "actual": 2.118238
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Eastern_Dry_Rocks_reef_photogrammetry_.log"
+      }
+     ],
+     "input_id": "6ce73916ecf0e70f8b95854563551e7f1a86d97c"
+    },
+    {
+     "name": "Chicago river bed (sonar)",
+     "status": "passed",
+     "note": "Load time is under 200 ms, too short to measure.",
+     "values": {
+      "time_ms": 3778,
+      "cpu_load_before_pct": 6.8,
+      "memory_peak_mb": 25.9,
+      "rug_file_mb": 3.513,
+      "layer_point_density_ms": 707,
+      "layer_structural_roughness_ms": 1021,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 674
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "3.272727 ± 0.0001",
+       "actual": 3.272727
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "42.394985 ± 0.001",
+       "actual": 42.394985
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "63.927273 ± 0.001",
+       "actual": 63.927273
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0.002797 ± 0.000001",
+       "actual": 0.002797
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.041636 ± 0.00001",
+       "actual": 0.041636
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.60135 ± 0.00001",
+       "actual": 0.60135
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.367653 ± 0.0001",
+       "actual": 1.367653
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "1.939747 ± 0.0001",
+       "actual": 1.939747
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.026875 ± 0.0001",
+       "actual": 2.026875
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Chicago_river_bed_sonar_.log"
+      }
+     ],
+     "input_id": "61b9a971cb3e930c6834c45aea02248088cd87a1"
+    },
+    {
+     "name": "Rocky slope, Lachea island (sonar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 5951,
+      "load_ms": 259,
+      "cpu_load_before_pct": 1.5,
+      "memory_peak_mb": 122.1,
+      "rug_file_mb": 42.561,
+      "layer_point_density_ms": 1337,
+      "layer_structural_roughness_ms": 1913,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 1092
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "372.350006 ± 0.01",
+       "actual": 372.350006
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "1868.509033 ± 0.1",
+       "actual": 1868.509033
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.117906 ± 0.00001",
+       "actual": 0.117906
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.344993 ± 0.00001",
+       "actual": 0.344993
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.372938 ± 0.0001",
+       "actual": 1.372938
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.080414 ± 0.0001",
+       "actual": 2.080414
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.262245 ± 0.0001",
+       "actual": 2.262245
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Rocky_slope_Lachea_island_sonar_.log"
+      }
+     ],
+     "input_id": "1cf83b56ddc32b1cec43757f5c96ea1af4c9bc7a"
+    },
+    {
+     "name": "Lake Superior bed (sonar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 9066,
+      "load_ms": 271,
+      "cpu_load_before_pct": 2.1,
+      "memory_peak_mb": 304.3,
+      "rug_file_mb": 158.69,
+      "layer_point_density_ms": 1722,
+      "layer_structural_roughness_ms": 3079,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 2567
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "338.654541 ± 0.01",
+       "actual": 338.654541
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "3209.023926 ± 0.1",
+       "actual": 3209.023926
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "6785.472656 ± 0.1",
+       "actual": 6785.472656
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0.007024 ± 0.000001",
+       "actual": 0.007024
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.033589 ± 0.00001",
+       "actual": 0.033589
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "1.241242 ± 0.0001",
+       "actual": 1.241242
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.321766 ± 0.0001",
+       "actual": 1.321766
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "1.960104 ± 0.0001",
+       "actual": 1.960104
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.017835 ± 0.0001",
+       "actual": 2.017835
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Lake_Superior_bed_sonar_.log"
+      }
+     ],
+     "input_id": "7e3c6bb170b3f494eeee039b52fec7dfc2abaf96"
+    },
+    {
+     "name": "Thunder Bay, Lake Huron (water lidar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 6575,
+      "load_ms": 472,
+      "cpu_load_before_pct": 2,
+      "memory_peak_mb": 158.4,
+      "rug_file_mb": 59.644,
+      "layer_point_density_ms": 1321,
+      "layer_structural_roughness_ms": 1997,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 1421
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "1169.903198 ± 0.1",
+       "actual": 1169.903198
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "3528.836426 ± 0.1",
+       "actual": 3528.836426
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.286776 ± 0.00001",
+       "actual": 0.286776
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.493364 ± 0.00001",
+       "actual": 0.493364
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.026168 ± 0.0001",
+       "actual": 1.026168
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.068099 ± 0.0001",
+       "actual": 2.068099
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.161779 ± 0.0001",
+       "actual": 2.161779
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Thunder_Bay_Lake_Huron_water_lidar_.log"
+      }
+     ],
+     "input_id": "755fbb151072318ac3c3a4ed4ee3c4cd0500bd1e"
+    },
+    {
+     "name": "Florida reef with stray points (water lidar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 11388,
+      "load_ms": 553,
+      "cpu_load_before_pct": 2,
+      "memory_peak_mb": 308.5,
+      "rug_file_mb": 143.49,
+      "layer_point_density_ms": 2754,
+      "layer_structural_roughness_ms": 4100,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 2558
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "1221.113281 ± 0.1",
+       "actual": 1221.113281
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "4428.63623 ± 0.1",
+       "actual": 4428.63623
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.793633 ± 0.00001",
+       "actual": 0.793633
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "1.182649 ± 0.0001",
+       "actual": 1.182649
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.270708 ± 0.0001",
+       "actual": 2.270708
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.350486 ± 0.0001",
+       "actual": 2.350486
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Florida_reef_with_stray_points_water_lidar_.log"
+      }
+     ],
+     "input_id": "6a2e027acc6b02ab16b5a94899e85fe8d3ba717d"
+    },
+    {
+     "name": "Puerto Rico coast (water lidar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 17629,
+      "load_ms": 948,
+      "cpu_load_before_pct": 2.3,
+      "memory_peak_mb": 578.8,
+      "rug_file_mb": 303.873,
+      "layer_point_density_ms": 3745,
+      "layer_structural_roughness_ms": 6932,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 4458
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "2460.299805 ± 0.1",
+       "actual": 2460.299805
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "10918.745117 ± 1",
+       "actual": 10918.745117
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.464541 ± 0.00001",
+       "actual": 0.464541
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "2.109881 ± 0.0001",
+       "actual": 2.109881
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.077073 ± 0.0001",
+       "actual": 2.077073
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.38273 ± 0.0001",
+       "actual": 2.38273
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Puerto_Rico_coast_water_lidar_.log"
+      }
+     ],
+     "input_id": "8ca11a025cb2f3d4d5f7e574abdcce87f5c8ffd2"
+    },
+    {
+     "name": "Hawaii valley (aerial lidar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 9482,
+      "load_ms": 437,
+      "cpu_load_before_pct": 2,
+      "memory_peak_mb": 286.2,
+      "rug_file_mb": 135.898,
+      "layer_point_density_ms": 2047,
+      "layer_structural_roughness_ms": 3295,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 2278
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "45.618183 ± 0.001",
+       "actual": 45.618183
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "779.509766 ± 0.01",
+       "actual": 779.509766
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "2530.236328 ± 0.1",
+       "actual": 2530.236328
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0.026794 ± 0.00001",
+       "actual": 0.026794
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.186774 ± 0.00001",
+       "actual": 0.186774
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "1.371094 ± 0.0001",
+       "actual": 1.371094
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.501165 ± 0.0001",
+       "actual": 1.501165
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "1.995208 ± 0.0001",
+       "actual": 1.995208
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.134351 ± 0.0001",
+       "actual": 2.134351
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Hawaii_valley_aerial_lidar_.log"
+      }
+     ],
+     "input_id": "2c4da4b9d8ca5778bdb3ad215b8e2957486cf47e"
+    },
+    {
+     "name": "Mountain forest, Gifford Pinchot (aerial lidar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 14145,
+      "load_ms": 770,
+      "cpu_load_before_pct": 1.9,
+      "memory_peak_mb": 457.6,
+      "rug_file_mb": 261.243,
+      "layer_point_density_ms": 2557,
+      "layer_structural_roughness_ms": 5365,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 3957
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "3913.837646 ± 0.1",
+       "actual": 3913.837646
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "14113.563477 ± 1",
+       "actual": 14113.563477
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "2.069754 ± 0.0001",
+       "actual": 2.069754
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "4.733267 ± 0.0001",
+       "actual": 4.733267
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.269546 ± 0.0001",
+       "actual": 2.269546
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.548489 ± 0.0001",
+       "actual": 2.548489
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Mountain_forest_Gifford_Pinchot_aerial_lidar_.log"
+      }
+     ],
+     "input_id": "29e1e71a3591a2b8b2e662c3476f8667ac9fe20f"
+    },
+    {
+     "name": "Autzen stadium (aerial lidar)",
+     "status": "passed",
+     "values": {
+      "time_ms": 14183,
+      "load_ms": 919,
+      "cpu_load_before_pct": 1.9,
+      "memory_peak_mb": 546.5,
+      "rug_file_mb": 284.5,
+      "layer_point_density_ms": 2676,
+      "layer_structural_roughness_ms": 5153,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 3915
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "2212.264893 ± 0.1",
+       "actual": 2212.264893
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "7495.236328 ± 0.1",
+       "actual": 7495.236328
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "4.399441 ± 0.0001",
+       "actual": 4.399441
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "15.331729 ± 0.001",
+       "actual": 15.331729
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "1.519907 ± 0.0001",
+       "actual": 1.519907
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.171326 ± 0.0001",
+       "actual": 2.171326
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.507338 ± 0.0001",
+       "actual": 2.507338
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Autzen_stadium_aerial_lidar_.log"
+      }
+     ],
+     "input_id": "fb25f0b0af014707572fb6b5654f0d2063695525"
+    },
+    {
+     "name": "Laurel tree (laser scan)",
+     "status": "passed",
+     "note": "Load time is under 200 ms, too short to measure.",
+     "values": {
+      "time_ms": 6245,
+      "cpu_load_before_pct": 1.7,
+      "memory_peak_mb": 119.6,
+      "rug_file_mb": 17.244,
+      "layer_point_density_ms": 1837,
+      "layer_structural_roughness_ms": 1916,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 970
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "89.201607 ± 0.001",
+       "actual": 89.201607
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "332.200012 ± 0.01",
+       "actual": 332.200012
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.005001 ± 0.000001",
+       "actual": 0.005001
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.012958 ± 0.00001",
+       "actual": 0.012958
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0.910102 ± 0.00001",
+       "actual": 0.910102
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "1.611108 ± 0.0001",
+       "actual": 1.611108
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.019396 ± 0.0001",
+       "actual": 2.019396
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Laurel_tree_laser_scan_.log"
+      }
+     ],
+     "input_id": "92d6757b3ee7e4228569a5fc465296103eee786d"
+    },
+    {
+     "name": "Forest in Japan (laser scan)",
+     "status": "passed",
+     "values": {
+      "time_ms": 9271,
+      "load_ms": 305,
+      "cpu_load_before_pct": 2,
+      "memory_peak_mb": 160.6,
+      "rug_file_mb": 53.522,
+      "layer_point_density_ms": 2347,
+      "layer_structural_roughness_ms": 3356,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 1908
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "117.523994 ± 0.01",
+       "actual": 117.523994
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "587.854553 ± 0.01",
+       "actual": 587.854553
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.056176 ± 0.00001",
+       "actual": 0.056176
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.123895 ± 0.00001",
+       "actual": 0.123895
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0.177032 ± 0.00001",
+       "actual": 0.177032
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "1.939262 ± 0.0001",
+       "actual": 1.939262
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.289721 ± 0.0001",
+       "actual": 2.289721
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Forest_in_Japan_laser_scan_.log"
+      }
+     ],
+     "input_id": "8ab9da82953a097e79a3b984ddf5041b7825b79c"
+    },
+    {
+     "name": "Pine trees (laser scan)",
+     "status": "passed",
+     "values": {
+      "time_ms": 14158,
+      "load_ms": 399,
+      "cpu_load_before_pct": 2.2,
+      "memory_peak_mb": 375.1,
+      "rug_file_mb": 182.508,
+      "layer_point_density_ms": 2776,
+      "layer_structural_roughness_ms": 5781,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 3746
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "649.484619 ± 0.01",
+       "actual": 649.484619
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "4559.327148 ± 0.1",
+       "actual": 4559.327148
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.053926 ± 0.00001",
+       "actual": 0.053926
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.107995 ± 0.00001",
+       "actual": 0.107995
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0.94273 ± 0.00001",
+       "actual": 0.94273
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.180212 ± 0.0001",
+       "actual": 2.180212
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.424044 ± 0.0001",
+       "actual": 2.424044
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Pine_trees_laser_scan_.log"
+      }
+     ],
+     "input_id": "95bec20b4d632e668ef9e1047b477c1150ddad2c"
+    },
+    {
+     "name": "Building with a dome (laser scan)",
+     "status": "passed",
+     "values": {
+      "time_ms": 19584,
+      "load_ms": 902,
+      "cpu_load_before_pct": 1.8,
+      "memory_peak_mb": 752.9,
+      "rug_file_mb": 400.158,
+      "layer_point_density_ms": 3777,
+      "layer_structural_roughness_ms": 7610,
+      "layer_fractal_dimension_relative_resolution_0_5_ms": 5672
+     },
+     "checks": [
+      {
+       "name": "Point density: min",
+       "status": "passed",
+       "expected": "1 ± 0.0001",
+       "actual": 1
+      },
+      {
+       "name": "Point density: mean",
+       "status": "passed",
+       "expected": "1576.804321 ± 0.1",
+       "actual": 1576.804321
+      },
+      {
+       "name": "Point density: max",
+       "status": "passed",
+       "expected": "7107.727051 ± 0.1",
+       "actual": 7107.727051
+      },
+      {
+       "name": "Structural roughness: min",
+       "status": "passed",
+       "expected": "0 ± 0.00001",
+       "actual": 0
+      },
+      {
+       "name": "Structural roughness: mean",
+       "status": "passed",
+       "expected": "0.024672 ± 0.00001",
+       "actual": 0.024672
+      },
+      {
+       "name": "Structural roughness: max",
+       "status": "passed",
+       "expected": "0.089843 ± 0.00001",
+       "actual": 0.089843
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: min",
+       "status": "passed",
+       "expected": "0.194581 ± 0.00001",
+       "actual": 0.194581
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: mean",
+       "status": "passed",
+       "expected": "2.013552 ± 0.0001",
+       "actual": 2.013552
+      },
+      {
+       "name": "Fractal dimension, relative resolution 0.5: max",
+       "status": "passed",
+       "expected": "2.250221 ± 0.0001",
+       "actual": 2.250221
+      }
+     ],
+     "files": [
+      {
+       "name": "Console log",
+       "file": "Building_with_a_dome_laser_scan_.log"
+      }
+     ],
+     "input_id": "b8672c3c7d879b43debfa67be78184073c053e5f"
+    }
+   ],
+   "published": {
+    "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/52184397462",
+    "benchmark_commit": "10918a1e812b75798abcae3029760ebb3c5d60fe",
+    "commit": {
+     "message": "StructuralRoughnessLayerProducer::GetNormalOfBestFitPlane now finds the plane directly in the memory of its thread, previously Eigen::BDCSVD was making several copies of the points matrix for each cell; Added CellFunctionMemory, structural roughness and rugosity now reuse vectors from cell to cell.",
+     "author": "Azzinoth",
+     "date": "2026-12-27T22:52:51Z",
+     "url": "https://github.com/Azzinoth/HabiCAT3D/commit/3495b402a5d70ced1a7a5a536276e480174e6fe0"
+    }
+   },
+   "folder": "results/HabiCAT3D/3495b402a5d70ced1a7a5a536276e480174e6fe0/lab-win-AQUILA/PointClouds_Console_17/"
   },
   {
    "format": 1,
