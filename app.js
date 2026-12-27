@@ -272,6 +272,7 @@ function prepareSuite(report) {
     name: report.suite,
     steps,
     cases,
+    duration_sec: report.finished ? (new Date(report.finished) - new Date(report.started)) / 1000 : null,
     // A report without cases did not get to them.
     status: cases.length && [...steps, ...cases].every((x) => x.status === 'passed') ? 'passed' : 'failed',
     columns: values.filter((info) => info.place !== 'details'),
@@ -295,10 +296,12 @@ function prepareRun(reports) {
 
   // Suites of one job have the same link, their time is counted once. Reports without a link are timed on their own.
   const jobs = new Map();
+  const jobOf = (s) => s.published?.run_url ?? `${s.started} ${s.finished}`;
   for (const s of suites) {
+    s.sharesJob = suites.some((other) => other !== s && jobOf(other) === jobOf(s));
     if (!s.finished) continue;
 
-    const id = s.published?.run_url ?? `${s.started} ${s.finished}`;
+    const id = jobOf(s);
     const job = jobs.get(id) ?? { started: Infinity, finished: -Infinity };
     jobs.set(id, { started: Math.min(job.started, new Date(s.started)), finished: Math.max(job.finished, new Date(s.finished)) });
   }
@@ -382,7 +385,7 @@ function loadHiddenMachines() {
   }
 }
 
-// Time of the whole run, the only thing the chart can show that is not a value of a case.
+// Time of the suite of the selected case, the only thing the chart can show that is not a value of a case.
 const RUN_TIME = 'run time';
 
 const state = {
@@ -469,12 +472,23 @@ function renderHeader() {
 ============================================================================ */
 const chartCase = () => DATA.chartCases.find((k) => k.key === state.chartCase);
 
+// Every commit can have other suites, so only the suite of the selected case is timed. Without cases there is no suite to select, the whole run is timed.
+function timedPart(run) {
+  const entry = chartCase();
+  return entry ? run.suites.find((s) => s.name === entry.suite) : run;
+}
+
 // What the chart shows: number of a run, and how to write it. Long times are in seconds, so labels of the axis stay short.
 function chartMeasure() {
   if (state.chartValue === RUN_TIME) {
+    const ofSuite = chartCase() ? ` of ${chartCase().suite}` : '';
+    const sharesJob = DATA.commits.flatMap((c) => Object.values(c.runs)).some((run) => timedPart(run)?.sharesJob);
     return {
-      title: 'Run time', heading: 'Run time', note: 'Time of the whole run, in minutes. Lower is better.',
-      get: (run) => (run.duration_sec != null ? run.duration_sec / 60 : null), fmt: (v) => `${v.toFixed(1)} min`,
+      title: 'Run time',
+      heading: `Run time${ofSuite}`,
+      note: `Time of the whole run${ofSuite}, in minutes. Lower is better.${sharesJob ? ' When a job ran several suites, it is the time of all of them.' : ''}`,
+      get: (run) => { const sec = timedPart(run)?.duration_sec; return sec != null ? sec / 60 : null; },
+      fmt: (v) => `${v.toFixed(1)} min`,
     };
   }
 
@@ -505,7 +519,7 @@ function selectDefaultChart() {
 function renderChartControls() {
   // Cases have different values, only those of the selected one are offered.
   const offered = (chartCase()?.values || []).map((info) => [info.name, info.title]);
-  if (DATA.commits.some((c) => Object.values(c.runs).some((r) => r.duration_sec != null)) || !offered.length) offered.push([RUN_TIME, 'Run time']);
+  if (DATA.commits.some((c) => Object.values(c.runs).some((r) => timedPart(r)?.duration_sec != null)) || !offered.length) offered.push([RUN_TIME, 'Run time']);
   if (!offered.some(([name]) => name === state.chartValue)) state.chartValue = offered[0][0];
 
   $('#value-switch').innerHTML = offered
