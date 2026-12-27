@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T20:12:53Z",
+ "generated_at": "2026-12-27T20:27:19Z",
  "application": {
   "name": "HabiCAT3D",
   "repository": "Azzinoth/HabiCAT3D"
@@ -44317,20 +44317,20 @@
     "ram_gb": 64
    },
    "suite": "Normal",
-   "started": "2026-12-24T20:32:35Z",
-   "finished": "2026-12-24T20:40:18Z",
+   "started": "2026-12-27T20:18:56Z",
+   "finished": "2026-12-27T20:26:29Z",
    "steps": [
     {
      "name": "Build (Release)",
      "status": "passed",
-     "ms": 143158
+     "ms": 126177
     }
    ],
    "related_commits": [
     {
      "name": "HabiCAT3D_Tests",
      "repository": "Azzinoth/HabiCAT3D_Tests",
-     "commit": "c097df1e5f77dee4b548a928d75d0905ef320178",
+     "commit": "b521158bbf3a17f98e20c4998d34f530ee8d734d",
      "of_suite": true
     },
     {
@@ -44665,21 +44665,21 @@
      "status": "passed",
      "note": "Load time is under 200 ms, too short to measure.",
      "values": {
-      "time_ms": 20111,
-      "cpu_load_before_pct": 0.4,
-      "memory_peak_mb": 99.6,
+      "time_ms": 19964,
+      "cpu_load_before_pct": 0.9,
+      "memory_peak_mb": 100.3,
       "rug_file_mb": 8.041,
-      "layer_triangle_count_ms": 1905,
-      "layer_rugosity_average_jitter_quality_25_ms": 807,
-      "layer_rugosity_average_ms": 1729,
-      "layer_rugosity_min_quality_1_ms": 1731,
-      "layer_rugosity_min_quality_33_ms": 1969,
-      "layer_rugosity_min_ms": 2424,
-      "layer_rugosity_least_squares_ms": 1801,
-      "layer_vector_dispersion_relative_resolution_0_1_ms": 1034,
-      "layer_vector_dispersion_ms": 1740,
+      "layer_triangle_count_ms": 1883,
+      "layer_rugosity_average_jitter_quality_25_ms": 811,
+      "layer_rugosity_average_ms": 1712,
+      "layer_rugosity_min_quality_1_ms": 1761,
+      "layer_rugosity_min_quality_33_ms": 1936,
+      "layer_rugosity_min_ms": 2425,
+      "layer_rugosity_least_squares_ms": 1781,
+      "layer_vector_dispersion_relative_resolution_0_1_ms": 1035,
+      "layer_vector_dispersion_ms": 1714,
       "layer_vector_dispersion_relative_resolution_0_8_ms": 698,
-      "layer_fractal_dimension_relative_resolution_0_65_ms": 1667
+      "layer_fractal_dimension_relative_resolution_0_65_ms": 1698
      },
      "checks": [
       {
@@ -45032,22 +45032,22 @@
      "status": "passed",
      "note": "Load time is under 200 ms, too short to measure.",
      "values": {
-      "time_ms": 20130,
-      "cpu_load_before_pct": 1.3,
-      "memory_peak_mb": 232.6,
+      "time_ms": 19941,
+      "cpu_load_before_pct": 0.8,
+      "memory_peak_mb": 230.3,
       "rug_file_mb": 39.05,
-      "layer_triangle_count_ms": 1573,
-      "layer_rugosity_average_jitter_quality_7_ms": 271,
-      "layer_rugosity_average_jitter_quality_37_ms": 1144,
-      "layer_rugosity_average_ms": 1634,
-      "layer_rugosity_min_quality_9_ms": 1649,
-      "layer_rugosity_min_quality_51_ms": 1809,
-      "layer_rugosity_min_ms": 2001,
-      "layer_rugosity_least_squares_ms": 1775,
-      "layer_vector_dispersion_relative_resolution_0_15_ms": 1285,
-      "layer_vector_dispersion_ms": 1447,
-      "layer_vector_dispersion_relative_resolution_0_7_ms": 1094,
-      "layer_fractal_dimension_relative_resolution_0_75_ms": 1833
+      "layer_triangle_count_ms": 1604,
+      "layer_rugosity_average_jitter_quality_7_ms": 270,
+      "layer_rugosity_average_jitter_quality_37_ms": 1126,
+      "layer_rugosity_average_ms": 1648,
+      "layer_rugosity_min_quality_9_ms": 1656,
+      "layer_rugosity_min_quality_51_ms": 1782,
+      "layer_rugosity_min_ms": 1973,
+      "layer_rugosity_least_squares_ms": 1698,
+      "layer_vector_dispersion_relative_resolution_0_15_ms": 1224,
+      "layer_vector_dispersion_ms": 1444,
+      "layer_vector_dispersion_relative_resolution_0_7_ms": 1080,
+      "layer_fractal_dimension_relative_resolution_0_75_ms": 1828
      },
      "checks": [
       {
@@ -45399,24 +45399,24 @@
      "name": "S4",
      "status": "passed",
      "values": {
-      "time_ms": 74646,
-      "load_ms": 1667,
-      "cpu_load_before_pct": 2.1,
-      "memory_peak_mb": 1311.4,
+      "time_ms": 75288,
+      "load_ms": 1636,
+      "cpu_load_before_pct": 1.5,
+      "memory_peak_mb": 1309.6,
       "rug_file_mb": 293.114,
-      "layer_triangle_count_ms": 4548,
-      "layer_rugosity_average_jitter_quality_13_ms": 1527,
-      "layer_rugosity_average_jitter_quality_73_ms": 7516,
-      "layer_rugosity_average_ms": 5771,
-      "layer_rugosity_min_quality_19_ms": 5862,
-      "layer_rugosity_min_quality_73_ms": 7026,
-      "layer_rugosity_min_ms": 7508,
-      "layer_rugosity_least_squares_ms": 6352,
-      "layer_vector_dispersion_relative_resolution_0_2_ms": 4835,
-      "layer_vector_dispersion_ms": 5110,
-      "layer_vector_dispersion_relative_resolution_0_6_ms": 4802,
-      "layer_fractal_dimension_relative_resolution_0_55_ms": 8451,
-      "layer_fractal_dimension_whole_model_ms": 953
+      "layer_triangle_count_ms": 4539,
+      "layer_rugosity_average_jitter_quality_13_ms": 1542,
+      "layer_rugosity_average_jitter_quality_73_ms": 7538,
+      "layer_rugosity_average_ms": 5796,
+      "layer_rugosity_min_quality_19_ms": 5846,
+      "layer_rugosity_min_quality_73_ms": 6958,
+      "layer_rugosity_min_ms": 7564,
+      "layer_rugosity_least_squares_ms": 6889,
+      "layer_vector_dispersion_relative_resolution_0_2_ms": 4826,
+      "layer_vector_dispersion_ms": 5130,
+      "layer_vector_dispersion_relative_resolution_0_6_ms": 4820,
+      "layer_fractal_dimension_relative_resolution_0_55_ms": 8550,
+      "layer_fractal_dimension_whole_model_ms": 955
      },
      "checks": [
       {
@@ -45768,27 +45768,27 @@
      "name": "beforeAlgae2021",
      "status": "passed",
      "values": {
-      "time_ms": 121725,
-      "load_ms": 2061,
-      "cpu_load_before_pct": 2.3,
-      "memory_peak_mb": 2021.3,
+      "time_ms": 128090,
+      "load_ms": 2037,
+      "cpu_load_before_pct": 2.1,
+      "memory_peak_mb": 2045.3,
       "rug_file_mb": 619.234,
-      "layer_height_ms": 272,
-      "layer_triangle_edge_ms": 238,
-      "layer_triangle_edge_min_length_ms": 254,
-      "layer_triangle_edge_mean_length_ms": 239,
-      "layer_triangle_count_ms": 8099,
-      "layer_rugosity_average_jitter_quality_1_ms": 473,
-      "layer_rugosity_average_jitter_quality_13_ms": 3024,
-      "layer_rugosity_average_ms": 11175,
-      "layer_rugosity_min_quality_19_ms": 11338,
-      "layer_rugosity_min_quality_129_ms": 16556,
-      "layer_rugosity_min_ms": 14529,
-      "layer_vector_dispersion_relative_resolution_0_0_ms": 9598,
-      "layer_vector_dispersion_ms": 9345,
-      "layer_vector_dispersion_relative_resolution_1_0_ms": 11143,
-      "layer_fractal_dimension_relative_resolution_0_80_ms": 18806,
-      "layer_fractal_dimension_whole_model_ms": 2160
+      "layer_height_ms": 278,
+      "layer_triangle_edge_ms": 237,
+      "layer_triangle_edge_min_length_ms": 237,
+      "layer_triangle_edge_mean_length_ms": 252,
+      "layer_triangle_count_ms": 9182,
+      "layer_rugosity_average_jitter_quality_1_ms": 477,
+      "layer_rugosity_average_jitter_quality_13_ms": 3127,
+      "layer_rugosity_average_ms": 11681,
+      "layer_rugosity_min_quality_19_ms": 11638,
+      "layer_rugosity_min_quality_129_ms": 17030,
+      "layer_rugosity_min_ms": 15164,
+      "layer_vector_dispersion_relative_resolution_0_0_ms": 10315,
+      "layer_vector_dispersion_ms": 10352,
+      "layer_vector_dispersion_relative_resolution_1_0_ms": 11953,
+      "layer_fractal_dimension_relative_resolution_0_80_ms": 19549,
+      "layer_fractal_dimension_whole_model_ms": 2181
      },
      "checks": [
       {
@@ -46104,23 +46104,23 @@
      "name": "Coral head",
      "status": "passed",
      "values": {
-      "time_ms": 75097,
-      "load_ms": 1138,
-      "cpu_load_before_pct": 3.1,
-      "memory_peak_mb": 1112.8,
+      "time_ms": 76348,
+      "load_ms": 1130,
+      "cpu_load_before_pct": 3,
+      "memory_peak_mb": 1107.4,
       "rug_file_mb": 331.392,
-      "layer_triangle_count_ms": 5674,
-      "layer_rugosity_average_jitter_quality_1_ms": 301,
-      "layer_rugosity_average_jitter_quality_13_ms": 1888,
-      "layer_rugosity_average_ms": 7121,
+      "layer_triangle_count_ms": 6026,
+      "layer_rugosity_average_jitter_quality_1_ms": 284,
+      "layer_rugosity_average_jitter_quality_13_ms": 1841,
+      "layer_rugosity_average_ms": 6974,
       "layer_rugosity_min_quality_19_ms": 7070,
-      "layer_rugosity_min_quality_129_ms": 9976,
-      "layer_rugosity_min_ms": 8994,
-      "layer_vector_dispersion_relative_resolution_0_05_ms": 5993,
-      "layer_vector_dispersion_ms": 6230,
-      "layer_vector_dispersion_relative_resolution_0_95_ms": 5933,
-      "layer_fractal_dimension_relative_resolution_0_82_ms": 10877,
-      "layer_fractal_dimension_whole_model_ms": 1174
+      "layer_rugosity_min_quality_129_ms": 10070,
+      "layer_rugosity_min_ms": 8750,
+      "layer_vector_dispersion_relative_resolution_0_05_ms": 6004,
+      "layer_vector_dispersion_ms": 6862,
+      "layer_vector_dispersion_relative_resolution_0_95_ms": 6051,
+      "layer_fractal_dimension_relative_resolution_0_82_ms": 11336,
+      "layer_fractal_dimension_whole_model_ms": 1206
      },
      "checks": [
       {
@@ -46434,8 +46434,8 @@
     }
    ],
    "published": {
-    "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/51661981087",
-    "benchmark_commit": "25e9d09a42eeeaa90da8fea98ffda51b0702fe63",
+    "run_url": "https://github.com/Azzinoth/FocalEngineBenchmark/actions/runs/52165706839",
+    "benchmark_commit": "10918a1e812b75798abcae3029760ebb3c5d60fe",
     "commit": {
      "message": "RugosityLayerProducer::CalculateOneNodeRugosity now fits plane directly to points of triangles in least square fitting algorithm; Removed CGAL headers and declarations that are no longer used from CGALDeclarations.h; FractalDimensionLayerProducer::RunOnAllInternalNodesWithData now skips triangles that touch only boxes that are already counted, previously normal and edges were prepared for every triangle.",
      "author": "Azzinoth",
