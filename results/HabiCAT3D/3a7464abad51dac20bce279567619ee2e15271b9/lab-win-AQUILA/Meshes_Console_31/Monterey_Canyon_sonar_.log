@@ -1,0 +1,36 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Monterey Canyon (sonar).obj
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1408.827393 Tolerance: 0.100000 Actual: 1408.827393
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2497.870605 Tolerance: 0.100000 Actual: 2497.870605
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 12.500000 Tolerance: 0.001000 Actual: 12.500000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 13.375266 Tolerance: 0.001000 Actual: 13.375266
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 365.175323 Tolerance: 0.010000 Actual: 365.175323
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 5.000000 Tolerance: 0.000100 Actual: 5.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 5.069737 Tolerance: 0.000100 Actual: 5.069737
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 61.485268 Tolerance: 0.001000 Actual: 61.485268
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 480.218170 Tolerance: 0.010000 Actual: 480.218170
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 7229.194824 Tolerance: 0.100000 Actual: 7229.194824
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 7929.891113 Tolerance: 0.100000 Actual: 7929.891113
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000018 Tolerance: 0.000100 Actual: 1.000018
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.045427 Tolerance: 0.000100 Actual: 1.045427
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1.540518 Tolerance: 0.000100 Actual: 1.540518
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000020 Tolerance: 0.000100 Actual: 1.000020
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.045126 Tolerance: 0.000100 Actual: 1.045126
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.274619 Tolerance: 0.000100 Actual: 2.274619
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000019 Tolerance: 0.000100 Actual: 1.000019
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.050897 Tolerance: 0.000100 Actual: 1.050897
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 6.449620 Tolerance: 0.000100 Actual: 6.449620
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000004 Tolerance: 0.000001 Actual: 0.000004
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.023644 Tolerance: 0.000010 Actual: 0.023644
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 10.085968 Tolerance: 0.001000 Actual: 10.085968
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.019778 Tolerance: 0.000010 Actual: 0.019778
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.212309 Tolerance: 0.000010 Actual: 0.212309
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.473425 Tolerance: 0.000010 Actual: 0.473425
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.061474 Tolerance: 0.000100 Actual: 2.061474
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.136598 Tolerance: 0.000100 Actual: 2.136598
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.436895 Tolerance: 0.000010 Actual: 0.436895
+File saved successfully.
