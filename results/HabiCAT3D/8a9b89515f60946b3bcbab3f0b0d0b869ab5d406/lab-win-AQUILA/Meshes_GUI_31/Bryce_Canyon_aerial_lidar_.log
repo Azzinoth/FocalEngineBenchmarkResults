@@ -1,0 +1,12 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Bryce Canyon (aerial lidar).obj
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000178 Tolerance: 0.000100 Actual: 1.000178
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.261971 Tolerance: 0.000100 Actual: 1.261971
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.600279 Tolerance: 0.000100 Actual: 2.600279
+Screenshot saved: Rugosity.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.000545 Tolerance: 0.000100 Actual: 2.000545
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.118601 Tolerance: 0.000100 Actual: 2.118601
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.311582 Tolerance: 0.000100 Actual: 2.311582
+Screenshot saved: Fractal dimension.png (1920x1080)

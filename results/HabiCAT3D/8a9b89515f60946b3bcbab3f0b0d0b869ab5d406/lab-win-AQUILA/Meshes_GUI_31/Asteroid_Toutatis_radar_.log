@@ -1,0 +1,12 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Asteroid Toutatis (radar).obj
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000597 Tolerance: 0.000100 Actual: 1.000597
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.005757 Tolerance: 0.000100 Actual: 1.005757
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1.085827 Tolerance: 0.000100 Actual: 1.085827
+Screenshot saved: Rugosity.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.011711 Tolerance: 0.000100 Actual: 2.011711
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.026145 Tolerance: 0.000100 Actual: 2.026145
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.068764 Tolerance: 0.000100 Actual: 2.068764
+Screenshot saved: Fractal dimension.png (1920x1080)

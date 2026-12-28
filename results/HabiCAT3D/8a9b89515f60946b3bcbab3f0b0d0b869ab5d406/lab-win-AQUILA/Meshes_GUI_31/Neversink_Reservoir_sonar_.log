@@ -1,0 +1,12 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Neversink Reservoir (sonar).obj
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000120 Tolerance: 0.000100 Actual: 1.000120
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.021827 Tolerance: 0.000100 Actual: 1.021827
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.133208 Tolerance: 0.000100 Actual: 2.133208
+Screenshot saved: Rugosity.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.026950 Tolerance: 0.000100 Actual: 2.026950
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.074325 Tolerance: 0.000100 Actual: 2.074325
+Screenshot saved: Fractal dimension.png (1920x1080)

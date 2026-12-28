@@ -1,0 +1,12 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Rose Atoll reef (water lidar).obj
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000088 Tolerance: 0.000100 Actual: 1.000088
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.065514 Tolerance: 0.000100 Actual: 1.065514
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.706013 Tolerance: 0.000100 Actual: 2.706013
+Screenshot saved: Rugosity.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.000000 Tolerance: 0.000100 Actual: 2.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.040097 Tolerance: 0.000100 Actual: 2.040097
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.152610 Tolerance: 0.000100 Actual: 2.152610
+Screenshot saved: Fractal dimension.png (1920x1080)
