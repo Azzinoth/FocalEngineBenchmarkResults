@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Thunder Bay, Lake Huron (water lidar).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1169.903198 Tolerance: 0.100000 Actual: 1169.903198
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 3528.836426 Tolerance: 0.100000 Actual: 3528.836426
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.286776 Tolerance: 0.000010 Actual: 0.286776
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.493364 Tolerance: 0.000010 Actual: 0.493364
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.026168 Tolerance: 0.000100 Actual: 1.026168
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.068099 Tolerance: 0.000100 Actual: 2.068099
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.161779 Tolerance: 0.000100 Actual: 2.161779
+Screenshot saved: Fractal dimension.png (1920x1080)

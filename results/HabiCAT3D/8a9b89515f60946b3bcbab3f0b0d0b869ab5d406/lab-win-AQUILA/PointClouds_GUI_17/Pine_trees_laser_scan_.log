@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Pine trees (laser scan).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 649.484619 Tolerance: 0.010000 Actual: 649.484619
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 4559.327148 Tolerance: 0.100000 Actual: 4559.327148
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.053926 Tolerance: 0.000010 Actual: 0.053926
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.107995 Tolerance: 0.000010 Actual: 0.107995
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.942730 Tolerance: 0.000010 Actual: 0.942730
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.180212 Tolerance: 0.000100 Actual: 2.180212
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.424044 Tolerance: 0.000100 Actual: 2.424044
+Screenshot saved: Fractal dimension.png (1920x1080)

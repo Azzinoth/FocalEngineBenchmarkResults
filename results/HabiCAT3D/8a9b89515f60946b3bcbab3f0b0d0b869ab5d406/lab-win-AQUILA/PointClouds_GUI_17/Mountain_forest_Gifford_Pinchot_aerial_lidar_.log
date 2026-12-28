@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Mountain forest, Gifford Pinchot (aerial lidar).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 3913.837646 Tolerance: 0.100000 Actual: 3913.837646
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 14113.563477 Tolerance: 1.000000 Actual: 14113.563477
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.069754 Tolerance: 0.000100 Actual: 2.069754
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 4.733267 Tolerance: 0.000100 Actual: 4.733267
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.269546 Tolerance: 0.000100 Actual: 2.269546
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.548489 Tolerance: 0.000100 Actual: 2.548489
+Screenshot saved: Fractal dimension.png (1920x1080)

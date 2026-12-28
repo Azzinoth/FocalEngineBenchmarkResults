@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Hawaii valley (aerial lidar).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 45.618183 Tolerance: 0.001000 Actual: 45.618183
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 779.509766 Tolerance: 0.010000 Actual: 779.509766
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2530.236328 Tolerance: 0.100000 Actual: 2530.236328
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.026794 Tolerance: 0.000010 Actual: 0.026794
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.186774 Tolerance: 0.000010 Actual: 0.186774
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1.371094 Tolerance: 0.000100 Actual: 1.371094
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.501165 Tolerance: 0.000100 Actual: 1.501165
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.995208 Tolerance: 0.000100 Actual: 1.995208
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.134351 Tolerance: 0.000100 Actual: 2.134351
+Screenshot saved: Fractal dimension.png (1920x1080)

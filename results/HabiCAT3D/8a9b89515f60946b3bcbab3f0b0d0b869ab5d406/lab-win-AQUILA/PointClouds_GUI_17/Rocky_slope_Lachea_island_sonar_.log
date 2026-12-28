@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Rocky slope, Lachea island (sonar).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 372.350006 Tolerance: 0.010000 Actual: 372.350006
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1868.509033 Tolerance: 0.100000 Actual: 1868.509033
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.117906 Tolerance: 0.000010 Actual: 0.117906
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 0.344993 Tolerance: 0.000010 Actual: 0.344993
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.372938 Tolerance: 0.000100 Actual: 1.372938
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.080414 Tolerance: 0.000100 Actual: 2.080414
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.262245 Tolerance: 0.000100 Actual: 2.262245
+Screenshot saved: Fractal dimension.png (1920x1080)
