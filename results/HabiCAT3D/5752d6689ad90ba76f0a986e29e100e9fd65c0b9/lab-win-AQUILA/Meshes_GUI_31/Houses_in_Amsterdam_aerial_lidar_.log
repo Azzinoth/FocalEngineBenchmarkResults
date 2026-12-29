@@ -1,0 +1,12 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Houses in Amsterdam (aerial lidar).obj
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 1.098457 Tolerance: 0.000100 Actual: 1.098457
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 1.680661 Tolerance: 0.000100 Actual: 1.680661
+Screenshot saved: Rugosity.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 2.054298 Tolerance: 0.000100 Actual: 2.054298
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.254272 Tolerance: 0.000100 Actual: 2.254272
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.403690 Tolerance: 0.000100 Actual: 2.403690
+Screenshot saved: Fractal dimension.png (1920x1080)
