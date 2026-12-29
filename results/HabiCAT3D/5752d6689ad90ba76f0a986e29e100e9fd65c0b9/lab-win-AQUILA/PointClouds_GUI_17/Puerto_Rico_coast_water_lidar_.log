@@ -1,0 +1,16 @@
+All evaluations passed: 0 out of 0
+Successfully completed loading file: 
+Puerto Rico coast (water lidar).laz
+Screenshot saved: Loaded.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 1.000000 Tolerance: 0.000100 Actual: 1.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2460.299805 Tolerance: 0.100000 Actual: 2460.299805
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 10918.745117 Tolerance: 1.000000 Actual: 10918.745117
+Screenshot saved: Point density.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: 0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 0.464541 Tolerance: 0.000010 Actual: 0.464541
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.109881 Tolerance: 0.000100 Actual: 2.109881
+Screenshot saved: Structural roughness.png (1920x1080)
+Evaluation passed. Type: COMPLEXITY SubType: MIN_LAYER_VALUE Expected: 0.000000 Tolerance: 0.000010 Actual: -0.000000
+Evaluation passed. Type: COMPLEXITY SubType: MEAN_LAYER_VALUE Expected: 2.077073 Tolerance: 0.000100 Actual: 2.077073
+Evaluation passed. Type: COMPLEXITY SubType: MAX_LAYER_VALUE Expected: 2.382730 Tolerance: 0.000100 Actual: 2.382730
+Screenshot saved: Fractal dimension.png (1920x1080)
